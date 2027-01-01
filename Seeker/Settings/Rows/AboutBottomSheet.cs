@@ -1,5 +1,7 @@
 // Copyright (c) 2026 Arsen
 // Modified: links point to the MusicBay repository
+// Copyright (c) 2027 MusicBay contributors
+// Modified: links point to this fork
 
 using Android.OS;
 using Android.Views;
@@ -11,7 +13,7 @@ namespace Seeker.Settings.Rows
 {
     public sealed class AboutBottomSheet : BottomSheetDialogFragment
     {
-        private const string SourceUrl = "https://github.com/ssenwako/MusicBay";
+        private const string SourceUrl = "https://github.com/1AbidD/MusicBay-in-Rust";
 
         private readonly struct AboutLink
         {

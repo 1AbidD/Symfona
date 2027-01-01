@@ -1,5 +1,7 @@
 // Copyright (c) 2026 Arsen
 // Modified: links point to the MusicBay repository, removed the Seeker F-Droid link
+// Copyright (c) 2027 MusicBay contributors
+// Modified: links point to this fork
 
 using Android.Content;
 using Android.OS;
@@ -29,7 +31,7 @@ namespace Seeker.Settings.Rows
             view.FindViewById<Button>(Resource.Id.get_github_build).Click += (s, e) =>
             {
                 Dismiss();
-                CommonHelpers.ViewUri(Android.Net.Uri.Parse("https://github.com/ssenwako/MusicBay/releases"), this.Context);
+                CommonHelpers.ViewUri(Android.Net.Uri.Parse("https://github.com/1AbidD/MusicBay-in-Rust/releases"), this.Context);
             };
 
             return view;

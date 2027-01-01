@@ -1,5 +1,7 @@
 /*
  * Copyright (c) 2026 Arsen
+ * Copyright (c) 2027 MusicBay contributors
+ * Modified: updates come from this fork's releases
  *
  * This file is part of MusicBay
  *
@@ -41,7 +43,7 @@ namespace Seeker.Player
         const string LatestReleaseUrl = "http://localhost:8765/update.json";
 #else
         // a release file, not GitHub's API: the API allows only 60 requests an hour per IP, and many phones on a mobile network share one IP
-        const string LatestReleaseUrl = "https://github.com/ssenwako/MusicBay/releases/latest/download/update.json";
+        const string LatestReleaseUrl = "https://github.com/1AbidD/MusicBay-in-Rust/releases/latest/download/update.json";
 #endif
         const string PrefsName = "musicbay_player";
         const string SkippedVersionKey = "update_skipped_version";

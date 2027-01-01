@@ -43,8 +43,8 @@
 
 <blockquote>
   <p>
-    <strong>Project status:</strong> experimental. This fork has no releases yet, so you <a href="#build-from-source">build it yourself</a>.
-    For a ready-made app, use the <a href="https://github.com/ssenwako/MusicBay/releases/latest">original MusicBay</a>, which does not have the changes below.
+    <strong>Project status:</strong> experimental. Get the APK from this fork's <a href="https://github.com/1AbidD/MusicBay-in-Rust/releases">Releases</a>, for 64-bit Android phones,
+    or <a href="#build-from-source">build it yourself</a> if there is none yet. The <a href="https://github.com/ssenwako/MusicBay">original MusicBay</a> does not have the changes below.
   </p>
 </blockquote>
 
@@ -240,7 +240,7 @@
   </tr>
   <tr>
     <td><strong>Updates</strong></td>
-    <td>The update check still looks at the original MusicBay's releases. A version you build yourself is signed with a different key, so Android will not install those updates over it. To update this fork, build it again.</td>
+    <td>When this fork has a new release, the app offers it on launch with a list of what changed. You choose Update or Later, and Android asks before installing. A version you build yourself is signed with a different key, so Android will not install a release over it: uninstall yours first.</td>
   </tr>
   <tr>
     <td><strong>Design</strong></td>
@@ -262,7 +262,7 @@
   </tr>
   <tr>
     <td><strong>Soulseek client</strong></td>
-    <td>In Rust: login, search, browsing, downloads, uploads and the distributed network. Off by default; turn it on with <code>-p:UseRustClient=true</code>.</td>
+    <td>In Rust: login, search, browsing, downloads, uploads and the distributed network. This fork's releases use it. When you build the app yourself it is off unless you add <code>-p:UseRustClient=true</code>.</td>
   </tr>
   <tr>
     <td><strong>How it is checked</strong></td>
