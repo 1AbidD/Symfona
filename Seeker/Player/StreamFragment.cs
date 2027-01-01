@@ -1,5 +1,7 @@
 /*
  * Copyright (c) 2026 Arsen
+ * Copyright (c) 2026 MusicBay contributors
+ * Modified: failed requests are logged in full
  *
  * This file is part of MusicBay
  *
@@ -302,7 +304,7 @@ namespace Seeker.Player
             catch (Exception ex)
             {
                 if (token.IsCancellationRequested || !IsAdded) { return; }
-                Logger.Debug("YouTube Music request failed: " + ex.Message);
+                Logger.Debug("YouTube Music request failed: " + ex);
                 Show(GetString(Resource.String.stream_search_failed));
             }
         }

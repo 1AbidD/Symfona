@@ -1,5 +1,7 @@
 /*
  * Copyright (c) 2026 Arsen
+ * Copyright (c) 2026 MusicBay contributors
+ * Modified: playlist covers: a song of the playlist or an image the user picked; streamed songs saved by mistake are dropped
  *
  * This file is part of MusicBay
  *
@@ -32,6 +34,8 @@ namespace Seeker.Player
         public long Id;
         public string Name;
         public List<long> SongIds = new List<long>();
+        /// <summary>The song whose cover stands for the playlist; 0 for none. An image the user picked (Playlists.CoverPath) wins over it.</summary>
+        public long CoverSongId;
     }
 
     /// <summary>User playlists, kept as one JSON file in app storage. UI thread only.</summary>
@@ -64,6 +68,40 @@ namespace Seeker.Player
         public static void Delete(Context context, Playlist playlist)
         {
             All(context).Remove(playlist);
+            DeletePickedCover(context, playlist);
+            Save(context);
+        }
+
+        /// <summary>Where the image the user picked for a playlist is kept, as a downscaled copy.</summary>
+        public static string CoverPath(Context context, Playlist playlist) =>
+            Path.Combine(context.FilesDir.AbsolutePath, "playlist_covers", playlist.Id + ".jpg");
+
+        // File.Delete throws when the folder is not there yet
+        static void DeletePickedCover(Context context, Playlist playlist)
+        {
+            string path = CoverPath(context, playlist);
+            if (File.Exists(path)) { File.Delete(path); }
+        }
+
+        public static bool HasCover(Context context, Playlist playlist) =>
+            playlist.CoverSongId != 0 || File.Exists(CoverPath(context, playlist));
+
+        /// <summary>Changes whenever the playlist's cover does, so nothing keeps showing the old one.</summary>
+        public static string CoverKey(Context context, Playlist playlist) =>
+            playlist.Id + ":" + playlist.CoverSongId + ":" + File.GetLastWriteTimeUtc(CoverPath(context, playlist)).Ticks;
+
+        /// <summary>Uses a song's cover, or with 0 none at all; either way a picked image is dropped.</summary>
+        public static void SetCoverSong(Context context, Playlist playlist, long songId)
+        {
+            DeletePickedCover(context, playlist);
+            playlist.CoverSongId = songId;
+            Save(context);
+        }
+
+        /// <summary>The image at CoverPath was just written: it is the cover now.</summary>
+        public static void UsePickedCover(Context context, Playlist playlist)
+        {
+            playlist.CoverSongId = 0;
             Save(context);
         }
 
@@ -117,9 +155,9 @@ namespace Seeker.Player
                 for (int i = 0; i < array.Length(); i++)
                 {
                     var item = array.GetJSONObject(i);
-                    var playlist = new Playlist { Id = item.GetLong("id"), Name = item.GetString("name") };
+                    var playlist = new Playlist { Id = item.GetLong("id"), Name = item.GetString("name"), CoverSongId = item.OptLong("cover", 0) };
                     var ids = item.GetJSONArray("songs");
-                    for (int j = 0; j < ids.Length(); j++) { playlist.SongIds.Add(ids.GetLong(j)); }
+                    for (int j = 0; j < ids.Length(); j++) { if (ids.GetLong(j) > 0) { playlist.SongIds.Add(ids.GetLong(j)); } } // older versions could save streamed songs, which have negative ids and never show
                     result.Add(playlist);
                 }
             }
@@ -140,7 +178,7 @@ namespace Seeker.Player
             {
                 var ids = new JSONArray();
                 foreach (long id in playlist.SongIds) { ids.Put(id); }
-                array.Put(new JSONObject().Put("id", playlist.Id).Put("name", playlist.Name).Put("songs", ids));
+                array.Put(new JSONObject().Put("id", playlist.Id).Put("name", playlist.Name).Put("songs", ids).Put("cover", playlist.CoverSongId));
             }
             // write then rename, so a crash mid-write cannot lose the existing playlists
             string path = FilePath(context);

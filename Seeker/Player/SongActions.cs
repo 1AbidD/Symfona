@@ -17,9 +17,14 @@
  * along with MusicBay. If not, see <http://www.gnu.org/licenses/>.
  */
 
+using Android.App;
 using Android.Content;
+using Android.Provider;
 using Android.Views;
 using Android.Widget;
+using AndroidX.Activity.Result;
+using AndroidX.Activity.Result.Contract;
+using AndroidX.AppCompat.App;
 using Google.Android.Material.Dialog;
 using System;
 using System.Collections.Generic;
@@ -35,6 +40,7 @@ namespace Seeker.Player
         const int MenuAddToPlaylist = 3;
         const int MenuRemove = 4;
         const int MenuDownload = 5;
+        const int MenuDelete = 6;
 
         /// <param name="onRemove">When set, the menu also offers removing the song from the open playlist.</param>
         public static void ShowMenu(Context context, View anchor, Song song, Action onRemove = null)
@@ -46,6 +52,7 @@ namespace Seeker.Player
             if (song.StreamId == null) { popup.Menu.Add(0, MenuAddToPlaylist, 2, Resource.String.playlist_add_to); }
             if (onRemove != null) { popup.Menu.Add(0, MenuRemove, 3, Resource.String.playlist_remove_song); }
             if (song.StreamId != null && context is Android.App.Activity activity) { popup.Menu.Add(0, MenuDownload, 4, Resource.String.stream_download); }
+            if (song.StreamId == null && context is AppCompatActivity) { popup.Menu.Add(0, MenuDelete, 5, Resource.String.song_delete); }
             popup.MenuItemClick += (s, e) =>
             {
                 switch (e.Item.ItemId)
@@ -63,6 +70,9 @@ namespace Seeker.Player
                         break;
                     case MenuDownload:
                         StreamDownloads.Start((Android.App.Activity)context, new[] { song });
+                        break;
+                    case MenuDelete:
+                        Delete((AppCompatActivity)context, song);
                         break;
                     default:
                         onRemove();
@@ -116,6 +126,80 @@ namespace Seeker.Player
             var save = dialog.GetButton((int)DialogButtonType.Positive);
             save.Enabled = !string.IsNullOrWhiteSpace(initial);
             input.TextChanged += (s, e) => save.Enabled = !string.IsNullOrWhiteSpace(input.Text);
+        }
+
+        /// <summary>Deletes the song's file from the phone, after the user confirms. Android 11+ asks with its own dialog.</summary>
+        public static void Delete(AppCompatActivity activity, Song song)
+        {
+            if (OperatingSystem.IsAndroidVersionAtLeast(30))
+            {
+                // the system dialog deletes the file itself; the open screen reloads its list when it resumes after the dialog
+                var request = MediaStore.CreateDeleteRequest(activity.ContentResolver, new[] { song.Uri });
+                Launch(activity, request.IntentSender, ok => { if (ok) { Deleted(activity, song); } });
+                return;
+            }
+            new MaterialAlertDialogBuilder(activity)
+                .SetTitle(Resource.String.song_delete_title)
+                .SetMessage(activity.GetString(Resource.String.song_delete_message, song.Title))
+                .SetNegativeButton(Android.Resource.String.Cancel, (s, e) => { })
+                .SetPositiveButton(Resource.String.song_delete, (s, e) => TryDelete(activity, song))
+                .Show();
+        }
+
+        static void TryDelete(AppCompatActivity activity, Song song)
+        {
+            try
+            {
+                if (activity.ContentResolver.Delete(song.Uri, null, null) > 0)
+                {
+                    Deleted(activity, song);
+                    activity.Recreate(); // a dialog does not pause the screen, so nothing else would reload its list
+                    return;
+                }
+            }
+            catch (RecoverableSecurityException ex) when (OperatingSystem.IsAndroidVersionAtLeast(29))
+            {
+                // Android 10: another app's file needs the user's one-time permission, then the same delete again
+                Launch(activity, ex.UserAction.ActionIntent.IntentSender, ok => { if (ok) { TryDelete(activity, song); } });
+                return;
+            }
+            catch (Java.Lang.SecurityException)
+            {
+                // no write permission on Android 6 to 9; reported below like any other failure
+            }
+            Toast.MakeText(activity, Resource.String.song_delete_failed, ToastLength.Long).Show();
+        }
+
+        static void Deleted(Context context, Song song)
+        {
+            // the song playing now keeps playing from its already open file; its other places in the queue go
+            for (int i = Playback.Queue.Count - 1; i >= 0; i--)
+            {
+                if (i == Playback.Index || Playback.Queue[i].Id != song.Id) { continue; }
+                Playback.Queue.RemoveAt(i);
+                if (i < Playback.Index) { Playback.Index--; }
+            }
+            Toast.MakeText(context, Resource.String.song_deleted, ToastLength.Short).Show();
+        }
+
+        // through the activity's result registry, so none of the screens that show this menu has to forward results
+        static void Launch(AppCompatActivity activity, IntentSender sender, Action<bool> onResult)
+        {
+            ActivityResultLauncher launcher = null;
+            launcher = activity.ActivityResultRegistry.Register("musicbay.delete." + Guid.NewGuid(), new ActivityResultContracts.StartIntentSenderForResult(),
+                new ResultCallback(result =>
+                {
+                    launcher.Unregister();
+                    onResult(result.ResultCode == (int)Result.Ok);
+                }));
+            launcher.Launch(new IntentSenderRequest.Builder(sender).Build());
+        }
+
+        class ResultCallback : Java.Lang.Object, IActivityResultCallback
+        {
+            readonly Action<ActivityResult> onResult;
+            public ResultCallback(Action<ActivityResult> onResult) { this.onResult = onResult; }
+            public void OnActivityResult(Java.Lang.Object result) => onResult((ActivityResult)result);
         }
     }
 }

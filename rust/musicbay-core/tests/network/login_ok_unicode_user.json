@@ -1,0 +1,165 @@
+{
+  "scenario": "login_ok_unicode_user",
+  "username": "\u00FCser \uD83C\uDFB5",
+  "password": "p\u00E4ss",
+  "message_timeout": 1500,
+  "disconnect_at_end": true,
+  "auto_acknowledge": true,
+  "listen_port": null,
+  "peer_connect_timeout": 10000,
+  "peer_inactivity_timeout": 15000,
+  "rules": [
+    {
+      "code": 1,
+      "reply": "1d00000001000000010700000057656c636f6d650100007f040000006861736800",
+      "close": false,
+      "peer": null,
+      "peer_sends": null
+    }
+  ],
+  "peer_rules": [],
+  "peer_on_connect": null,
+  "greet_only": null,
+  "peer_later": null,
+  "distributed_connect_timeout": 10000,
+  "transfer_data": null,
+  "transfer_cut": -1,
+  "remote_token": 0,
+  "transfer_pierce_token": -1,
+  "sharing": false,
+  "receive_offset": -1,
+  "receive_linger": false,
+  "result": "ok",
+  "calls": [],
+  "log": [
+    {
+      "event": "StateChanged",
+      "args": [
+        1,
+        8,
+        "Connecting",
+        null
+      ]
+    },
+    {
+      "event": "StateChanged",
+      "args": [
+        8,
+        2,
+        "Connected to ",
+        null
+      ]
+    },
+    {
+      "event": "Connected",
+      "args": []
+    },
+    {
+      "event": "StateChanged",
+      "args": [
+        2,
+        18,
+        "Logging in",
+        null
+      ]
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "47000000010000000a000000c3bc73657220f09f8eb50500000070c3a47373aa000000200000006663346465653239343463646431633132643732616233623133633330326333971c0000"
+    },
+    {
+      "conn": "server",
+      "dir": "s2c",
+      "hex": "1d00000001000000010700000057656c636f6d650100007f040000006861736800"
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "080000000200000050c30000"
+    },
+    {
+      "event": "ServerInfoReceived",
+      "args": [
+        {
+          "IsSupporter": false,
+          "ParentMinSpeed": null,
+          "ParentSpeedRatio": null,
+          "WishlistInterval": null
+        }
+      ]
+    },
+    {
+      "event": "StateChanged",
+      "args": [
+        18,
+        6,
+        "Logged in",
+        null
+      ]
+    },
+    {
+      "event": "LoggedIn",
+      "args": []
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "080000000200000050c30000"
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "050000008d00000000"
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "080000007e00000000000000"
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "120000007f0000000a000000c3bc73657220f09f8eb5"
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "050000006400000000"
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "050000004700000001"
+    },
+    {
+      "event": "StateChanged",
+      "args": [
+        6,
+        32,
+        "test done",
+        null
+      ]
+    },
+    {
+      "conn": "server",
+      "closed_by": "client"
+    },
+    {
+      "event": "StateChanged",
+      "args": [
+        32,
+        1,
+        "test done",
+        null
+      ]
+    },
+    {
+      "event": "Disconnected",
+      "args": [
+        "test done",
+        null
+      ]
+    }
+  ]
+}

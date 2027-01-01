@@ -1,0 +1,268 @@
+{"fn":"folder_keys","args":["The Album Name (WEB) (2CD)",false],"out":["The Album Name","WEB","","2CD"]}
+{"fn":"folder_keys","args":["The Album Name (WEB) (2CD)",true],"out":["The Album Name","WEB","","2CD"]}
+{"fn":"folder_keys","args":["The Album Name - The Artist Name 2020",false],"out":["The Album Name","The Artist Name 2020"]}
+{"fn":"folder_keys","args":["The Album Name - The Artist Name 2020",true],"out":["The Album Name","The Artist Name 2020"]}
+{"fn":"folder_keys","args":["2020 - The Album Name",false],"out":["2020","The Album Name"]}
+{"fn":"folder_keys","args":["2020 - The Album Name",true],"out":["2020","The Album Name"]}
+{"fn":"folder_keys","args":["The Album Name (live) (album) (single) (compilation) (video)",false],"out":["The Album Name","live","","album","","single","","compilation","","video"]}
+{"fn":"folder_keys","args":["The Album Name (live) (album) (single) (compilation) (video)",true],"out":["The Album Name","live","","","single","","compilation","","video"]}
+{"fn":"folder_keys","args":["The Album Name (Label, 2020)",false],"out":["The Album Name","Label","2020"]}
+{"fn":"folder_keys","args":["The Album Name (Label, 2020)",true],"out":["The Album Name","Label","2020"]}
+{"fn":"folder_keys","args":["The Album Name 2xLP (1996-10) [24B-96kHz] [OPUS 192]",false],"out":["The Album Name 2xLP","1996","-10","","24B-96kHz","","OPUS 192"]}
+{"fn":"folder_keys","args":["The Album Name 2xLP (1996-10) [24B-96kHz] [OPUS 192]",true],"out":["The Album Name 2xLP","1996","-10","","24B-96kHz","","OPUS 192"]}
+{"fn":"folder_keys","args":["NAME_CD2_Label_Year_Flac",false],"out":["NAME_CD2_Label_Year_Flac"]}
+{"fn":"folder_keys","args":["NAME_CD2_Label_Year_Flac",true],"out":["NAME_CD2_Label_Year_Flac"]}
+{"fn":"folder_keys","args":["Album Name (1994.01.01)",false],"out":["Album Name","1994.01.01"]}
+{"fn":"folder_keys","args":["Album Name (1994.01.01)",true],"out":["Album Name","1994.01.01"]}
+{"fn":"folder_keys","args":["Artist_Name-Album_Name-WEB-2021-ESG",false],"out":["Artist Name","Album Name","WEB","2021","ESG"]}
+{"fn":"folder_keys","args":["Artist_Name-Album_Name-WEB-2021-ESG",true],"out":["Artist Name","Album Name","WEB","2021","ESG"]}
+{"fn":"folder_keys","args":["Album (1994)",false],"out":["Album","1994"]}
+{"fn":"folder_keys","args":["Album (1994)",true],"out":["1994"]}
+{"fn":"folder_keys","args":["Album (1999)",false],"out":["Album","1999"]}
+{"fn":"folder_keys","args":["Album (1999)",true],"out":["1999"]}
+{"fn":"folder_keys","args":["Album (Remastered)",false],"out":["Album","Remastered"]}
+{"fn":"folder_keys","args":["Album (Remastered)",true],"out":["Remastered"]}
+{"fn":"folder_keys","args":["The Helloworlds",false],"out":["The Helloworlds"]}
+{"fn":"folder_keys","args":["The Helloworlds",true],"out":["The Helloworlds"]}
+{"fn":"folder_keys","args":["the helloworlds",false],"out":["the helloworlds"]}
+{"fn":"folder_keys","args":["the helloworlds",true],"out":["the helloworlds"]}
+{"fn":"folder_keys","args":["THE HELLOWORLDS",false],"out":["THE HELLOWORLDS"]}
+{"fn":"folder_keys","args":["THE HELLOWORLDS",true],"out":["THE HELLOWORLDS"]}
+{"fn":"folder_keys","args":["1999-12-31 - Live at Venue",false],"out":["1999-12-31","","Live at Venue"]}
+{"fn":"folder_keys","args":["1999-12-31 - Live at Venue",true],"out":["1999-12-31","","Live at Venue"]}
+{"fn":"folder_keys","args":["1999-13-01 Bad Date",false],"out":["1999-13-01 Bad Date"]}
+{"fn":"folder_keys","args":["1999-13-01 Bad Date",true],"out":["1999-13-01 Bad Date"]}
+{"fn":"folder_keys","args":["2001, Something",false],"out":["2001","Something"]}
+{"fn":"folder_keys","args":["2001, Something",true],"out":["2001","Something"]}
+{"fn":"folder_keys","args":["2001. Other",false],"out":["2001","Other"]}
+{"fn":"folder_keys","args":["2001. Other",true],"out":["2001","Other"]}
+{"fn":"folder_keys","args":["2001,Tight",false],"out":["2001",",Tight"]}
+{"fn":"folder_keys","args":["2001,Tight",true],"out":["2001",",Tight"]}
+{"fn":"folder_keys","args":[" - Leading Dash",false],"out":["Leading Dash"]}
+{"fn":"folder_keys","args":[" - Leading Dash",true],"out":["Leading Dash"]}
+{"fn":"folder_keys","args":["@eaDir",false],"out":[]}
+{"fn":"folder_keys","args":["@eaDir",true],"out":[]}
+{"fn":"folder_keys","args":["!!!",false],"out":[]}
+{"fn":"folder_keys","args":["!!!",true],"out":[]}
+{"fn":"folder_keys","args":["Artist - Album [FLAC 24bit]",false],"out":["Artist","Album","FLAC 24bit"]}
+{"fn":"folder_keys","args":["Artist - Album [FLAC 24bit]",true],"out":["Artist","FLAC 24bit"]}
+{"fn":"folder_keys","args":["Artist - Album (MP3 320)",false],"out":["Artist","Album","MP3 320"]}
+{"fn":"folder_keys","args":["Artist - Album (MP3 320)",true],"out":["Artist","MP3 320"]}
+{"fn":"folder_keys","args":["Artist - Album {v0}",false],"out":["Artist","Album","v0"]}
+{"fn":"folder_keys","args":["Artist - Album {v0}",true],"out":["Artist","v0"]}
+{"fn":"folder_keys","args":["Various Artists - Hits (CD1)",false],"out":["Various Artists","Hits","CD1"]}
+{"fn":"folder_keys","args":["Various Artists - Hits (CD1)",true],"out":["Various Artists","Hits","CD1"]}
+{"fn":"folder_keys","args":["VA - Hits (cd 2)",false],"out":["VA","Hits","cd 2"]}
+{"fn":"folder_keys","args":["VA - Hits (cd 2)",true],"out":["VA","Hits","cd 2"]}
+{"fn":"folder_keys","args":["V.A. - Hits (Disc1)",false],"out":["V.A.","Hits","Disc1"]}
+{"fn":"folder_keys","args":["V.A. - Hits (Disc1)",true],"out":["V.A.","Hits","Disc1"]}
+{"fn":"folder_keys","args":["Rock and Roll - It\u0027s Done",false],"out":["Rock and Roll","It\u0027s Done"]}
+{"fn":"folder_keys","args":["Rock and Roll - It\u0027s Done",true],"out":["Rock and Roll","It\u0027s Done"]}
+{"fn":"folder_keys","args":["x",false],"out":["x"]}
+{"fn":"folder_keys","args":["x",true],"out":[]}
+{"fn":"folder_keys","args":["CD1",false],"out":["CD1"]}
+{"fn":"folder_keys","args":["CD1",true],"out":["CD1"]}
+{"fn":"folder_keys","args":["Disc2",false],"out":["Disc2"]}
+{"fn":"folder_keys","args":["Disc2",true],"out":["Disc2"]}
+{"fn":"folder_keys","args":["a-_-b",false],"out":["a","","b"]}
+{"fn":"folder_keys","args":["a-_-b",true],"out":["a","","b"]}
+{"fn":"folder_keys","args":["a_b-c d",false],"out":["a_b-c d"]}
+{"fn":"folder_keys","args":["a_b-c d",true],"out":["a_b-c d"]}
+{"fn":"folder_keys","args":["\u00DCn\u00EFc\u00F6d\u00E9 \u00C5lbum (\u015Cp\u00EBc\u00EF\u00E5l)",false],"out":["\u00DCn\u00EFc\u00F6d\u00E9 \u00C5lbum","\u015Cp\u00EBc\u00EF\u00E5l"]}
+{"fn":"folder_keys","args":["\u00DCn\u00EFc\u00F6d\u00E9 \u00C5lbum (\u015Cp\u00EBc\u00EF\u00E5l)",true],"out":["\u00DCn\u00EFc\u00F6d\u00E9 \u00C5lbum","\u015Cp\u00EBc\u00EF\u00E5l"]}
+{"fn":"folder_keys","args":["\u65E5\u672C\u8A9E\u30A2\u30EB\u30D0\u30E0 (2010)",false],"out":["\u65E5\u672C\u8A9E\u30A2\u30EB\u30D0\u30E0","2010"]}
+{"fn":"folder_keys","args":["\u65E5\u672C\u8A9E\u30A2\u30EB\u30D0\u30E0 (2010)",true],"out":["\u65E5\u672C\u8A9E\u30A2\u30EB\u30D0\u30E0","2010"]}
+{"fn":"folder_keys","args":["Album \uD83C\uDFB5 (Deluxe)",false],"out":["Album \uD83C\uDFB5","Deluxe"]}
+{"fn":"folder_keys","args":["Album \uD83C\uDFB5 (Deluxe)",true],"out":["Album \uD83C\uDFB5","Deluxe"]}
+{"fn":"folder_keys","args":["\u0130stanbul (Live)",false],"out":["\u0130stanbul","Live"]}
+{"fn":"folder_keys","args":["\u0130stanbul (Live)",true],"out":["\u0130stanbul","Live"]}
+{"fn":"folder_keys","args":["\u0131stanbul (live)",false],"out":["\u0131stanbul","live"]}
+{"fn":"folder_keys","args":["\u0131stanbul (live)",true],"out":["\u0131stanbul","live"]}
+{"fn":"folder_keys","args":["\u03A3\u038A\u03A3\u03A5\u03A6\u039F\u03A3 (\u0391\u039B\u039C\u03A0\u039F\u03A5\u039C)",false],"out":["\u03A3\u038A\u03A3\u03A5\u03A6\u039F\u03A3","\u0391\u039B\u039C\u03A0\u039F\u03A5\u039C"]}
+{"fn":"folder_keys","args":["\u03A3\u038A\u03A3\u03A5\u03A6\u039F\u03A3 (\u0391\u039B\u039C\u03A0\u039F\u03A5\u039C)",true],"out":["\u03A3\u038A\u03A3\u03A5\u03A6\u039F\u03A3","\u0391\u039B\u039C\u03A0\u039F\u03A5\u039C"]}
+{"fn":"folder_keys","args":["Stra\u00DFe (STRASSE)",false],"out":["Stra\u00DFe","STRASSE"]}
+{"fn":"folder_keys","args":["Stra\u00DFe (STRASSE)",true],"out":["Stra\u00DFe","STRASSE"]}
+{"fn":"folder_keys","args":["\u017Fun (SUN)",false],"out":["\u017Fun","SUN"]}
+{"fn":"folder_keys","args":["\u017Fun (SUN)",true],"out":["\u017Fun","SUN"]}
+{"fn":"folder_keys","args":["\u00AD - Soft Hyphen Lead",false],"out":["Soft Hyphen Lead"]}
+{"fn":"folder_keys","args":["\u00AD - Soft Hyphen Lead",true],"out":["Soft Hyphen Lead"]}
+{"fn":"folder_keys","args":["\u0000 - Nul Lead",false],"out":["Nul Lead"]}
+{"fn":"folder_keys","args":["\u0000 - Nul Lead",true],"out":["Nul Lead"]}
+{"fn":"folder_keys","args":["\u200D - Zwj Lead",false],"out":["Zwj Lead"]}
+{"fn":"folder_keys","args":["\u200D - Zwj Lead",true],"out":["Zwj Lead"]}
+{"fn":"folder_keys","args":["2001\u00AD, Soft",false],"out":["2001\u00AD, Soft"]}
+{"fn":"folder_keys","args":["2001\u00AD, Soft",true],"out":["2001\u00AD, Soft"]}
+{"fn":"folder_keys","args":["Album (\u0663\u0662\u0660k)",false],"out":["Album","\u0663\u0662\u0660k"]}
+{"fn":"folder_keys","args":["Album (\u0663\u0662\u0660k)",true],"out":["\u0663\u0662\u0660k"]}
+{"fn":"folder_keys","args":["Album (320\u212Abps)",false],"out":["Album","320\u212Abps"]}
+{"fn":"folder_keys","args":["Album (320\u212Abps)",true],"out":["320\u212Abps"]}
+{"fn":"folder_keys","args":["Album _ Part _ Two",false],"out":["Album","Part","Two"]}
+{"fn":"folder_keys","args":["Album _ Part _ Two",true],"out":["Part","Two"]}
+{"fn":"folder_keys","args":["Album{Weird}Braces[x](y)",false],"out":["Album","Weird","Braces","x","y"]}
+{"fn":"folder_keys","args":["Album{Weird}Braces[x](y)",true],"out":["Weird","Braces"]}
+{"fn":"folder_keys","args":["(Only Paren)",false],"out":["Only Paren"]}
+{"fn":"folder_keys","args":["(Only Paren)",true],"out":["Only Paren"]}
+{"fn":"folder_keys","args":["Album ((Double))",false],"out":["Album","Double"]}
+{"fn":"folder_keys","args":["Album ((Double))",true],"out":["Double"]}
+{"fn":"folder_keys","args":["2020",false],"out":["2020"]}
+{"fn":"folder_keys","args":["2020",true],"out":["2020"]}
+{"fn":"folder_keys","args":["1899 - Too Old",false],"out":["1899","Too Old"]}
+{"fn":"folder_keys","args":["1899 - Too Old",true],"out":["1899","Too Old"]}
+{"fn":"folder_keys","args":["2045 - Too New",false],"out":["2045","Too New"]}
+{"fn":"folder_keys","args":["2045 - Too New",true],"out":["2045","Too New"]}
+{"fn":"folder_keys","args":["2044 - Edge",false],"out":["2044","Edge"]}
+{"fn":"folder_keys","args":["2044 - Edge",true],"out":["2044","Edge"]}
+{"fn":"folder_keys","args":["1900-01-01",false],"out":["1900-01-01",""]}
+{"fn":"folder_keys","args":["1900-01-01",true],"out":["1900-01-01",""]}
+{"fn":"folder_keys","args":["1900-1-01 x",false],"out":["1900","-1-01 x"]}
+{"fn":"folder_keys","args":["1900-1-01 x",true],"out":["1900","-1-01 x"]}
+{"fn":"folder_keys","args":["1900- 1- 1 y",false],"out":["1900","1","1 y"]}
+{"fn":"folder_keys","args":["1900- 1- 1 y",true],"out":["1900","1 y"]}
+{"fn":"folder_keys","args":["1900-\u002B1-01 z",false],"out":["1900-\u002B1-01","z"]}
+{"fn":"folder_keys","args":["1900-\u002B1-01 z",true],"out":["1900-\u002B1-01","z"]}
+{"fn":"folder_keys","args":[" 2000 - Space Lead",false],"out":["2000","Space Lead"]}
+{"fn":"folder_keys","args":[" 2000 - Space Lead",true],"out":["2000","Space Lead"]}
+{"fn":"folder_keys","args":["Album (mp3 flac)",false],"out":["Album","mp3 flac"]}
+{"fn":"folder_keys","args":["Album (mp3 flac)",true],"out":["mp3 flac"]}
+{"fn":"folder_keys","args":["Album (16-44.1)",false],"out":["Album","16-44.1"]}
+{"fn":"folder_keys","args":["Album (16-44.1)",true],"out":["16-44.1"]}
+{"fn":"folder_keys","args":["Album (16/44)",false],"out":["Album","16/44"]}
+{"fn":"folder_keys","args":["Album (16/44)",true],"out":["16/44"]}
+{"fn":"folder_keys","args":["Album (@320)",false],"out":["Album","@320"]}
+{"fn":"folder_keys","args":["Album (@320)",true],"out":["@320"]}
+{"fn":"folder_keys","args":["Album (@)",false],"out":["Album","@"]}
+{"fn":"folder_keys","args":["Album (@)",true],"out":[]}
+{"fn":"folder_keys","args":["Album (V0)",false],"out":["Album","V0"]}
+{"fn":"folder_keys","args":["Album (V0)",true],"out":["V0"]}
+{"fn":"folder_keys","args":["Album (v\u0663)",false],"out":["Album","v\u0663"]}
+{"fn":"folder_keys","args":["Album (v\u0663)",true],"out":["v\u0663"]}
+{"fn":"folder_keys","args":["Album (CBR)",false],"out":["Album","CBR"]}
+{"fn":"folder_keys","args":["Album (CBR)",true],"out":["CBR"]}
+{"fn":"folder_keys","args":["Album (44.1)",false],"out":["Album","44.1"]}
+{"fn":"folder_keys","args":["Album (44.1)",true],"out":["44.1"]}
+{"fn":"folder_keys","args":["Album (123)",false],"out":["Album","123"]}
+{"fn":"folder_keys","args":["Album (123)",true],"out":["123"]}
+{"fn":"folder_keys","args":["Album (128)",false],"out":["Album","128"]}
+{"fn":"folder_keys","args":["Album (128)",true],"out":["128"]}
+{"fn":"folder_keys","args":["Album (24bit 96khz)",false],"out":["Album","24bit 96khz"]}
+{"fn":"folder_keys","args":["Album (24bit 96khz)",true],"out":["24bit 96khz"]}
+{"fn":"folder_keys","args":["Album (320 kbps)",false],"out":["Album","320 kbps"]}
+{"fn":"folder_keys","args":["Album (320 kbps)",true],"out":["320 kbps"]}
+{"fn":"folder_keys","args":["Album (1644.1)",false],"out":["Album","1644.1"]}
+{"fn":"folder_keys","args":["Album (1644.1)",true],"out":["1644.1"]}
+{"fn":"folder_keys","args":["Album (16-)",false],"out":["Album","16-"]}
+{"fn":"folder_keys","args":["Album (16-)",true],"out":["16-"]}
+{"fn":"folder_keys","args":["Album (16.)",false],"out":["Album","16."]}
+{"fn":"folder_keys","args":["Album (16.)",true],"out":["16."]}
+{"fn":"folder_keys","args":["Album (mp3\t320)",false],"out":["Album","mp3\t320"]}
+{"fn":"folder_keys","args":["Album (mp3\t320)",true],"out":["mp3\t320"]}
+{"fn":"folder_keys","args":["Album (mp3\u00A0320)",false],"out":["Album","mp3\u00A0320"]}
+{"fn":"folder_keys","args":["Album (mp3\u00A0320)",true],"out":["mp3\u00A0320"]}
+{"fn":"folder_keys","args":["Album ( , a,, b ,)",false],"out":["Album",", a,, b ,"]}
+{"fn":"folder_keys","args":["Album ( , a,, b ,)",true],"out":[", a,, b ,"]}
+{"fn":"folder_keys","args":["Album (a, b, c)",false],"out":["Album","a","b","c"]}
+{"fn":"folder_keys","args":["Album (a, b, c)",true],"out":["a","b","c"]}
+{"fn":"folder_keys","args":["Album [a, b]",false],"out":["Album","a","b"]}
+{"fn":"folder_keys","args":["Album [a, b]",true],"out":["a","b"]}
+{"fn":"folder_keys","args":["Album - (x)",false],"out":["Album","","x"]}
+{"fn":"folder_keys","args":["Album - (x)",true],"out":[""]}
+{"fn":"folder_keys","args":["Album -(x)",false],"out":["Album","x"]}
+{"fn":"folder_keys","args":["Album -(x)",true],"out":[]}
+{"fn":"folder_keys","args":["Album- x",false],"out":["Album","x"]}
+{"fn":"folder_keys","args":["Album- x",true],"out":[]}
+{"fn":"folder_keys","args":["Album -x- y",false],"out":["Album","x","y"]}
+{"fn":"folder_keys","args":["Album -x- y",true],"out":[]}
+{"fn":"folder_keys","args":["\t Album \t",false],"out":["Album"]}
+{"fn":"folder_keys","args":["\t Album \t",true],"out":[]}
+{"fn":"folder_keys","args":["-",false],"out":["-"]}
+{"fn":"folder_keys","args":["-",true],"out":["-"]}
+{"fn":"folder_keys","args":["- ",false],"out":["-"]}
+{"fn":"folder_keys","args":["- ",true],"out":["-"]}
+{"fn":"folder_keys","args":[" -",false],"out":["-"]}
+{"fn":"folder_keys","args":[" -",true],"out":["-"]}
+{"fn":"folder_keys","args":["()",false],"out":[]}
+{"fn":"folder_keys","args":["()",true],"out":[]}
+{"fn":"folder_keys","args":["[]",false],"out":[]}
+{"fn":"folder_keys","args":["[]",true],"out":[]}
+{"fn":"folder_keys","args":["a and b",false],"out":["a and b"]}
+{"fn":"folder_keys","args":["a and b",true],"out":["a and b"]}
+{"fn":"folder_keys","args":["Andand",false],"out":["Andand"]}
+{"fn":"folder_keys","args":["Andand",true],"out":["Andand"]}
+{"fn":"folder_keys","args":["\uD83C\uDFB5",false],"out":["\uD83C\uDFB5"]}
+{"fn":"folder_keys","args":["\uD83C\uDFB5",true],"out":["\uD83C\uDFB5"]}
+{"fn":"folder_keys","args":["\u0001 - Ctl",false],"out":["Ctl"]}
+{"fn":"folder_keys","args":["\u0001 - Ctl",true],"out":["Ctl"]}
+{"fn":"folder_keys","args":["\u007F - Del",false],"out":["Del"]}
+{"fn":"folder_keys","args":["\u007F - Del",true],"out":["Del"]}
+{"fn":"folder_keys","args":["\u0085 - Nel",false],"out":["Nel"]}
+{"fn":"folder_keys","args":["\u0085 - Nel",true],"out":["Nel"]}
+{"fn":"folder_keys","args":["\u200B - Zwsp",false],"out":["Zwsp"]}
+{"fn":"folder_keys","args":["\u200B - Zwsp",true],"out":["Zwsp"]}
+{"fn":"folder_keys","args":["\uFEFF - Bom",false],"out":["Bom"]}
+{"fn":"folder_keys","args":["\uFEFF - Bom",true],"out":["Bom"]}
+{"fn":"folder_keys","args":["\u034F - Cgj",false],"out":["Cgj"]}
+{"fn":"folder_keys","args":["\u034F - Cgj",true],"out":["Cgj"]}
+{"fn":"folder_keys","args":[" \u00AD- Mid",false],"out":["Mid"]}
+{"fn":"folder_keys","args":[" \u00AD- Mid",true],"out":["Mid"]}
+{"fn":"folder_keys","args":[" -\u00AD Mid2",false],"out":["Mid2"]}
+{"fn":"folder_keys","args":[" -\u00AD Mid2",true],"out":["Mid2"]}
+{"fn":"folder_keys","args":["\u0301 - Mark",false],"out":["\u0301","Mark"]}
+{"fn":"folder_keys","args":["\u0301 - Mark",true],"out":["Mark"]}
+{"fn":"folder_keys","args":["\uFE0F - Vs",false],"out":["Vs"]}
+{"fn":"folder_keys","args":["\uFE0F - Vs",true],"out":["Vs"]}
+{"fn":"folder_keys","args":["\u2060 - Wj",false],"out":["Wj"]}
+{"fn":"folder_keys","args":["\u2060 - Wj",true],"out":["Wj"]}
+{"fn":"folder_keys","args":["\u200E - Lrm",false],"out":["Lrm"]}
+{"fn":"folder_keys","args":["\u200E - Lrm",true],"out":["Lrm"]}
+{"fn":"folder_keys","args":["\u061C - Alm",false],"out":["Alm"]}
+{"fn":"folder_keys","args":["\u061C - Alm",true],"out":["Alm"]}
+{"fn":"folder_keys","args":["\u00AD\u00AD - Two",false],"out":["Two"]}
+{"fn":"folder_keys","args":["\u00AD\u00AD - Two",true],"out":["Two"]}
+{"fn":"folder_keys","args":["\uDB40\uDC01 - Tag",false],"out":["Tag"]}
+{"fn":"folder_keys","args":["\uDB40\uDC01 - Tag",true],"out":["Tag"]}
+{"fn":"folder_keys","args":["\u180E - Mvs",false],"out":["Mvs"]}
+{"fn":"folder_keys","args":["\u180E - Mvs",true],"out":["Mvs"]}
+{"fn":"folder_keys","args":["2001\u200B, Zw",false],"out":["2001\u200B, Zw"]}
+{"fn":"folder_keys","args":["2001\u200B, Zw",true],"out":["2001\u200B, Zw"]}
+{"fn":"folder_keys","args":["2001,\u00AD Sh",false],"out":["2001"," Sh"]}
+{"fn":"folder_keys","args":["2001,\u00AD Sh",true],"out":["2001"," Sh"]}
+{"fn":"folder_keys","args":["2001\u0001, Ct",false],"out":["2001\u0001, Ct"]}
+{"fn":"folder_keys","args":["2001\u0001, Ct",true],"out":["2001\u0001, Ct"]}
+{"fn":"folder_keys","args":["\u0000\u0000 - Nul2",false],"out":["Nul2"]}
+{"fn":"folder_keys","args":["\u0000\u0000 - Nul2",true],"out":["Nul2"]}
+{"fn":"folder_keys","args":["Music",false],"out":["Music"]}
+{"fn":"folder_keys","args":["Music",true],"out":[]}
+{"fn":"folder_keys","args":["Complete",false],"out":["Complete"]}
+{"fn":"folder_keys","args":["Complete",true],"out":[]}
+{"fn":"folder_keys","args":["albums",false],"out":["albums"]}
+{"fn":"folder_keys","args":["albums",true],"out":[]}
+{"fn":"folder_keys","args":["Flac Albums",false],"out":["Flac Albums"]}
+{"fn":"folder_keys","args":["Flac Albums",true],"out":[]}
+{"fn":"folder_keys","args":["Artist",false],"out":["Artist"]}
+{"fn":"folder_keys","args":["Artist",true],"out":["Artist"]}
+{"fn":"folder_keys","args":["The Artist Name",false],"out":["The Artist Name"]}
+{"fn":"folder_keys","args":["The Artist Name",true],"out":["The Artist Name"]}
+{"fn":"folder_keys","args":["Various Artists",false],"out":["Various Artists"]}
+{"fn":"folder_keys","args":["Various Artists",true],"out":["Various Artists"]}
+{"fn":"folder_keys","args":["M?sica",false],"out":["M?sica"]}
+{"fn":"folder_keys","args":["M?sica",true],"out":[]}
+{"fn":"folder_keys","args":["a",false],"out":["a"]}
+{"fn":"folder_keys","args":["a",true],"out":[]}
+{"fn":"folder_keys","args":["",false],"out":[]}
+{"fn":"folder_keys","args":["",true],"out":[]}
+{"fn":"folder_keys","args":["Label",false],"out":["Label"]}
+{"fn":"folder_keys","args":["Label",true],"out":["Label"]}
+{"fn":"folder_keys","args":["2020",false],"out":["2020"]}
+{"fn":"folder_keys","args":["2020",true],"out":["2020"]}
+{"fn":"folder_keys","args":["Artist_Name-Collection-2020",false],"out":["Artist Name","Collection","2020"]}
+{"fn":"folder_keys","args":["Artist_Name-Collection-2020",true],"out":["Artist Name","Collection","2020"]}
+{"fn":"folder_keys","args":["The Album Name",false],"out":["The Album Name"]}
+{"fn":"folder_keys","args":["The Album Name",true],"out":["The Album Name"]}
+{"fn":"folder_keys","args":["@FLAC",false],"out":["@FLAC"]}
+{"fn":"folder_keys","args":["@FLAC",true],"out":[]}
+{"fn":"folder_keys","args":["mp#",false],"out":["mp#"]}
+{"fn":"folder_keys","args":["mp#",true],"out":[]}
+{"fn":"folder_keys","args":["Audio",false],"out":["Audio"]}
+{"fn":"folder_keys","args":["Audio",true],"out":[]}
+{"fn":"folder_keys","args":["\uD83C\uDFB5",false],"out":["\uD83C\uDFB5"]}
+{"fn":"folder_keys","args":["\uD83C\uDFB5",true],"out":["\uD83C\uDFB5"]}

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dark-mode swatches for values/appearance.xml; the inverse is the light one, for the light snackbar. -->
+<resources>
+    <color name="mb_accent_blue">#0A84FF</color>
+    <color name="mb_accent_blue_on">#000000</color>
+    <color name="mb_accent_blue_inverse">#0062CC</color>
+    <color name="mb_accent_teal">#40C8E0</color>
+    <color name="mb_accent_teal_on">#000000</color>
+    <color name="mb_accent_teal_inverse">#0B7480</color>
+    <color name="mb_accent_green">#30D158</color>
+    <color name="mb_accent_green_on">#000000</color>
+    <color name="mb_accent_green_inverse">#1E7A35</color>
+    <color name="mb_accent_orange">#FF9F0A</color>
+    <color name="mb_accent_orange_on">#000000</color>
+    <color name="mb_accent_orange_inverse">#B83000</color>
+    <color name="mb_accent_purple">#BF5AF2</color>
+    <color name="mb_accent_purple_on">#000000</color>
+    <color name="mb_accent_purple_inverse">#8944AB</color>
+    <color name="mb_accent_indigo">#7D7AFF</color>
+    <color name="mb_accent_indigo_on">#000000</color>
+    <color name="mb_accent_indigo_inverse">#4B49C8</color>
+    <color name="mb_accent_graphite">#AEAEB2</color>
+    <color name="mb_accent_graphite_on">#000000</color>
+    <color name="mb_accent_graphite_inverse">#48484A</color>
+</resources>

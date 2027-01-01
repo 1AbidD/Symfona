@@ -1310,6 +1310,11 @@ namespace Seeker
         protected override void OnActivityResult(int requestCode, [GeneratedEnum] Result resultCode, Intent data)
         {
             base.OnActivityResult(requestCode, resultCode, data);
+            if (Seeker.Player.Appearance.HandleResult(this, requestCode, resultCode, data,
+                () => { NotifyRowChanged("appearance.background"); NotifyRowChanged("appearance.player_art"); }))
+            {
+                return;
+            }
 
             //if from manage external settings
             if (CHANGE_WRITE_EXTERNAL_LEGACY == requestCode - 32 || CHANGE_INCOMPLETE_EXTERNAL_LEGACY == requestCode - 32 || UPLOAD_DIR_ADD_WRITE_EXTERNAL_LEGACY == requestCode - 32)

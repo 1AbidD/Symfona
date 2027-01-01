@@ -1,5 +1,7 @@
 /*
  * Copyright (c) 2026 Arsen
+ * Copyright (c) 2026 MusicBay contributors
+ * Modified: a region YouTube Music refuses falls back to US; repeated cookie names are accepted
  *
  * This file is part of MusicBay
  *
@@ -21,6 +23,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using System.Net;
 using System.Net.Http;
 using System.Text;
 using System.Text.Json;
@@ -59,11 +62,16 @@ namespace Common
             { YtKind.Artist, "EgWKAQIgAWoMEA4QChADEAQQCRAF" },
         };
 
-        static readonly HttpClient http = new HttpClient { Timeout = TimeSpan.FromSeconds(20) };
+        /// <summary>Replaced in tests.</summary>
+        public static HttpClient Http = new HttpClient { Timeout = TimeSpan.FromSeconds(20) };
         const string Origin = "https://music.youtube.com";
         // shortcut: stops after this many pages of 100 songs; raise it if people have longer playlists
         const int MaxPages = 20;
         public const string LikedMusicId = "VLLM";
+
+        /// <summary>Two-letter country the results are for. The app sets it from the phone: .NET does not always know it on Android.</summary>
+        public static string Region = SystemRegion();
+        const string FallbackRegion = "US";
 
         /// <summary>Cookies of a signed-in music.youtube.com session, or null to stay anonymous.</summary>
         public static string? Cookie;
@@ -107,7 +115,25 @@ namespace Common
         // JsonObject rather than serializing objects: the trimmed release build has no reflection-based serialization
         static async Task<string> PostAsync(string endpoint, JsonObject body, CancellationToken token)
         {
-            body["context"] = new JsonObject { ["client"] = new JsonObject { ["clientName"] = "WEB_REMIX", ["clientVersion"] = ClientVersion, ["hl"] = "en", ["gl"] = Region() } };
+            string region = Region;
+            var response = await SendAsync(endpoint, body, region, token);
+            // YouTube Music answers 400 for countries it does not serve and for codes it does not know
+            if (response.StatusCode == HttpStatusCode.BadRequest && region != FallbackRegion)
+            {
+                response.Dispose();
+                response = await SendAsync(endpoint, body, FallbackRegion, token);
+                if (response.IsSuccessStatusCode) { Region = FallbackRegion; }
+            }
+            using (response)
+            {
+                response.EnsureSuccessStatusCode();
+                return await response.Content.ReadAsStringAsync();
+            }
+        }
+
+        static async Task<HttpResponseMessage> SendAsync(string endpoint, JsonObject body, string region, CancellationToken token)
+        {
+            body["context"] = new JsonObject { ["client"] = new JsonObject { ["clientName"] = "WEB_REMIX", ["clientVersion"] = ClientVersion, ["hl"] = "en", ["gl"] = region } };
             using var request = new HttpRequestMessage(HttpMethod.Post, Api + endpoint + "?prettyPrint=false")
             {
                 Content = new StringContent(body.ToJsonString(), Encoding.UTF8, "application/json"),
@@ -123,9 +149,7 @@ namespace Common
             }
             // Android's default agent gets a mobile layout that leaves out track durations
             request.Headers.TryAddWithoutValidation("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36");
-            using var response = await http.SendAsync(request, token);
-            response.EnsureSuccessStatusCode();
-            return await response.Content.ReadAsStringAsync();
+            return await Http.SendAsync(request, token);
         }
 
         /// <summary>True when the cookies hold a signed-in session.</summary>
@@ -143,14 +167,15 @@ namespace Common
 
         static string? SapiSid(string cookie)
         {
-            var values = cookie.Split(';').Select(c => c.Trim().Split(new[] { '=' }, 2)).Where(c => c.Length == 2).ToDictionary(c => c[0], c => c[1]);
+            // the same name can appear twice, once per cookie domain or path
+            var values = cookie.Split(';').Select(c => c.Trim().Split(new[] { '=' }, 2)).Where(c => c.Length == 2).GroupBy(c => c[0]).ToDictionary(g => g.Key, g => g.First()[1]);
             return values.TryGetValue("SAPISID", out var id) || values.TryGetValue("__Secure-3PAPISID", out id) ? id : null;
         }
 
-        static string Region()
+        static string SystemRegion()
         {
             try { return RegionInfo.CurrentRegion.TwoLetterISORegionName; }
-            catch (ArgumentException) { return "US"; }
+            catch (ArgumentException) { return FallbackRegion; }
         }
 
         public static List<YtItem> ParseSearch(string json, YtKind kind)

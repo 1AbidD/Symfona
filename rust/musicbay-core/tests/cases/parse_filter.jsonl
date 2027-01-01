@@ -1,0 +1,88 @@
+{"fn":"parse_filter","args":["",false],"out":{"words_to_avoid":[],"words_to_include":[""],"flags":null}}
+{"fn":"parse_filter","args":["",true],"out":{"words_to_avoid":[],"words_to_include":[""],"flags":{"contains_special_flags":false,"min_folders_in_file":0,"min_file_size_mb":0,"min_bit_rate_kbs":0,"is_vbr":false,"is_cbr":false}}}
+{"fn":"parse_filter","args":[" ",false],"out":{"words_to_avoid":[],"words_to_include":["",""],"flags":null}}
+{"fn":"parse_filter","args":[" ",true],"out":{"words_to_avoid":[],"words_to_include":["",""],"flags":{"contains_special_flags":false,"min_folders_in_file":0,"min_file_size_mb":0,"min_bit_rate_kbs":0,"is_vbr":false,"is_cbr":false}}}
+{"fn":"parse_filter","args":["  ",false],"out":{"words_to_avoid":[],"words_to_include":["","",""],"flags":null}}
+{"fn":"parse_filter","args":["  ",true],"out":{"words_to_avoid":[],"words_to_include":["","",""],"flags":{"contains_special_flags":false,"min_folders_in_file":0,"min_file_size_mb":0,"min_bit_rate_kbs":0,"is_vbr":false,"is_cbr":false}}}
+{"fn":"parse_filter","args":["a",false],"out":{"words_to_avoid":[],"words_to_include":["a"],"flags":null}}
+{"fn":"parse_filter","args":["a",true],"out":{"words_to_avoid":[],"words_to_include":["a"],"flags":{"contains_special_flags":false,"min_folders_in_file":0,"min_file_size_mb":0,"min_bit_rate_kbs":0,"is_vbr":false,"is_cbr":false}}}
+{"fn":"parse_filter","args":["a b",false],"out":{"words_to_avoid":[],"words_to_include":["a","b"],"flags":null}}
+{"fn":"parse_filter","args":["a b",true],"out":{"words_to_avoid":[],"words_to_include":["a","b"],"flags":{"contains_special_flags":false,"min_folders_in_file":0,"min_file_size_mb":0,"min_bit_rate_kbs":0,"is_vbr":false,"is_cbr":false}}}
+{"fn":"parse_filter","args":["a  b",false],"out":{"words_to_avoid":[],"words_to_include":["a","","b"],"flags":null}}
+{"fn":"parse_filter","args":["a  b",true],"out":{"words_to_avoid":[],"words_to_include":["a","","b"],"flags":{"contains_special_flags":false,"min_folders_in_file":0,"min_file_size_mb":0,"min_bit_rate_kbs":0,"is_vbr":false,"is_cbr":false}}}
+{"fn":"parse_filter","args":[" lead",false],"out":{"words_to_avoid":[],"words_to_include":["","lead"],"flags":null}}
+{"fn":"parse_filter","args":[" lead",true],"out":{"words_to_avoid":[],"words_to_include":["","lead"],"flags":{"contains_special_flags":false,"min_folders_in_file":0,"min_file_size_mb":0,"min_bit_rate_kbs":0,"is_vbr":false,"is_cbr":false}}}
+{"fn":"parse_filter","args":["trail ",false],"out":{"words_to_avoid":[],"words_to_include":["trail",""],"flags":null}}
+{"fn":"parse_filter","args":["trail ",true],"out":{"words_to_avoid":[],"words_to_include":["trail",""],"flags":{"contains_special_flags":false,"min_folders_in_file":0,"min_file_size_mb":0,"min_bit_rate_kbs":0,"is_vbr":false,"is_cbr":false}}}
+{"fn":"parse_filter","args":["a\tb",false],"out":{"words_to_avoid":[],"words_to_include":["a\tb"],"flags":null}}
+{"fn":"parse_filter","args":["a\tb",true],"out":{"words_to_avoid":[],"words_to_include":["a\tb"],"flags":{"contains_special_flags":false,"min_folders_in_file":0,"min_file_size_mb":0,"min_bit_rate_kbs":0,"is_vbr":false,"is_cbr":false}}}
+{"fn":"parse_filter","args":["-a",false],"out":{"words_to_avoid":["a"],"words_to_include":[],"flags":null}}
+{"fn":"parse_filter","args":["-a",true],"out":{"words_to_avoid":["a"],"words_to_include":[],"flags":{"contains_special_flags":false,"min_folders_in_file":0,"min_file_size_mb":0,"min_bit_rate_kbs":0,"is_vbr":false,"is_cbr":false}}}
+{"fn":"parse_filter","args":["-",false],"out":{"words_to_avoid":[],"words_to_include":[],"flags":null}}
+{"fn":"parse_filter","args":["-",true],"out":{"words_to_avoid":[],"words_to_include":[],"flags":{"contains_special_flags":false,"min_folders_in_file":0,"min_file_size_mb":0,"min_bit_rate_kbs":0,"is_vbr":false,"is_cbr":false}}}
+{"fn":"parse_filter","args":["--a",false],"out":{"words_to_avoid":["-a"],"words_to_include":[],"flags":null}}
+{"fn":"parse_filter","args":["--a",true],"out":{"words_to_avoid":["-a"],"words_to_include":[],"flags":{"contains_special_flags":false,"min_folders_in_file":0,"min_file_size_mb":0,"min_bit_rate_kbs":0,"is_vbr":false,"is_cbr":false}}}
+{"fn":"parse_filter","args":["- a",false],"out":{"words_to_avoid":[],"words_to_include":["a"],"flags":null}}
+{"fn":"parse_filter","args":["- a",true],"out":{"words_to_avoid":[],"words_to_include":["a"],"flags":{"contains_special_flags":false,"min_folders_in_file":0,"min_file_size_mb":0,"min_bit_rate_kbs":0,"is_vbr":false,"is_cbr":false}}}
+{"fn":"parse_filter","args":["a -b -c d",false],"out":{"words_to_avoid":["b","c"],"words_to_include":["a","d"],"flags":null}}
+{"fn":"parse_filter","args":["a -b -c d",true],"out":{"words_to_avoid":["b","c"],"words_to_include":["a","d"],"flags":{"contains_special_flags":false,"min_folders_in_file":0,"min_file_size_mb":0,"min_bit_rate_kbs":0,"is_vbr":false,"is_cbr":false}}}
+{"fn":"parse_filter","args":["mbr:320",false],"out":{"words_to_avoid":[],"words_to_include":["mbr:320"],"flags":null}}
+{"fn":"parse_filter","args":["mbr:320",true],"out":{"words_to_avoid":[],"words_to_include":[],"flags":{"contains_special_flags":true,"min_folders_in_file":0,"min_file_size_mb":0,"min_bit_rate_kbs":320,"is_vbr":false,"is_cbr":false}}}
+{"fn":"parse_filter","args":["minbitrate:128",false],"out":{"words_to_avoid":[],"words_to_include":["minbitrate:128"],"flags":null}}
+{"fn":"parse_filter","args":["minbitrate:128",true],"out":{"words_to_avoid":[],"words_to_include":[],"flags":{"contains_special_flags":true,"min_folders_in_file":0,"min_file_size_mb":0,"min_bit_rate_kbs":128,"is_vbr":false,"is_cbr":false}}}
+{"fn":"parse_filter","args":["mbr:",false],"out":{"words_to_avoid":[],"words_to_include":["mbr:"],"flags":null}}
+{"fn":"parse_filter","args":["mbr:",true],"out":{"words_to_avoid":[],"words_to_include":[],"flags":{"contains_special_flags":true,"min_folders_in_file":0,"min_file_size_mb":0,"min_bit_rate_kbs":0,"is_vbr":false,"is_cbr":false}}}
+{"fn":"parse_filter","args":["mbr:abc",false],"out":{"words_to_avoid":[],"words_to_include":["mbr:abc"],"flags":null}}
+{"fn":"parse_filter","args":["mbr:abc",true],"out":{"words_to_avoid":[],"words_to_include":[],"flags":{"contains_special_flags":true,"min_folders_in_file":0,"min_file_size_mb":0,"min_bit_rate_kbs":0,"is_vbr":false,"is_cbr":false}}}
+{"fn":"parse_filter","args":["mbr:-5",false],"out":{"words_to_avoid":[],"words_to_include":["mbr:-5"],"flags":null}}
+{"fn":"parse_filter","args":["mbr:-5",true],"out":{"words_to_avoid":[],"words_to_include":[],"flags":{"contains_special_flags":true,"min_folders_in_file":0,"min_file_size_mb":0,"min_bit_rate_kbs":-5,"is_vbr":false,"is_cbr":false}}}
+{"fn":"parse_filter","args":["mbr: 5",false],"out":{"words_to_avoid":[],"words_to_include":["mbr:","5"],"flags":null}}
+{"fn":"parse_filter","args":["mbr: 5",true],"out":{"words_to_avoid":[],"words_to_include":["5"],"flags":{"contains_special_flags":true,"min_folders_in_file":0,"min_file_size_mb":0,"min_bit_rate_kbs":0,"is_vbr":false,"is_cbr":false}}}
+{"fn":"parse_filter","args":["mbr:\u002B7",false],"out":{"words_to_avoid":[],"words_to_include":["mbr:\u002B7"],"flags":null}}
+{"fn":"parse_filter","args":["mbr:\u002B7",true],"out":{"words_to_avoid":[],"words_to_include":[],"flags":{"contains_special_flags":true,"min_folders_in_file":0,"min_file_size_mb":0,"min_bit_rate_kbs":7,"is_vbr":false,"is_cbr":false}}}
+{"fn":"parse_filter","args":["mbr:7\u0000",false],"out":{"words_to_avoid":[],"words_to_include":["mbr:7\u0000"],"flags":null}}
+{"fn":"parse_filter","args":["mbr:7\u0000",true],"out":{"words_to_avoid":[],"words_to_include":[],"flags":{"contains_special_flags":true,"min_folders_in_file":0,"min_file_size_mb":0,"min_bit_rate_kbs":7,"is_vbr":false,"is_cbr":false}}}
+{"fn":"parse_filter","args":["mbr:7 ",false],"out":{"words_to_avoid":[],"words_to_include":["mbr:7",""],"flags":null}}
+{"fn":"parse_filter","args":["mbr:7 ",true],"out":{"words_to_avoid":[],"words_to_include":[""],"flags":{"contains_special_flags":true,"min_folders_in_file":0,"min_file_size_mb":0,"min_bit_rate_kbs":7,"is_vbr":false,"is_cbr":false}}}
+{"fn":"parse_filter","args":["mbr:99999999999",false],"out":{"words_to_avoid":[],"words_to_include":["mbr:99999999999"],"flags":null}}
+{"fn":"parse_filter","args":["mbr:99999999999",true],"out":{"words_to_avoid":[],"words_to_include":[],"flags":{"contains_special_flags":true,"min_folders_in_file":0,"min_file_size_mb":0,"min_bit_rate_kbs":0,"is_vbr":false,"is_cbr":false}}}
+{"fn":"parse_filter","args":["mfs:10",false],"out":{"words_to_avoid":[],"words_to_include":["mfs:10"],"flags":null}}
+{"fn":"parse_filter","args":["mfs:10",true],"out":{"words_to_avoid":[],"words_to_include":[],"flags":{"contains_special_flags":true,"min_folders_in_file":0,"min_file_size_mb":10,"min_bit_rate_kbs":0,"is_vbr":false,"is_cbr":false}}}
+{"fn":"parse_filter","args":["minfilesize:3",false],"out":{"words_to_avoid":[],"words_to_include":["minfilesize:3"],"flags":null}}
+{"fn":"parse_filter","args":["minfilesize:3",true],"out":{"words_to_avoid":[],"words_to_include":[],"flags":{"contains_special_flags":true,"min_folders_in_file":0,"min_file_size_mb":3,"min_bit_rate_kbs":0,"is_vbr":false,"is_cbr":false}}}
+{"fn":"parse_filter","args":["mfif:2",false],"out":{"words_to_avoid":[],"words_to_include":["mfif:2"],"flags":null}}
+{"fn":"parse_filter","args":["mfif:2",true],"out":{"words_to_avoid":[],"words_to_include":[],"flags":{"contains_special_flags":true,"min_folders_in_file":2,"min_file_size_mb":0,"min_bit_rate_kbs":0,"is_vbr":false,"is_cbr":false}}}
+{"fn":"parse_filter","args":["minfilesinfolder:4",false],"out":{"words_to_avoid":[],"words_to_include":["minfilesinfolder:4"],"flags":null}}
+{"fn":"parse_filter","args":["minfilesinfolder:4",true],"out":{"words_to_avoid":[],"words_to_include":[],"flags":{"contains_special_flags":true,"min_folders_in_file":4,"min_file_size_mb":0,"min_bit_rate_kbs":0,"is_vbr":false,"is_cbr":false}}}
+{"fn":"parse_filter","args":["mfif:x",false],"out":{"words_to_avoid":[],"words_to_include":["mfif:x"],"flags":null}}
+{"fn":"parse_filter","args":["mfif:x",true],"out":{"words_to_avoid":[],"words_to_include":[],"flags":{"contains_special_flags":true,"min_folders_in_file":0,"min_file_size_mb":0,"min_bit_rate_kbs":0,"is_vbr":false,"is_cbr":false}}}
+{"fn":"parse_filter","args":["isvbr",false],"out":{"words_to_avoid":[],"words_to_include":["isvbr"],"flags":null}}
+{"fn":"parse_filter","args":["isvbr",true],"out":{"words_to_avoid":[],"words_to_include":[],"flags":{"contains_special_flags":true,"min_folders_in_file":0,"min_file_size_mb":0,"min_bit_rate_kbs":0,"is_vbr":true,"is_cbr":false}}}
+{"fn":"parse_filter","args":["iscbr",false],"out":{"words_to_avoid":[],"words_to_include":["iscbr"],"flags":null}}
+{"fn":"parse_filter","args":["iscbr",true],"out":{"words_to_avoid":[],"words_to_include":[],"flags":{"contains_special_flags":true,"min_folders_in_file":0,"min_file_size_mb":0,"min_bit_rate_kbs":0,"is_vbr":false,"is_cbr":true}}}
+{"fn":"parse_filter","args":["ISVBR",false],"out":{"words_to_avoid":[],"words_to_include":["ISVBR"],"flags":null}}
+{"fn":"parse_filter","args":["ISVBR",true],"out":{"words_to_avoid":[],"words_to_include":["ISVBR"],"flags":{"contains_special_flags":false,"min_folders_in_file":0,"min_file_size_mb":0,"min_bit_rate_kbs":0,"is_vbr":false,"is_cbr":false}}}
+{"fn":"parse_filter","args":["isvbr2",false],"out":{"words_to_avoid":[],"words_to_include":["isvbr2"],"flags":null}}
+{"fn":"parse_filter","args":["isvbr2",true],"out":{"words_to_avoid":[],"words_to_include":["isvbr2"],"flags":{"contains_special_flags":false,"min_folders_in_file":0,"min_file_size_mb":0,"min_bit_rate_kbs":0,"is_vbr":false,"is_cbr":false}}}
+{"fn":"parse_filter","args":["xmbr:5y",false],"out":{"words_to_avoid":[],"words_to_include":["xmbr:5y"],"flags":null}}
+{"fn":"parse_filter","args":["xmbr:5y",true],"out":{"words_to_avoid":[],"words_to_include":[],"flags":{"contains_special_flags":true,"min_folders_in_file":0,"min_file_size_mb":0,"min_bit_rate_kbs":0,"is_vbr":false,"is_cbr":false}}}
+{"fn":"parse_filter","args":["mfs:mbr:3",false],"out":{"words_to_avoid":[],"words_to_include":["mfs:mbr:3"],"flags":null}}
+{"fn":"parse_filter","args":["mfs:mbr:3",true],"out":{"words_to_avoid":[],"words_to_include":[],"flags":{"contains_special_flags":true,"min_folders_in_file":0,"min_file_size_mb":0,"min_bit_rate_kbs":0,"is_vbr":false,"is_cbr":false}}}
+{"fn":"parse_filter","args":["mbr:1 mbr:2",false],"out":{"words_to_avoid":[],"words_to_include":["mbr:1","mbr:2"],"flags":null}}
+{"fn":"parse_filter","args":["mbr:1 mbr:2",true],"out":{"words_to_avoid":[],"words_to_include":[],"flags":{"contains_special_flags":true,"min_folders_in_file":0,"min_file_size_mb":0,"min_bit_rate_kbs":2,"is_vbr":false,"is_cbr":false}}}
+{"fn":"parse_filter","args":["mbr:1 mbr:x",false],"out":{"words_to_avoid":[],"words_to_include":["mbr:1","mbr:x"],"flags":null}}
+{"fn":"parse_filter","args":["mbr:1 mbr:x",true],"out":{"words_to_avoid":[],"words_to_include":[],"flags":{"contains_special_flags":true,"min_folders_in_file":0,"min_file_size_mb":0,"min_bit_rate_kbs":1,"is_vbr":false,"is_cbr":false}}}
+{"fn":"parse_filter","args":["mbr:1:2",false],"out":{"words_to_avoid":[],"words_to_include":["mbr:1:2"],"flags":null}}
+{"fn":"parse_filter","args":["mbr:1:2",true],"out":{"words_to_avoid":[],"words_to_include":[],"flags":{"contains_special_flags":true,"min_folders_in_file":0,"min_file_size_mb":0,"min_bit_rate_kbs":1,"is_vbr":false,"is_cbr":false}}}
+{"fn":"parse_filter","args":["-mbr:5",false],"out":{"words_to_avoid":["mbr:5"],"words_to_include":[],"flags":null}}
+{"fn":"parse_filter","args":["-mbr:5",true],"out":{"words_to_avoid":[],"words_to_include":[],"flags":{"contains_special_flags":true,"min_folders_in_file":0,"min_file_size_mb":0,"min_bit_rate_kbs":5,"is_vbr":false,"is_cbr":false}}}
+{"fn":"parse_filter","args":["-isvbr",false],"out":{"words_to_avoid":["isvbr"],"words_to_include":[],"flags":null}}
+{"fn":"parse_filter","args":["-isvbr",true],"out":{"words_to_avoid":["isvbr"],"words_to_include":[],"flags":{"contains_special_flags":false,"min_folders_in_file":0,"min_file_size_mb":0,"min_bit_rate_kbs":0,"is_vbr":false,"is_cbr":false}}}
+{"fn":"parse_filter","args":["flac -mp3 mbr:320 isvbr",false],"out":{"words_to_avoid":["mp3"],"words_to_include":["flac","mbr:320","isvbr"],"flags":null}}
+{"fn":"parse_filter","args":["flac -mp3 mbr:320 isvbr",true],"out":{"words_to_avoid":["mp3"],"words_to_include":["flac"],"flags":{"contains_special_flags":true,"min_folders_in_file":0,"min_file_size_mb":0,"min_bit_rate_kbs":320,"is_vbr":true,"is_cbr":false}}}
+{"fn":"parse_filter","args":["\u00E9moji \uD83C\uDFB5 -\u65E5\u672C",false],"out":{"words_to_avoid":["\u65E5\u672C"],"words_to_include":["\u00E9moji","\uD83C\uDFB5"],"flags":null}}
+{"fn":"parse_filter","args":["\u00E9moji \uD83C\uDFB5 -\u65E5\u672C",true],"out":{"words_to_avoid":["\u65E5\u672C"],"words_to_include":["\u00E9moji","\uD83C\uDFB5"],"flags":{"contains_special_flags":false,"min_folders_in_file":0,"min_file_size_mb":0,"min_bit_rate_kbs":0,"is_vbr":false,"is_cbr":false}}}
+{"fn":"parse_filter","args":["mfs:\uFF15",false],"out":{"words_to_avoid":[],"words_to_include":["mfs:\uFF15"],"flags":null}}
+{"fn":"parse_filter","args":["mfs:\uFF15",true],"out":{"words_to_avoid":[],"words_to_include":[],"flags":{"contains_special_flags":true,"min_folders_in_file":0,"min_file_size_mb":0,"min_bit_rate_kbs":0,"is_vbr":false,"is_cbr":false}}}
+{"fn":"parse_filter","args":["mbr:\u0663",false],"out":{"words_to_avoid":[],"words_to_include":["mbr:\u0663"],"flags":null}}
+{"fn":"parse_filter","args":["mbr:\u0663",true],"out":{"words_to_avoid":[],"words_to_include":[],"flags":{"contains_special_flags":true,"min_folders_in_file":0,"min_file_size_mb":0,"min_bit_rate_kbs":0,"is_vbr":false,"is_cbr":false}}}

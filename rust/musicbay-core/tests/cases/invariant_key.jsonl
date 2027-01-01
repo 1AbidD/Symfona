@@ -1,0 +1,142 @@
+{"fn":"invariant_key","args":["The Album Name (WEB) (2CD)"],"out":"the album name (web) (2cd)"}
+{"fn":"invariant_key","args":["The Album Name - The Artist Name 2020"],"out":"the album name  the artist name 2020"}
+{"fn":"invariant_key","args":["2020 - The Album Name"],"out":"2020  the album name"}
+{"fn":"invariant_key","args":["The Album Name (live) (album) (single) (compilation) (video)"],"out":"the album name (live) (album) (single) (compilation) (video)"}
+{"fn":"invariant_key","args":["The Album Name (Label, 2020)"],"out":"the album name (label 2020)"}
+{"fn":"invariant_key","args":["The Album Name 2xLP (1996-10) [24B-96kHz] [OPUS 192]"],"out":"the album name 2xlp (199610) [24b96khz] [opus 192]"}
+{"fn":"invariant_key","args":["NAME_CD2_Label_Year_Flac"],"out":"namecd2labelyearflac"}
+{"fn":"invariant_key","args":["Album Name (1994.01.01)"],"out":"album name (1994.01.01)"}
+{"fn":"invariant_key","args":["Artist_Name-Album_Name-WEB-2021-ESG"],"out":"artistnamealbumnameweb2021esg"}
+{"fn":"invariant_key","args":["Album (1994)"],"out":"album (1994)"}
+{"fn":"invariant_key","args":["Album (1999)"],"out":"album (1999)"}
+{"fn":"invariant_key","args":["Album (Remastered)"],"out":"album (remastered)"}
+{"fn":"invariant_key","args":["The Helloworlds"],"out":"the helloworlds"}
+{"fn":"invariant_key","args":["the helloworlds"],"out":"the helloworlds"}
+{"fn":"invariant_key","args":["THE HELLOWORLDS"],"out":"the helloworlds"}
+{"fn":"invariant_key","args":["1999-12-31 - Live at Venue"],"out":"19991231  live at venue"}
+{"fn":"invariant_key","args":["1999-13-01 Bad Date"],"out":"19991301 bad date"}
+{"fn":"invariant_key","args":["2001, Something"],"out":"2001 something"}
+{"fn":"invariant_key","args":["2001. Other"],"out":"2001. other"}
+{"fn":"invariant_key","args":["2001,Tight"],"out":"2001tight"}
+{"fn":"invariant_key","args":[" - Leading Dash"],"out":"  leading dash"}
+{"fn":"invariant_key","args":["@eaDir"],"out":"@eadir"}
+{"fn":"invariant_key","args":["!!!"],"out":"!!!"}
+{"fn":"invariant_key","args":["Artist - Album [FLAC 24bit]"],"out":"artist  album [flac 24bit]"}
+{"fn":"invariant_key","args":["Artist - Album (MP3 320)"],"out":"artist  album (mp3 320)"}
+{"fn":"invariant_key","args":["Artist - Album {v0}"],"out":"artist  album {v0}"}
+{"fn":"invariant_key","args":["Various Artists - Hits (CD1)"],"out":"various artists  hits (cd1)"}
+{"fn":"invariant_key","args":["VA - Hits (cd 2)"],"out":"va  hits (cd 2)"}
+{"fn":"invariant_key","args":["V.A. - Hits (Disc1)"],"out":"v.a.  hits (disc1)"}
+{"fn":"invariant_key","args":["Rock and Roll - It\u0027s Done"],"out":"rock \u0026 roll  its done"}
+{"fn":"invariant_key","args":["x"],"out":"x"}
+{"fn":"invariant_key","args":["CD1"],"out":"disc 1"}
+{"fn":"invariant_key","args":["Disc2"],"out":"disc 2"}
+{"fn":"invariant_key","args":["a-_-b"],"out":"ab"}
+{"fn":"invariant_key","args":["a_b-c d"],"out":"abc d"}
+{"fn":"invariant_key","args":["\u00DCn\u00EFc\u00F6d\u00E9 \u00C5lbum (\u015Cp\u00EBc\u00EF\u00E5l)"],"out":"\u00FCn\u00EFc\u00F6d\u00E9 \u00E5lbum (\u015Dp\u00EBc\u00EF\u00E5l)"}
+{"fn":"invariant_key","args":["\u65E5\u672C\u8A9E\u30A2\u30EB\u30D0\u30E0 (2010)"],"out":"\u65E5\u672C\u8A9E\u30A2\u30EB\u30D0\u30E0 (2010)"}
+{"fn":"invariant_key","args":["Album \uD83C\uDFB5 (Deluxe)"],"out":"album \uD83C\uDFB5 (deluxe)"}
+{"fn":"invariant_key","args":["\u0130stanbul (Live)"],"out":"\u0130stanbul (live)"}
+{"fn":"invariant_key","args":["\u0131stanbul (live)"],"out":"\u0131stanbul (live)"}
+{"fn":"invariant_key","args":["\u03A3\u038A\u03A3\u03A5\u03A6\u039F\u03A3 (\u0391\u039B\u039C\u03A0\u039F\u03A5\u039C)"],"out":"\u03C3\u03AF\u03C3\u03C5\u03C6\u03BF\u03C3 (\u03B1\u03BB\u03BC\u03C0\u03BF\u03C5\u03BC)"}
+{"fn":"invariant_key","args":["Stra\u00DFe (STRASSE)"],"out":"stra\u00DFe (strasse)"}
+{"fn":"invariant_key","args":["\u017Fun (SUN)"],"out":"\u017Fun (sun)"}
+{"fn":"invariant_key","args":["\u00AD - Soft Hyphen Lead"],"out":"\u00AD  soft hyphen lead"}
+{"fn":"invariant_key","args":["\u0000 - Nul Lead"],"out":"\u0000  nul lead"}
+{"fn":"invariant_key","args":["\u200D - Zwj Lead"],"out":"\u200D  zwj lead"}
+{"fn":"invariant_key","args":["2001\u00AD, Soft"],"out":"2001\u00AD soft"}
+{"fn":"invariant_key","args":["Album (\u0663\u0662\u0660k)"],"out":"album (\u0663\u0662\u0660k)"}
+{"fn":"invariant_key","args":["Album (320\u212Abps)"],"out":"album (320kbps)"}
+{"fn":"invariant_key","args":["Album _ Part _ Two"],"out":"album  part  two"}
+{"fn":"invariant_key","args":["Album{Weird}Braces[x](y)"],"out":"album{weird}braces[x](y)"}
+{"fn":"invariant_key","args":["(Only Paren)"],"out":"(only paren)"}
+{"fn":"invariant_key","args":["Album ((Double))"],"out":"album ((double))"}
+{"fn":"invariant_key","args":["2020"],"out":"2020"}
+{"fn":"invariant_key","args":["1899 - Too Old"],"out":"1899  too old"}
+{"fn":"invariant_key","args":["2045 - Too New"],"out":"2045  too new"}
+{"fn":"invariant_key","args":["2044 - Edge"],"out":"2044  edge"}
+{"fn":"invariant_key","args":["1900-01-01"],"out":"19000101"}
+{"fn":"invariant_key","args":["1900-1-01 x"],"out":"1900101 x"}
+{"fn":"invariant_key","args":["1900- 1- 1 y"],"out":"1900 1 1 y"}
+{"fn":"invariant_key","args":["1900-\u002B1-01 z"],"out":"1900\u002B101 z"}
+{"fn":"invariant_key","args":[" 2000 - Space Lead"],"out":" 2000  space lead"}
+{"fn":"invariant_key","args":["Album (mp3 flac)"],"out":"album (mp3 flac)"}
+{"fn":"invariant_key","args":["Album (16-44.1)"],"out":"album (1644.1)"}
+{"fn":"invariant_key","args":["Album (16/44)"],"out":"album (16/44)"}
+{"fn":"invariant_key","args":["Album (@320)"],"out":"album (@320)"}
+{"fn":"invariant_key","args":["Album (@)"],"out":"album (@)"}
+{"fn":"invariant_key","args":["Album (V0)"],"out":"album (v0)"}
+{"fn":"invariant_key","args":["Album (v\u0663)"],"out":"album (v\u0663)"}
+{"fn":"invariant_key","args":["Album (CBR)"],"out":"album (cbr)"}
+{"fn":"invariant_key","args":["Album (44.1)"],"out":"album (44.1)"}
+{"fn":"invariant_key","args":["Album (123)"],"out":"album (123)"}
+{"fn":"invariant_key","args":["Album (128)"],"out":"album (128)"}
+{"fn":"invariant_key","args":["Album (24bit 96khz)"],"out":"album (24bit 96khz)"}
+{"fn":"invariant_key","args":["Album (320 kbps)"],"out":"album (320 kbps)"}
+{"fn":"invariant_key","args":["Album (1644.1)"],"out":"album (1644.1)"}
+{"fn":"invariant_key","args":["Album (16-)"],"out":"album (16)"}
+{"fn":"invariant_key","args":["Album (16.)"],"out":"album (16.)"}
+{"fn":"invariant_key","args":["Album (mp3\t320)"],"out":"album (mp3\t320)"}
+{"fn":"invariant_key","args":["Album (mp3\u00A0320)"],"out":"album (mp3\u00A0320)"}
+{"fn":"invariant_key","args":["Album ( , a,, b ,)"],"out":"album (  a b )"}
+{"fn":"invariant_key","args":["Album (a, b, c)"],"out":"album (a b c)"}
+{"fn":"invariant_key","args":["Album [a, b]"],"out":"album [a b]"}
+{"fn":"invariant_key","args":["Album - (x)"],"out":"album  (x)"}
+{"fn":"invariant_key","args":["Album -(x)"],"out":"album (x)"}
+{"fn":"invariant_key","args":["Album- x"],"out":"album x"}
+{"fn":"invariant_key","args":["Album -x- y"],"out":"album x y"}
+{"fn":"invariant_key","args":["\t Album \t"],"out":"\t album \t"}
+{"fn":"invariant_key","args":["-"],"out":""}
+{"fn":"invariant_key","args":["- "],"out":" "}
+{"fn":"invariant_key","args":[" -"],"out":" "}
+{"fn":"invariant_key","args":["()"],"out":"()"}
+{"fn":"invariant_key","args":["[]"],"out":"[]"}
+{"fn":"invariant_key","args":["a and b"],"out":"a \u0026 b"}
+{"fn":"invariant_key","args":["Andand"],"out":"\u0026\u0026"}
+{"fn":"invariant_key","args":["\uD83C\uDFB5"],"out":"\uD83C\uDFB5"}
+{"fn":"invariant_key","args":["\u0001 - Ctl"],"out":"\u0001  ctl"}
+{"fn":"invariant_key","args":["\u007F - Del"],"out":"\u007F  del"}
+{"fn":"invariant_key","args":["\u0085 - Nel"],"out":"\u0085  nel"}
+{"fn":"invariant_key","args":["\u200B - Zwsp"],"out":"\u200B  zwsp"}
+{"fn":"invariant_key","args":["\uFEFF - Bom"],"out":"\uFEFF  bom"}
+{"fn":"invariant_key","args":["\u034F - Cgj"],"out":"\u034F  cgj"}
+{"fn":"invariant_key","args":[" \u00AD- Mid"],"out":" \u00AD mid"}
+{"fn":"invariant_key","args":[" -\u00AD Mid2"],"out":" \u00AD mid2"}
+{"fn":"invariant_key","args":["\u0301 - Mark"],"out":"\u0301  mark"}
+{"fn":"invariant_key","args":["\uFE0F - Vs"],"out":"\uFE0F  vs"}
+{"fn":"invariant_key","args":["\u2060 - Wj"],"out":"\u2060  wj"}
+{"fn":"invariant_key","args":["\u200E - Lrm"],"out":"\u200E  lrm"}
+{"fn":"invariant_key","args":["\u061C - Alm"],"out":"\u061C  alm"}
+{"fn":"invariant_key","args":["\u00AD\u00AD - Two"],"out":"\u00AD\u00AD  two"}
+{"fn":"invariant_key","args":["\uDB40\uDC01 - Tag"],"out":"\uDB40\uDC01  tag"}
+{"fn":"invariant_key","args":["\u180E - Mvs"],"out":"\u180E  mvs"}
+{"fn":"invariant_key","args":["2001\u200B, Zw"],"out":"2001\u200B zw"}
+{"fn":"invariant_key","args":["2001,\u00AD Sh"],"out":"2001\u00AD sh"}
+{"fn":"invariant_key","args":["2001\u0001, Ct"],"out":"2001\u0001 ct"}
+{"fn":"invariant_key","args":["\u0000\u0000 - Nul2"],"out":"\u0000\u0000  nul2"}
+{"fn":"invariant_key","args":["Music"],"out":"music"}
+{"fn":"invariant_key","args":["Complete"],"out":"complete"}
+{"fn":"invariant_key","args":["albums"],"out":"albums"}
+{"fn":"invariant_key","args":["Flac Albums"],"out":"flac albums"}
+{"fn":"invariant_key","args":["Artist"],"out":"artist"}
+{"fn":"invariant_key","args":["The Artist Name"],"out":"the artist name"}
+{"fn":"invariant_key","args":["Various Artists"],"out":"V.A."}
+{"fn":"invariant_key","args":["M?sica"],"out":"m?sica"}
+{"fn":"invariant_key","args":["a"],"out":"a"}
+{"fn":"invariant_key","args":[""],"out":""}
+{"fn":"invariant_key","args":["Label"],"out":"label"}
+{"fn":"invariant_key","args":["2020"],"out":"2020"}
+{"fn":"invariant_key","args":["Artist_Name-Collection-2020"],"out":"artistnamecollection2020"}
+{"fn":"invariant_key","args":["The Album Name"],"out":"the album name"}
+{"fn":"invariant_key","args":["@FLAC"],"out":"@flac"}
+{"fn":"invariant_key","args":["mp#"],"out":"mp#"}
+{"fn":"invariant_key","args":["Audio"],"out":"audio"}
+{"fn":"invariant_key","args":["\uD83C\uDFB5"],"out":"\uD83C\uDFB5"}
+{"fn":"invariant_key","args":["cd 1"],"out":"disc 1"}
+{"fn":"invariant_key","args":["va"],"out":"V.A."}
+{"fn":"invariant_key","args":["various artists"],"out":"V.A."}
+{"fn":"invariant_key","args":["v.a."],"out":"V.A."}
+{"fn":"invariant_key","args":["CD-1"],"out":"disc 1"}
+{"fn":"invariant_key","args":["c,d\u00272"],"out":"disc 2"}
+{"fn":"invariant_key","args":["AND"],"out":"\u0026"}
+{"fn":"invariant_key","args":["and"],"out":"\u0026"}

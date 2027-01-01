@@ -1,0 +1,241 @@
+{
+  "scenario": "requests_time_out",
+  "username": "user",
+  "password": "pass",
+  "message_timeout": 500,
+  "disconnect_at_end": true,
+  "auto_acknowledge": true,
+  "listen_port": null,
+  "peer_connect_timeout": 10000,
+  "peer_inactivity_timeout": 15000,
+  "rules": [
+    {
+      "code": 1,
+      "reply": "1d00000001000000010700000057656c636f6d650100007f040000006861736800",
+      "close": false,
+      "peer": null,
+      "peer_sends": null
+    }
+  ],
+  "peer_rules": [],
+  "peer_on_connect": null,
+  "greet_only": null,
+  "peer_later": null,
+  "distributed_connect_timeout": 10000,
+  "transfer_data": null,
+  "transfer_cut": -1,
+  "remote_token": 0,
+  "transfer_pierce_token": -1,
+  "sharing": false,
+  "receive_offset": -1,
+  "receive_linger": false,
+  "result": "ok",
+  "calls": [
+    {
+      "method": "JoinRoom",
+      "args": [
+        "room",
+        false
+      ],
+      "result": {
+        "error": "NoResponseException",
+        "message": "The server didn\u0027t respond to the request to join chat room room. This probably indicates that the room is already joined."
+      }
+    },
+    {
+      "method": "LeaveRoom",
+      "args": [
+        "room"
+      ],
+      "result": {
+        "error": "NoResponseException",
+        "message": "The server didn\u0027t respond to the request to leave chat room room.  This probably indicates that the room is not joined."
+      }
+    },
+    {
+      "method": "GetRoomList",
+      "args": [],
+      "result": {
+        "error": "TimeoutException",
+        "message": "The wait timed out after 500 milliseconds"
+      }
+    },
+    {
+      "method": "GetUserStatistics",
+      "args": [
+        "bob"
+      ],
+      "result": {
+        "error": "TimeoutException",
+        "message": "The wait timed out after 500 milliseconds"
+      }
+    },
+    {
+      "method": "AddPrivateRoomMember",
+      "args": [
+        "club",
+        "a"
+      ],
+      "result": {
+        "error": "TimeoutException",
+        "message": "The wait timed out after 500 milliseconds"
+      }
+    }
+  ],
+  "log": [
+    {
+      "event": "StateChanged",
+      "args": [
+        1,
+        8,
+        "Connecting",
+        null
+      ]
+    },
+    {
+      "event": "StateChanged",
+      "args": [
+        8,
+        2,
+        "Connected to ",
+        null
+      ]
+    },
+    {
+      "event": "Connected",
+      "args": []
+    },
+    {
+      "event": "StateChanged",
+      "args": [
+        2,
+        18,
+        "Logging in",
+        null
+      ]
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "400000000100000004000000757365720400000070617373aa000000200000003633653738306333663332316431333130396337316266383138303534373665971c0000"
+    },
+    {
+      "conn": "server",
+      "dir": "s2c",
+      "hex": "1d00000001000000010700000057656c636f6d650100007f040000006861736800"
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "080000000200000050c30000"
+    },
+    {
+      "event": "ServerInfoReceived",
+      "args": [
+        {
+          "IsSupporter": false,
+          "ParentMinSpeed": null,
+          "ParentSpeedRatio": null,
+          "WishlistInterval": null
+        }
+      ]
+    },
+    {
+      "event": "StateChanged",
+      "args": [
+        18,
+        6,
+        "Logged in",
+        null
+      ]
+    },
+    {
+      "event": "LoggedIn",
+      "args": []
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "080000000200000050c30000"
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "050000008d00000000"
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "080000007e00000000000000"
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "0c0000007f0000000400000075736572"
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "050000006400000000"
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "050000004700000001"
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "100000000e00000004000000726f6f6d00000000"
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "0c0000000f00000004000000726f6f6d"
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "0400000040000000"
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "0b0000002400000003000000626f62"
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "110000008600000004000000636c75620100000061"
+    },
+    {
+      "event": "StateChanged",
+      "args": [
+        6,
+        32,
+        "test done",
+        null
+      ]
+    },
+    {
+      "event": "StateChanged",
+      "args": [
+        32,
+        1,
+        "test done",
+        null
+      ]
+    },
+    {
+      "event": "Disconnected",
+      "args": [
+        "test done",
+        null
+      ]
+    },
+    {
+      "conn": "server",
+      "closed_by": "client"
+    }
+  ]
+}

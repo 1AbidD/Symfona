@@ -1,0 +1,76 @@
+{"fn":"single_file_attribute","args":["mp3"],"out":true}
+{"fn":"single_file_attribute","args":["flac"],"out":true}
+{"fn":"single_file_attribute","args":["wav"],"out":true}
+{"fn":"single_file_attribute","args":["wma"],"out":true}
+{"fn":"single_file_attribute","args":["aac"],"out":true}
+{"fn":"single_file_attribute","args":["mp4"],"out":true}
+{"fn":"single_file_attribute","args":["aiff"],"out":true}
+{"fn":"single_file_attribute","args":["ogg"],"out":true}
+{"fn":"single_file_attribute","args":["opus"],"out":true}
+{"fn":"single_file_attribute","args":["320"],"out":true}
+{"fn":"single_file_attribute","args":["192k"],"out":true}
+{"fn":"single_file_attribute","args":["mp3 320"],"out":true}
+{"fn":"single_file_attribute","args":["mp3 192"],"out":true}
+{"fn":"single_file_attribute","args":["mp3 v0"],"out":true}
+{"fn":"single_file_attribute","args":["mp3 128"],"out":true}
+{"fn":"single_file_attribute","args":["320 kbps"],"out":true}
+{"fn":"single_file_attribute","args":["320kbps"],"out":true}
+{"fn":"single_file_attribute","args":["m4a 128"],"out":true}
+{"fn":"single_file_attribute","args":["v0"],"out":true}
+{"fn":"single_file_attribute","args":["mp3 320kbps"],"out":true}
+{"fn":"single_file_attribute","args":["@192"],"out":true}
+{"fn":"single_file_attribute","args":["@320"],"out":true}
+{"fn":"single_file_attribute","args":["flac 24bit"],"out":true}
+{"fn":"single_file_attribute","args":["mp3 320 44"],"out":true}
+{"fn":"single_file_attribute","args":["mp3 160"],"out":true}
+{"fn":"single_file_attribute","args":["mp3 224"],"out":true}
+{"fn":"single_file_attribute","args":["opus 128"],"out":true}
+{"fn":"single_file_attribute","args":["m4a 256"],"out":true}
+{"fn":"single_file_attribute","args":["mp3 320 cbr"],"out":true}
+{"fn":"single_file_attribute","args":["flac 16/44"],"out":true}
+{"fn":"single_file_attribute","args":["MP3"],"out":true}
+{"fn":"single_file_attribute","args":["Flac 24Bit"],"out":true}
+{"fn":"single_file_attribute","args":["mp3 flac"],"out":false}
+{"fn":"single_file_attribute","args":["mp3 123"],"out":false}
+{"fn":"single_file_attribute","args":["44.1"],"out":false}
+{"fn":"single_file_attribute","args":["16-44.1"],"out":true}
+{"fn":"single_file_attribute","args":["16/44.1"],"out":true}
+{"fn":"single_file_attribute","args":["1644.1"],"out":false}
+{"fn":"single_file_attribute","args":["16-"],"out":false}
+{"fn":"single_file_attribute","args":["16."],"out":false}
+{"fn":"single_file_attribute","args":["16.x"],"out":false}
+{"fn":"single_file_attribute","args":["320x"],"out":false}
+{"fn":"single_file_attribute","args":["kbps"],"out":true}
+{"fn":"single_file_attribute","args":["KHZ"],"out":true}
+{"fn":"single_file_attribute","args":["bits"],"out":true}
+{"fn":"single_file_attribute","args":["bit"],"out":true}
+{"fn":"single_file_attribute","args":["@"],"out":false}
+{"fn":"single_file_attribute","args":["@3a"],"out":false}
+{"fn":"single_file_attribute","args":["v"],"out":false}
+{"fn":"single_file_attribute","args":["vv"],"out":false}
+{"fn":"single_file_attribute","args":["V9"],"out":true}
+{"fn":"single_file_attribute","args":["cbr"],"out":true}
+{"fn":"single_file_attribute","args":["VBR"],"out":true}
+{"fn":"single_file_attribute","args":[""],"out":false}
+{"fn":"single_file_attribute","args":[" "],"out":false}
+{"fn":"single_file_attribute","args":["\t"],"out":false}
+{"fn":"single_file_attribute","args":["mp3  320"],"out":true}
+{"fn":"single_file_attribute","args":["mp3\t\t320"],"out":true}
+{"fn":"single_file_attribute","args":[" mp3 "],"out":true}
+{"fn":"single_file_attribute","args":["mp3\u00A0320"],"out":false}
+{"fn":"single_file_attribute","args":["\u0663\u0662\u0660"],"out":false}
+{"fn":"single_file_attribute","args":["\u0663\u0662\u0660k"],"out":true}
+{"fn":"single_file_attribute","args":["320\u212Abps"],"out":true}
+{"fn":"single_file_attribute","args":["320\u212A"],"out":true}
+{"fn":"single_file_attribute","args":["\u0130"],"out":false}
+{"fn":"single_file_attribute","args":["mp3 \uD83C\uDFB5"],"out":false}
+{"fn":"single_file_attribute","args":["@\u0663"],"out":true}
+{"fn":"single_file_attribute","args":["v\u0663"],"out":true}
+{"fn":"single_file_attribute","args":["48"],"out":true}
+{"fn":"single_file_attribute","args":["44"],"out":true}
+{"fn":"single_file_attribute","args":["64khz"],"out":true}
+{"fn":"single_file_attribute","args":["2147483648"],"out":false}
+{"fn":"single_file_attribute","args":["0320"],"out":true}
+{"fn":"single_file_attribute","args":["-320"],"out":false}
+{"fn":"single_file_attribute","args":["\u002B320"],"out":false}
+{"fn":"single_file_attribute","args":["mp\u017F3"],"out":false}

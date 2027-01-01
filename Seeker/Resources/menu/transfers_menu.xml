@@ -12,6 +12,14 @@
     />
 
     <item
+        android:id="@+id/action_sort"
+        android:title="@string/transfers_sort"
+        app:iconTint="?attr/appBarIconColor"
+        app:showAsAction="always"
+        android:icon="@drawable/sort_24dp"
+    />
+
+    <item
         android:id="@+id/action_toggle_group_by"
         android:title="Toggle Group By"
         app:iconTint="?attr/appBarIconColor"

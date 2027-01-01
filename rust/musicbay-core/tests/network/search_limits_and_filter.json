@@ -1,0 +1,722 @@
+{
+  "scenario": "search_limits_and_filter",
+  "username": "user",
+  "password": "pass",
+  "message_timeout": 1500,
+  "disconnect_at_end": true,
+  "auto_acknowledge": true,
+  "listen_port": 50123,
+  "peer_connect_timeout": 10000,
+  "peer_inactivity_timeout": 15000,
+  "rules": [
+    {
+      "code": 1,
+      "reply": "1d00000001000000010700000057656c636f6d650100007f040000006861736800",
+      "close": false,
+      "peer": null,
+      "peer_sends": null
+    },
+    {
+      "code": 26,
+      "reply": null,
+      "close": false,
+      "peer": "init:bob:5",
+      "peer_sends": "7e00000009000000789c63666060482d4b05920c4c40cca800247c4b8b3393631c8b4a328b4b621c73924a73630c0c15741582f3f3d2f5720b8c1dbc7d40ea19988118c8656280000746a07e207d1d648e220e738c60e6a4e5242633ac51fec30654c802c4203ec84090093a408215484b40e518ca1919185f3033a00000741120768000000009000000789c6366606048ca4f02920c4c40cca800247c4b8b3393631c8b4a328b4b621c73924a73630c0c15741582f3f3d2f5720b8c1dbc7d40ea19988118c8656280000746a07e207d1d648e220e738c60e6a4e5242633ac51fec30654c802c4203ec84090093a408215484b40e518ca1919185f0065b9181000006b5820737d00000009000000789c6366606048ca4f02920c4c40cca800247c4b8b3393631c8b4a328b4b621c73924a73630c0c15741582f3f3d2f5720b8c1dbc7d40ea19988118c8656280000746a07e207d1d648e220e738c60e6a4e5242633ac51fec30654c802c4203ec84090093a408215484b40e518ca1919188d185001005f531fb07e00000009000000789c6366606048ca4f02920c4c40cca800247c4b8b3393631c8b4a328b4b621c73924a73630c0c15741582f3f3d2f5720b8c1dbc7d40ea19988118c8656280000746a07e207d1d648e220e738c60e6a4e5242633ac51fec30654c802c4203ec84090093a408215484b40e518ca1919185f3033a000006ae020697e00000009000000789c6366606048ca4f02920c4c40cca800247c4b8b3393631c8b4a328b4b621c73924a73630c0c15741582f3f3d2f5720b8c1dbc7d40ea19988118c8656280000746a07e207d1d648e220e738c60e6a4e5242633ac51fec30654c802c4203ec84090093a408215484b40e518ca1919185f3033a000006ae020697e00000009000000789c6366606048ca4f02920c4c40cca800247c4b8b3393631c8b4a328b4b621c73924a73630c0c15741582f3f3d2f5720b8c1dbc7d40ea19988118c8656280000746a07e207d1d648e220e738c60e6a4e5242633ac51fec30654c802c4203ec84090093a408215484b40e518ca1919185f3033a000006ae02069"
+    },
+    {
+      "code": 26,
+      "reply": null,
+      "close": false,
+      "peer": "init:carl:6",
+      "peer_sends": "7e00000009000000789c63616060484e2cca6104d24c40cca800247c4b8b3393631c8b4a328b4b621c73924a73630c0c15741582f3f3d2f5720b8c1dbc7d1840801988815c26060870001a0232e73ac81c451ce618c1cc49cb494c6658a3fc870da8900588417c908120137480042b909680ca3194333230be6066400100bb8820da7e00000009000000789c63616060484e2cca6104d24c40cca800247c4b8b3393631c8b4a328b4b621c73924a73630c0c15741582f3f3d2f5720b8c1dbc7d1840801988815c26060870001a0232e73ac81c451ce618c1cc49cb494c6658a3fc870da8900588417c908120137480042b909680ca3194333230be6066400100bb8820da7e00000009000000789c63616060484e2cca6104d24c40cca800247c4b8b3393631c8b4a328b4b621c73924a73630c0c15741582f3f3d2f5720b8c1dbc7d1840801988815c26060870001a0232e73ac81c451ce618c1cc49cb494c6658a3fc870da8900588417c908120137480042b909680ca3194333230be6066400100bb8820da"
+    }
+  ],
+  "peer_rules": [],
+  "peer_on_connect": null,
+  "greet_only": null,
+  "peer_later": null,
+  "distributed_connect_timeout": 10000,
+  "transfer_data": null,
+  "transfer_cut": -1,
+  "remote_token": 0,
+  "transfer_pierce_token": -1,
+  "sharing": false,
+  "receive_offset": -1,
+  "receive_linger": false,
+  "result": "ok",
+  "calls": [
+    {
+      "method": "Search",
+      "args": [
+        "first search",
+        0,
+        "",
+        2,
+        25000,
+        500,
+        1,
+        5,
+        100,
+        true,
+        "eve",
+        0
+      ],
+      "result": {
+        "ok": {
+          "search": {
+            "token": 0,
+            "state": 36,
+            "responses": 2,
+            "files": 4,
+            "locked_files": 0,
+            "text": "first search"
+          },
+          "responses": [
+            {
+              "username": "bob",
+              "token": 0,
+              "has_free_upload_slot": true,
+              "upload_speed": 1000,
+              "queue_length": 0,
+              "files": [
+                {
+                  "code": 1,
+                  "filename": "Music\\Artist\\Album\\01 - Song.mp3",
+                  "size": 5000000,
+                  "extension": "mp3",
+                  "attributes": [
+                    [
+                      0,
+                      320
+                    ],
+                    [
+                      1,
+                      215
+                    ]
+                  ],
+                  "is_latin1": false,
+                  "is_directory_latin1": false
+                },
+                {
+                  "code": 1,
+                  "filename": "Music\\Artist\\Album\\02 - Song.flac",
+                  "size": 30000000000,
+                  "extension": "flac",
+                  "attributes": [
+                    [
+                      1,
+                      300
+                    ],
+                    [
+                      5,
+                      24
+                    ],
+                    [
+                      4,
+                      96000
+                    ]
+                  ],
+                  "is_latin1": false,
+                  "is_directory_latin1": false
+                }
+              ],
+              "locked_files": []
+            },
+            {
+              "username": "bob",
+              "token": 0,
+              "has_free_upload_slot": true,
+              "upload_speed": 1000,
+              "queue_length": 0,
+              "files": [
+                {
+                  "code": 1,
+                  "filename": "Music\\Artist\\Album\\01 - Song.mp3",
+                  "size": 5000000,
+                  "extension": "mp3",
+                  "attributes": [
+                    [
+                      0,
+                      320
+                    ],
+                    [
+                      1,
+                      215
+                    ]
+                  ],
+                  "is_latin1": false,
+                  "is_directory_latin1": false
+                },
+                {
+                  "code": 1,
+                  "filename": "Music\\Artist\\Album\\02 - Song.flac",
+                  "size": 30000000000,
+                  "extension": "flac",
+                  "attributes": [
+                    [
+                      1,
+                      300
+                    ],
+                    [
+                      5,
+                      24
+                    ],
+                    [
+                      4,
+                      96000
+                    ]
+                  ],
+                  "is_latin1": false,
+                  "is_directory_latin1": false
+                }
+              ],
+              "locked_files": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "method": "Search",
+      "args": [
+        "second search",
+        0,
+        "",
+        250,
+        3,
+        500,
+        1,
+        2147483647,
+        0,
+        true,
+        "",
+        0
+      ],
+      "result": {
+        "ok": {
+          "search": {
+            "token": 1,
+            "state": 68,
+            "responses": 2,
+            "files": 4,
+            "locked_files": 0,
+            "text": "second search"
+          },
+          "responses": [
+            {
+              "username": "carl",
+              "token": 1,
+              "has_free_upload_slot": true,
+              "upload_speed": 1000,
+              "queue_length": 0,
+              "files": [
+                {
+                  "code": 1,
+                  "filename": "Music\\Artist\\Album\\01 - Song.mp3",
+                  "size": 5000000,
+                  "extension": "mp3",
+                  "attributes": [
+                    [
+                      0,
+                      320
+                    ],
+                    [
+                      1,
+                      215
+                    ]
+                  ],
+                  "is_latin1": false,
+                  "is_directory_latin1": false
+                },
+                {
+                  "code": 1,
+                  "filename": "Music\\Artist\\Album\\02 - Song.flac",
+                  "size": 30000000000,
+                  "extension": "flac",
+                  "attributes": [
+                    [
+                      1,
+                      300
+                    ],
+                    [
+                      5,
+                      24
+                    ],
+                    [
+                      4,
+                      96000
+                    ]
+                  ],
+                  "is_latin1": false,
+                  "is_directory_latin1": false
+                }
+              ],
+              "locked_files": []
+            },
+            {
+              "username": "carl",
+              "token": 1,
+              "has_free_upload_slot": true,
+              "upload_speed": 1000,
+              "queue_length": 0,
+              "files": [
+                {
+                  "code": 1,
+                  "filename": "Music\\Artist\\Album\\01 - Song.mp3",
+                  "size": 5000000,
+                  "extension": "mp3",
+                  "attributes": [
+                    [
+                      0,
+                      320
+                    ],
+                    [
+                      1,
+                      215
+                    ]
+                  ],
+                  "is_latin1": false,
+                  "is_directory_latin1": false
+                },
+                {
+                  "code": 1,
+                  "filename": "Music\\Artist\\Album\\02 - Song.flac",
+                  "size": 30000000000,
+                  "extension": "flac",
+                  "attributes": [
+                    [
+                      1,
+                      300
+                    ],
+                    [
+                      5,
+                      24
+                    ],
+                    [
+                      4,
+                      96000
+                    ]
+                  ],
+                  "is_latin1": false,
+                  "is_directory_latin1": false
+                }
+              ],
+              "locked_files": []
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "log": [
+    {
+      "event": "StateChanged",
+      "args": [
+        1,
+        8,
+        "Connecting",
+        null
+      ]
+    },
+    {
+      "event": "StateChanged",
+      "args": [
+        8,
+        2,
+        "Connected to ",
+        null
+      ]
+    },
+    {
+      "event": "Connected",
+      "args": []
+    },
+    {
+      "event": "StateChanged",
+      "args": [
+        2,
+        18,
+        "Logging in",
+        null
+      ]
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "400000000100000004000000757365720400000070617373aa000000200000003633653738306333663332316431333130396337316266383138303534373665971c0000"
+    },
+    {
+      "conn": "server",
+      "dir": "s2c",
+      "hex": "1d00000001000000010700000057656c636f6d650100007f040000006861736800"
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "0800000002000000cbc30000"
+    },
+    {
+      "event": "ServerInfoReceived",
+      "args": [
+        {
+          "IsSupporter": false,
+          "ParentMinSpeed": null,
+          "ParentSpeedRatio": null,
+          "WishlistInterval": null
+        }
+      ]
+    },
+    {
+      "event": "StateChanged",
+      "args": [
+        18,
+        6,
+        "Logged in",
+        null
+      ]
+    },
+    {
+      "event": "LoggedIn",
+      "args": []
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "0800000002000000cbc30000"
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "050000008d00000000"
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "080000007e00000000000000"
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "0c0000007f0000000400000075736572"
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "050000006400000000"
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "050000004700000001"
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "180000001a000000000000000c000000666972737420736561726368"
+    },
+    {
+      "conn": "peer_out:0",
+      "dir": "s2c",
+      "hex": "110000000103000000626f620100000050050000007e00000009000000789c63666060482d4b05920c4c40cca800247c4b8b3393631c8b4a328b4b621c73924a73630c0c15741582f3f3d2f5720b8c1dbc7d40ea19988118c8656280000746a07e207d1d648e220e738c60e6a4e5242633ac51fec30654c802c4203ec84090093a408215484b40e518ca1919185f3033a00000741120768000000009000000789c6366606048ca4f02920c4c40cca800247c4b8b3393631c8b4a328b4b621c73924a73630c0c15741582f3f3d2f5720b8c1dbc7d40ea19988118c8656280000746a07e207d1d648e220e738c60e6a4e5242633ac51fec30654c802c4203ec84090093a408215484b40e518ca1919185f0065b9181000006b5820737d00000009000000789c6366606048ca4f02920c4c40cca800247c4b8b3393631c8b4a328b4b621c73924a73630c0c15741582f3f3d2f5720b8c1dbc7d40ea19988118c8656280000746a07e207d1d648e220e738c60e6a4e5242633ac51fec30654c802c4203ec84090093a408215484b40e518ca1919188d185001005f531fb07e00000009000000789c6366606048ca4f02920c4c40cca800247c4b8b3393631c8b4a328b4b621c73924a73630c0c15741582f3f3d2f5720b8c1dbc7d40ea19988118c8656280000746a07e207d1d648e220e738c60e6a4e5242633ac51fec30654c802c4203ec84090093a408215484b40e518ca1919185f3033a000006ae020697e00000009000000789c6366606048ca4f02920c4c40cca800247c4b8b3393631c8b4a328b4b621c73924a73630c0c15741582f3f3d2f5720b8c1dbc7d40ea19988118c8656280000746a07e207d1d648e220e738c60e6a4e5242633ac51fec30654c802c4203ec84090093a408215484b40e518ca1919185f3033a000006ae020697e00000009000000789c6366606048ca4f02920c4c40cca800247c4b8b3393631c8b4a328b4b621c73924a73630c0c15741582f3f3d2f5720b8c1dbc7d40ea19988118c8656280000746a07e207d1d648e220e738c60e6a4e5242633ac51fec30654c802c4203ec84090093a408215484b40e518ca1919185f3033a000006ae02069"
+    },
+    {
+      "event": "SearchResponse",
+      "args": [
+        {
+          "token": 0,
+          "state": 2,
+          "responses": 1,
+          "files": 2,
+          "locked_files": 0,
+          "text": "first search"
+        },
+        {
+          "username": "bob",
+          "token": 0,
+          "has_free_upload_slot": true,
+          "upload_speed": 1000,
+          "queue_length": 0,
+          "files": [
+            {
+              "code": 1,
+              "filename": "Music\\Artist\\Album\\01 - Song.mp3",
+              "size": 5000000,
+              "extension": "mp3",
+              "attributes": [
+                [
+                  0,
+                  320
+                ],
+                [
+                  1,
+                  215
+                ]
+              ],
+              "is_latin1": false,
+              "is_directory_latin1": false
+            },
+            {
+              "code": 1,
+              "filename": "Music\\Artist\\Album\\02 - Song.flac",
+              "size": 30000000000,
+              "extension": "flac",
+              "attributes": [
+                [
+                  1,
+                  300
+                ],
+                [
+                  5,
+                  24
+                ],
+                [
+                  4,
+                  96000
+                ]
+              ],
+              "is_latin1": false,
+              "is_directory_latin1": false
+            }
+          ],
+          "locked_files": []
+        }
+      ]
+    },
+    {
+      "event": "SearchResponse",
+      "args": [
+        {
+          "token": 0,
+          "state": 2,
+          "responses": 2,
+          "files": 4,
+          "locked_files": 0,
+          "text": "first search"
+        },
+        {
+          "username": "bob",
+          "token": 0,
+          "has_free_upload_slot": true,
+          "upload_speed": 1000,
+          "queue_length": 0,
+          "files": [
+            {
+              "code": 1,
+              "filename": "Music\\Artist\\Album\\01 - Song.mp3",
+              "size": 5000000,
+              "extension": "mp3",
+              "attributes": [
+                [
+                  0,
+                  320
+                ],
+                [
+                  1,
+                  215
+                ]
+              ],
+              "is_latin1": false,
+              "is_directory_latin1": false
+            },
+            {
+              "code": 1,
+              "filename": "Music\\Artist\\Album\\02 - Song.flac",
+              "size": 30000000000,
+              "extension": "flac",
+              "attributes": [
+                [
+                  1,
+                  300
+                ],
+                [
+                  5,
+                  24
+                ],
+                [
+                  4,
+                  96000
+                ]
+              ],
+              "is_latin1": false,
+              "is_directory_latin1": false
+            }
+          ],
+          "locked_files": []
+        }
+      ]
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "190000001a000000010000000d0000007365636f6e6420736561726368"
+    },
+    {
+      "conn": "peer_out:1",
+      "dir": "s2c",
+      "hex": "1200000001040000006361726c0100000050060000007e00000009000000789c63616060484e2cca6104d24c40cca800247c4b8b3393631c8b4a328b4b621c73924a73630c0c15741582f3f3d2f5720b8c1dbc7d1840801988815c26060870001a0232e73ac81c451ce618c1cc49cb494c6658a3fc870da8900588417c908120137480042b909680ca3194333230be6066400100bb8820da7e00000009000000789c63616060484e2cca6104d24c40cca800247c4b8b3393631c8b4a328b4b621c73924a73630c0c15741582f3f3d2f5720b8c1dbc7d1840801988815c26060870001a0232e73ac81c451ce618c1cc49cb494c6658a3fc870da8900588417c908120137480042b909680ca3194333230be6066400100bb8820da7e00000009000000789c63616060484e2cca6104d24c40cca800247c4b8b3393631c8b4a328b4b621c73924a73630c0c15741582f3f3d2f5720b8c1dbc7d1840801988815c26060870001a0232e73ac81c451ce618c1cc49cb494c6658a3fc870da8900588417c908120137480042b909680ca3194333230be6066400100bb8820da"
+    },
+    {
+      "event": "SearchResponse",
+      "args": [
+        {
+          "token": 1,
+          "state": 2,
+          "responses": 1,
+          "files": 2,
+          "locked_files": 0,
+          "text": "second search"
+        },
+        {
+          "username": "carl",
+          "token": 1,
+          "has_free_upload_slot": true,
+          "upload_speed": 1000,
+          "queue_length": 0,
+          "files": [
+            {
+              "code": 1,
+              "filename": "Music\\Artist\\Album\\01 - Song.mp3",
+              "size": 5000000,
+              "extension": "mp3",
+              "attributes": [
+                [
+                  0,
+                  320
+                ],
+                [
+                  1,
+                  215
+                ]
+              ],
+              "is_latin1": false,
+              "is_directory_latin1": false
+            },
+            {
+              "code": 1,
+              "filename": "Music\\Artist\\Album\\02 - Song.flac",
+              "size": 30000000000,
+              "extension": "flac",
+              "attributes": [
+                [
+                  1,
+                  300
+                ],
+                [
+                  5,
+                  24
+                ],
+                [
+                  4,
+                  96000
+                ]
+              ],
+              "is_latin1": false,
+              "is_directory_latin1": false
+            }
+          ],
+          "locked_files": []
+        }
+      ]
+    },
+    {
+      "event": "SearchResponse",
+      "args": [
+        {
+          "token": 1,
+          "state": 2,
+          "responses": 2,
+          "files": 4,
+          "locked_files": 0,
+          "text": "second search"
+        },
+        {
+          "username": "carl",
+          "token": 1,
+          "has_free_upload_slot": true,
+          "upload_speed": 1000,
+          "queue_length": 0,
+          "files": [
+            {
+              "code": 1,
+              "filename": "Music\\Artist\\Album\\01 - Song.mp3",
+              "size": 5000000,
+              "extension": "mp3",
+              "attributes": [
+                [
+                  0,
+                  320
+                ],
+                [
+                  1,
+                  215
+                ]
+              ],
+              "is_latin1": false,
+              "is_directory_latin1": false
+            },
+            {
+              "code": 1,
+              "filename": "Music\\Artist\\Album\\02 - Song.flac",
+              "size": 30000000000,
+              "extension": "flac",
+              "attributes": [
+                [
+                  1,
+                  300
+                ],
+                [
+                  5,
+                  24
+                ],
+                [
+                  4,
+                  96000
+                ]
+              ],
+              "is_latin1": false,
+              "is_directory_latin1": false
+            }
+          ],
+          "locked_files": []
+        }
+      ]
+    },
+    {
+      "event": "StateChanged",
+      "args": [
+        6,
+        32,
+        "test done",
+        null
+      ]
+    },
+    {
+      "conn": "server",
+      "closed_by": "client"
+    },
+    {
+      "event": "StateChanged",
+      "args": [
+        32,
+        1,
+        "test done",
+        null
+      ]
+    },
+    {
+      "event": "Disconnected",
+      "args": [
+        "test done",
+        null
+      ]
+    },
+    {
+      "conn": "peer_out:1",
+      "closed_by": "client"
+    },
+    {
+      "conn": "peer_out:0",
+      "closed_by": "client"
+    }
+  ]
+}

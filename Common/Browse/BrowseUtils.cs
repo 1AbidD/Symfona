@@ -115,6 +115,9 @@ namespace Common.Browse
         /// <returns></returns>
         public static bool IsCurrentSearchMoreRestrictive(string currentSearch, string previousSearch)
         {
+#if RUST_CORE
+            return Common.Native.RustCore.IsCurrentSearchMoreRestrictive(currentSearch, previousSearch);
+#else
             var currentWords = currentSearch.Split(' ', StringSplitOptions.RemoveEmptyEntries);
             var previousWords = previousSearch.Split(' ', StringSplitOptions.RemoveEmptyEntries);
             var currentExcludeWords = currentWords.Where(s => s.StartsWith("-") && s.Length != 1);
@@ -140,6 +143,7 @@ namespace Common.Browse
             }
 
             return currentIncludeString.Contains(previousIncludeString);
+#endif
         }
 
         public static FullFileInfo ToFullFileInfo(DataItem d)

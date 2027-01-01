@@ -254,6 +254,18 @@
                         android:textSize="13sp" />
                 </LinearLayout>
 
+                <TextView
+                    android:id="@+id/np_speed"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp"
+                    android:minWidth="48dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:gravity="center"
+                    android:paddingHorizontal="8dp"
+                    android:textColor="?attr/cellTextColor"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
                 <ImageButton
                     android:id="@+id/np_queue"
                     android:layout_width="48dp"

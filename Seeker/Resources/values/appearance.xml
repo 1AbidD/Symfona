@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- User-chosen look (Seeker/Player/Appearance.cs). Accent colours here are for light mode, values-night has the dark ones.
+     UnitTestCommon/AccentContrastTests checks every swatch against both themes' pages. -->
+<resources>
+    <item name="appearance_background" type="id" />
+
+    <attr name="mbAccent" format="color" />
+    <attr name="mbOnAccent" format="color" />
+    <attr name="mbAccentInverse" format="color" />
+
+    <color name="mb_accent_blue">#0062CC</color>
+    <color name="mb_accent_blue_on">#FFFFFF</color>
+    <color name="mb_accent_blue_inverse">#0A84FF</color>
+    <color name="mb_accent_teal">#0B7480</color>
+    <color name="mb_accent_teal_on">#FFFFFF</color>
+    <color name="mb_accent_teal_inverse">#40C8E0</color>
+    <color name="mb_accent_green">#1E7A35</color>
+    <color name="mb_accent_green_on">#FFFFFF</color>
+    <color name="mb_accent_green_inverse">#30D158</color>
+    <color name="mb_accent_orange">#B83000</color>
+    <color name="mb_accent_orange_on">#FFFFFF</color>
+    <color name="mb_accent_orange_inverse">#FF9F0A</color>
+    <color name="mb_accent_purple">#8944AB</color>
+    <color name="mb_accent_purple_on">#FFFFFF</color>
+    <color name="mb_accent_purple_inverse">#BF5AF2</color>
+    <color name="mb_accent_indigo">#4B49C8</color>
+    <color name="mb_accent_indigo_on">#FFFFFF</color>
+    <color name="mb_accent_indigo_inverse">#7D7AFF</color>
+    <color name="mb_accent_graphite">#48484A</color>
+    <color name="mb_accent_graphite_on">#FFFFFF</color>
+    <color name="mb_accent_graphite_inverse">#AEAEB2</color>
+
+    <!-- Laid over a *_Modern theme: every attribute that carries the accent there, through the three mb* attributes. -->
+    <style name="MB.Accent" parent="">
+        <item name="colorPrimary">?attr/mbAccent</item>
+        <item name="colorOnPrimary">?attr/mbOnAccent</item>
+        <item name="mainPurple">?attr/mbAccent</item>
+        <item name="checkBoxColor">?attr/mbAccent</item>
+        <item name="mainTextColorHintedFlair">?attr/mbAccent</item>
+        <item name="navItemSelectedColor">?attr/mbAccent</item>
+        <item name="checkCircleSelectedColor">?attr/mbAccent</item>
+        <item name="checkCircleCheckColor">?attr/mbOnAccent</item>
+        <item name="snackbarActionColor">?attr/mbAccentInverse</item>
+    </style>
+    <style name="MB.Accent.Blue" parent="MB.Accent">
+        <item name="mbAccent">@color/mb_accent_blue</item>
+        <item name="mbOnAccent">@color/mb_accent_blue_on</item>
+        <item name="mbAccentInverse">@color/mb_accent_blue_inverse</item>
+    </style>
+    <style name="MB.Accent.Teal" parent="MB.Accent">
+        <item name="mbAccent">@color/mb_accent_teal</item>
+        <item name="mbOnAccent">@color/mb_accent_teal_on</item>
+        <item name="mbAccentInverse">@color/mb_accent_teal_inverse</item>
+    </style>
+    <style name="MB.Accent.Green" parent="MB.Accent">
+        <item name="mbAccent">@color/mb_accent_green</item>
+        <item name="mbOnAccent">@color/mb_accent_green_on</item>
+        <item name="mbAccentInverse">@color/mb_accent_green_inverse</item>
+    </style>
+    <style name="MB.Accent.Orange" parent="MB.Accent">
+        <item name="mbAccent">@color/mb_accent_orange</item>
+        <item name="mbOnAccent">@color/mb_accent_orange_on</item>
+        <item name="mbAccentInverse">@color/mb_accent_orange_inverse</item>
+    </style>
+    <style name="MB.Accent.Purple" parent="MB.Accent">
+        <item name="mbAccent">@color/mb_accent_purple</item>
+        <item name="mbOnAccent">@color/mb_accent_purple_on</item>
+        <item name="mbAccentInverse">@color/mb_accent_purple_inverse</item>
+    </style>
+    <style name="MB.Accent.Indigo" parent="MB.Accent">
+        <item name="mbAccent">@color/mb_accent_indigo</item>
+        <item name="mbOnAccent">@color/mb_accent_indigo_on</item>
+        <item name="mbAccentInverse">@color/mb_accent_indigo_inverse</item>
+    </style>
+    <style name="MB.Accent.Graphite" parent="MB.Accent">
+        <item name="mbAccent">@color/mb_accent_graphite</item>
+        <item name="mbOnAccent">@color/mb_accent_graphite_on</item>
+        <item name="mbAccentInverse">@color/mb_accent_graphite_inverse</item>
+    </style>
+
+    <string name="appearance_accent">Accent color</string>
+    <string name="appearance_accent_default">Rose (default)</string>
+    <string name="appearance_accent_blue">Blue</string>
+    <string name="appearance_accent_teal">Teal</string>
+    <string name="appearance_accent_green">Green</string>
+    <string name="appearance_accent_orange">Orange</string>
+    <string name="appearance_accent_purple">Purple</string>
+    <string name="appearance_accent_indigo">Indigo</string>
+    <string name="appearance_accent_graphite">Graphite</string>
+    <string name="appearance_background">Background image (Home and player)</string>
+    <string name="appearance_background_none">None</string>
+    <string name="appearance_background_custom">Your image</string>
+    <string name="appearance_background_pick">Choose image…</string>
+    <string name="appearance_readability">Background dim and blur</string>
+    <string name="appearance_player_art">Player artwork</string>
+    <string name="appearance_art_cover">Album cover</string>
+    <string name="appearance_art_disc">Spinning disc</string>
+    <string name="appearance_art_disc_custom">Spinning disc with your image</string>
+    <string name="appearance_reset">Reset appearance</string>
+    <string name="appearance_image_failed">Couldn\'t open that image</string>
+</resources>

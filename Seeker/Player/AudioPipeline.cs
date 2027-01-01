@@ -1,5 +1,7 @@
 /*
  * Copyright (c) 2026 Arsen
+ * Copyright (c) 2026 MusicBay contributors
+ * Modified: FLAC files are no longer labelled WAV
  *
  * This file is part of MusicBay
  *
@@ -57,6 +59,8 @@ namespace Seeker.Player
                     var format = extractor.GetTrackFormat(i);
                     string mime = format.GetString(MediaFormat.KeyMime);
                     if (mime == null || !mime.StartsWith("audio/")) { continue; }
+                    // Android unpacks FLAC while reading the file and calls the result raw audio, the same as WAV
+                    if (mime == "audio/raw" && context.ContentResolver.GetType(uri) == "audio/flac") { mime = "audio/flac"; }
                     return new TrackFormat
                     {
                         Codec = CodecName(mime),

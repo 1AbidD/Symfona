@@ -1,5 +1,9 @@
 using System.IO;
 using System.Linq;
+using System.Net;
+using System.Net.Http;
+using System.Threading;
+using System.Threading.Tasks;
 using Common;
 using NUnit.Framework;
 
@@ -98,6 +102,52 @@ namespace UnitTestCommon
             // expected value computed separately: sha1("1700000000 abcDEF/123 https://music.youtube.com")
             Assert.That(YtMusic.AuthHeader(cookie, 1700000000), Is.EqualTo("SAPISIDHASH 1700000000_a7ca805bfb7d44212f4eb3f5e51d74ed968bb718"));
             Assert.That(YtMusic.AuthHeader("__Secure-3PAPISID=abcDEF/123", 1700000000), Is.EqualTo("SAPISIDHASH 1700000000_a7ca805bfb7d44212f4eb3f5e51d74ed968bb718"));
+        }
+
+        // YouTube Music answers 400 for a region it does not know, such as .NET's "IV" when Android does not report one
+        [Test]
+        public async Task UnknownRegionFallsBackToUs()
+        {
+            var (http, region) = (YtMusic.Http, YtMusic.Region);
+            var server = new RegionServer(Data("search_songs"));
+            try
+            {
+                YtMusic.Http = new HttpClient(server);
+                YtMusic.Region = "IV";
+                // at once, as streaming mode searches songs and albums
+                var found = await Task.WhenAll(YtMusic.SearchAsync("daft punk", YtKind.Song), YtMusic.SearchAsync("daft punk", YtKind.Song));
+                Assert.That(found.Select(f => f.Count), Is.All.EqualTo(3));
+                Assert.That(server.Requests, Is.EqualTo(4));
+                await YtMusic.SearchAsync("daft punk", YtKind.Song);
+                Assert.That(server.Requests, Is.EqualTo(5)); // the working region is remembered
+            }
+            finally
+            {
+                (YtMusic.Http, YtMusic.Region) = (http, region);
+            }
+        }
+
+        class RegionServer : HttpMessageHandler
+        {
+            readonly string json;
+            public int Requests;
+            public RegionServer(string json) => this.json = json;
+
+            protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken token)
+            {
+                Interlocked.Increment(ref Requests);
+                string body = await request.Content!.ReadAsStringAsync(token);
+                await Task.Delay(50, token); // both searches are on their way before either is answered
+                return body.Contains("\"gl\":\"US\"")
+                    ? new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent(json) }
+                    : new HttpResponseMessage(HttpStatusCode.BadRequest);
+            }
+        }
+
+        [Test]
+        public void RepeatedCookieNamesAreAccepted()
+        {
+            Assert.That(YtMusic.IsSession("PREF=x; PREF=y; SAPISID=abcDEF/123"), Is.True);
         }
 
         [TestCase("4:36", 276000)]

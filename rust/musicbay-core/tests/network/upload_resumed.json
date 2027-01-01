@@ -1,0 +1,368 @@
+{
+  "scenario": "upload_resumed",
+  "username": "user",
+  "password": "pass",
+  "message_timeout": 1500,
+  "disconnect_at_end": true,
+  "auto_acknowledge": true,
+  "listen_port": 50123,
+  "peer_connect_timeout": 10000,
+  "peer_inactivity_timeout": 15000,
+  "rules": [
+    {
+      "code": 1,
+      "reply": "1d00000001000000010700000057656c636f6d650100007f040000006861736800",
+      "close": false,
+      "peer": null,
+      "peer_sends": null
+    },
+    {
+      "code": 3,
+      "reply": "130000000300000003000000626f620100007feeeeee7e",
+      "close": false,
+      "peer": null,
+      "peer_sends": null
+    }
+  ],
+  "peer_rules": [
+    {
+      "code": 40,
+      "reply": "09000000290000000000000001",
+      "close": false,
+      "peer": null,
+      "peer_sends": null
+    }
+  ],
+  "peer_on_connect": null,
+  "greet_only": null,
+  "peer_later": null,
+  "distributed_connect_timeout": 10000,
+  "transfer_data": null,
+  "transfer_cut": -1,
+  "remote_token": 0,
+  "transfer_pierce_token": -1,
+  "sharing": false,
+  "receive_offset": 400,
+  "receive_linger": false,
+  "result": "ok",
+  "calls": [
+    {
+      "method": "Upload",
+      "args": [
+        "bob",
+        "Music\\Album\\01 - Song.mp3",
+        1000,
+        0,
+        0,
+        false,
+        3000
+      ],
+      "result": {
+        "ok": {
+          "transfer": {
+            "direction": 1,
+            "username": "bob",
+            "filename": "Music\\Album\\01 - Song.mp3",
+            "token": 0,
+            "state": 48,
+            "size": 1000,
+            "start_offset": 400,
+            "bytes": 1000,
+            "remote_token": null,
+            "exception": null
+          }
+        }
+      }
+    }
+  ],
+  "log": [
+    {
+      "event": "StateChanged",
+      "args": [
+        1,
+        8,
+        "Connecting",
+        null
+      ]
+    },
+    {
+      "event": "StateChanged",
+      "args": [
+        8,
+        2,
+        "Connected to ",
+        null
+      ]
+    },
+    {
+      "event": "Connected",
+      "args": []
+    },
+    {
+      "event": "StateChanged",
+      "args": [
+        2,
+        18,
+        "Logging in",
+        null
+      ]
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "400000000100000004000000757365720400000070617373aa000000200000003633653738306333663332316431333130396337316266383138303534373665971c0000"
+    },
+    {
+      "conn": "server",
+      "dir": "s2c",
+      "hex": "1d00000001000000010700000057656c636f6d650100007f040000006861736800"
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "0800000002000000cbc30000"
+    },
+    {
+      "event": "ServerInfoReceived",
+      "args": [
+        {
+          "IsSupporter": false,
+          "ParentMinSpeed": null,
+          "ParentSpeedRatio": null,
+          "WishlistInterval": null
+        }
+      ]
+    },
+    {
+      "event": "StateChanged",
+      "args": [
+        18,
+        6,
+        "Logged in",
+        null
+      ]
+    },
+    {
+      "event": "LoggedIn",
+      "args": []
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "0800000002000000cbc30000"
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "050000008d00000000"
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "080000007e00000000000000"
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "0c0000007f0000000400000075736572"
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "050000006400000000"
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "050000004700000001"
+    },
+    {
+      "event": "TransferStateChanged",
+      "args": [
+        0,
+        {
+          "direction": 1,
+          "username": "bob",
+          "filename": "Music\\Album\\01 - Song.mp3",
+          "token": 0,
+          "state": 2050,
+          "size": 1000,
+          "start_offset": 0,
+          "bytes": 0,
+          "remote_token": null,
+          "exception": null
+        }
+      ]
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "0b0000000300000003000000626f62"
+    },
+    {
+      "conn": "server",
+      "dir": "s2c",
+      "hex": "130000000300000003000000626f620100007f7dfc0000"
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "14000000120000000100000003000000626f620100000050"
+    },
+    {
+      "conn": "peer_in:0",
+      "dir": "c2s",
+      "hex": "12000000010400000075736572010000005002000000"
+    },
+    {
+      "conn": "peer_in:0",
+      "dir": "c2s",
+      "hex": "31000000280000000100000000000000190000004d757369635c416c62756d5c3031202d20536f6e672e6d7033e803000000000000"
+    },
+    {
+      "conn": "peer_in:0",
+      "dir": "s2c",
+      "hex": "09000000290000000000000001"
+    },
+    {
+      "event": "TransferStateChanged",
+      "args": [
+        2050,
+        {
+          "direction": 1,
+          "username": "bob",
+          "filename": "Music\\Album\\01 - Song.mp3",
+          "token": 0,
+          "state": 1,
+          "size": 1000,
+          "start_offset": 0,
+          "bytes": 0,
+          "remote_token": null,
+          "exception": null
+        }
+      ]
+    },
+    {
+      "event": "TransferStateChanged",
+      "args": [
+        1,
+        {
+          "direction": 1,
+          "username": "bob",
+          "filename": "Music\\Album\\01 - Song.mp3",
+          "token": 0,
+          "state": 4,
+          "size": 1000,
+          "start_offset": 0,
+          "bytes": 0,
+          "remote_token": null,
+          "exception": null
+        }
+      ]
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "14000000120000000300000003000000626f620100000046"
+    },
+    {
+      "conn": "peer_in:1",
+      "dir": "c2s",
+      "hex": "12000000010400000075736572010000004600000000"
+    },
+    {
+      "conn": "peer_in:1",
+      "dir": "c2s",
+      "hex": "00000000"
+    },
+    {
+      "conn": "peer_in:1",
+      "dir": "s2c",
+      "hex": "9001000000000000"
+    },
+    {
+      "event": "TransferStateChanged",
+      "args": [
+        4,
+        {
+          "direction": 1,
+          "username": "bob",
+          "filename": "Music\\Album\\01 - Song.mp3",
+          "token": 0,
+          "state": 8,
+          "size": 1000,
+          "start_offset": 400,
+          "bytes": 400,
+          "remote_token": null,
+          "exception": null
+        }
+      ]
+    },
+    {
+      "conn": "peer_in:1",
+      "dir": "c2s",
+      "hex": "f3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d54"
+    },
+    {
+      "conn": "peer_in:1",
+      "closed_by": "server"
+    },
+    {
+      "event": "TransferStateChanged",
+      "args": [
+        8,
+        {
+          "direction": 1,
+          "username": "bob",
+          "filename": "Music\\Album\\01 - Song.mp3",
+          "token": 0,
+          "state": 48,
+          "size": 1000,
+          "start_offset": 400,
+          "bytes": 1000,
+          "remote_token": null,
+          "exception": null
+        }
+      ]
+    },
+    {
+      "event": "SlotReleased",
+      "args": [
+        "Music\\Album\\01 - Song.mp3"
+      ]
+    },
+    {
+      "event": "StateChanged",
+      "args": [
+        6,
+        32,
+        "test done",
+        null
+      ]
+    },
+    {
+      "conn": "server",
+      "closed_by": "client"
+    },
+    {
+      "event": "StateChanged",
+      "args": [
+        32,
+        1,
+        "test done",
+        null
+      ]
+    },
+    {
+      "event": "Disconnected",
+      "args": [
+        "test done",
+        null
+      ]
+    },
+    {
+      "conn": "peer_in:0",
+      "closed_by": "client"
+    }
+  ]
+}

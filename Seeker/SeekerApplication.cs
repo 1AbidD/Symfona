@@ -2,6 +2,8 @@
  * Copyright 2021 Seeker
  * Copyright (c) 2026 Arsen
  * Modified: MusicBay client version identifier
+ * Copyright (c) 2026 MusicBay contributors
+ * Modified: the Rust network client behind -p:UseRustClient=true
  *
  * This file is part of Seeker
  *
@@ -250,6 +252,9 @@ namespace Seeker
             Task.Run(() => _ = SimpleHelpers.GetDateTimeNowSafe());
 
             SeekerState.SystemLanguage = LocaleHelper.LocaleToString(Resources.Configuration.Locale);
+            // the phone's own locale: an app language such as "id" carries no country
+            string country = Android.Content.Res.Resources.System.Configuration.Locale.Country;
+            if (country.Length == 2) { YtMusic.Region = country; }
 
             if (LocaleHelper.HasProperPerAppLanguageSupport())
             {
@@ -331,8 +336,7 @@ namespace Seeker
                     Seeker.Debug.MockTransferStress.StartDelayed();
                 }
             #else
-                SeekerState.SoulseekClient = new SoulseekClient(
-                    7319, // LICENSE Additional Terms 5: each client needs its own identifier; 128 belongs to Seeker
+                var soulseekOptions =
                     new SoulseekClientOptions(
 #if ADB_LOGCAT
                         minimumDiagnosticLevel: Soulseek.Diagnostics.DiagnosticLevel.Debug,
@@ -349,7 +353,14 @@ namespace Seeker
                         maximumConcurrentUploads: int.MaxValue,
                         maximumConcurrentSearches: 5,
                         serverConnectionOptions: ServerConnectionOptionsWithKeepAlive,
-                        userInfoResolver: UserInfoResponder.HandleRequest));
+                        userInfoResolver: UserInfoResponder.HandleRequest);
+                // LICENSE Additional Terms 5: each client needs its own identifier (7319); 128 belongs to Seeker
+#if RUST_CLIENT
+                // the network client in rust/musicbay-core (ADR-017, ADR-034), with the keepalive ConfigureTcpKeepAlive sets
+                SeekerState.SoulseekClient = new Common.Native.RustSoulseekClient(7319, soulseekOptions, (15, 5, 4, ServerUserTimeoutMs));
+#else
+                SeekerState.SoulseekClient = new SoulseekClient(7319, soulseekOptions);
+#endif
             #endif
             NetworkStateService.RegisterDefaultNetworkCallback(this);
             SetDiagnosticState(PreferencesState.LogDiagnostics);

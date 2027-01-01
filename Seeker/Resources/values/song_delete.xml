@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Deleting a song from the phone (Player/SongActions.cs). -->
+<resources>
+    <string name="song_delete">Delete from phone</string>
+    <string name="song_delete_title">Delete this song?</string>
+    <string name="song_delete_message">\"%1$s\" will be deleted from your phone. This can\'t be undone.</string>
+    <string name="song_deleted">Song deleted</string>
+    <string name="song_delete_failed">Couldn\'t delete this song</string>
+</resources>

@@ -1041,6 +1041,7 @@
     <string name="stream_download_permission">Allow storage access, then tap Download again.</string>
     <string name="stream_searching">Searching…</string>
     <string name="stream_search_failed">Couldn’t reach YouTube Music. Check your connection and try again.</string>
+    <string name="stream_blocked">YouTube is refusing to play songs in MusicBay right now. Try again later.</string>
     <string name="stream_failed">Couldn’t play %1$s</string>
     <string name="stream_account">YouTube Music account</string>
     <string name="stream_signin_title">Use a spare Google account</string>

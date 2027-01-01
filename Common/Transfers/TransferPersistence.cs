@@ -30,6 +30,7 @@ namespace Seeker
                     transferItemsLegacy = serializer.Deserialize(stream) as List<TransferItem>;
                 }
 
+                TransferSorting.BackfillDates(transferItemsLegacy!);
                 TransferItems.TransferItemManagerUploads = new TransferItemManager(true);
                 foreach (var ti in transferItemsLegacy)
                 {
@@ -60,6 +61,7 @@ namespace Seeker
                     transferItemsLegacy = serializer.Deserialize(stream) as List<TransferItem>;
                 }
 
+                TransferSorting.BackfillDates(transferItemsLegacy!);
                 TransferItems.TransferItemManagerDL = new TransferItemManager();
                 foreach (var ti in transferItemsLegacy)
                 {

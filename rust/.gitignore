@@ -1,0 +1,4 @@
+/target/
+/recorder/bin/
+/recorder/obj/
+/musicbay-core/tests/network-rust/

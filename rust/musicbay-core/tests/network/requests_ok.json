@@ -1,0 +1,802 @@
+{
+  "scenario": "requests_ok",
+  "username": "user",
+  "password": "pass",
+  "message_timeout": 1500,
+  "disconnect_at_end": true,
+  "auto_acknowledge": true,
+  "listen_port": null,
+  "peer_connect_timeout": 10000,
+  "peer_inactivity_timeout": 15000,
+  "rules": [
+    {
+      "code": 1,
+      "reply": "1d00000001000000010700000057656c636f6d650100007f040000006861736800",
+      "close": false,
+      "peer": null,
+      "peer_sends": null
+    },
+    {
+      "code": 5,
+      "reply": "2a0000000500000003000000626f6201020000006400000005000000000000000600000007000000020000004944",
+      "close": false,
+      "peer": null,
+      "peer_sends": null
+    },
+    {
+      "code": 36,
+      "reply": "1f0000002400000003000000626f622c0100002a00000000000000e803000014000000",
+      "close": false,
+      "peer": null,
+      "peer_sends": null
+    },
+    {
+      "code": 14,
+      "reply": "490000000e00000004000000726f6f6d0100000003000000626f620100000002000000010000006400000005000000000000000600000007000000010000000300000001000000020000004944",
+      "close": false,
+      "peer": null,
+      "peer_sends": null
+    },
+    {
+      "code": 14,
+      "reply": "340000000e00000004000000636c75620000000000000000000000000000000000000000050000006f776e657201000000030000006f7031",
+      "close": false,
+      "peer": null,
+      "peer_sends": null
+    },
+    {
+      "code": 15,
+      "reply": "0c0000000f00000004000000726f6f6d",
+      "close": false,
+      "peer": null,
+      "peer_sends": null
+    },
+    {
+      "code": 64,
+      "reply": "2c0000004000000001000000040000007075623101000000050000000000000000000000000000000000000000000000",
+      "close": false,
+      "peer": null,
+      "peer_sends": null
+    },
+    {
+      "code": 92,
+      "reply": "080000005c000000100e0000",
+      "close": false,
+      "peer": null,
+      "peer_sends": null
+    },
+    {
+      "code": 142,
+      "reply": "100000008e000000080000006e657770c3a47373",
+      "close": false,
+      "peer": null,
+      "peer_sends": null
+    },
+    {
+      "code": 134,
+      "reply": "110000008600000004000000636c75620100000061",
+      "close": false,
+      "peer": null,
+      "peer_sends": null
+    },
+    {
+      "code": 135,
+      "reply": "110000008700000004000000636c75620100000061",
+      "close": false,
+      "peer": null,
+      "peer_sends": null
+    },
+    {
+      "code": 143,
+      "reply": "110000008f00000004000000636c75620100000061",
+      "close": false,
+      "peer": null,
+      "peer_sends": null
+    },
+    {
+      "code": 144,
+      "reply": "110000009000000004000000636c75620100000061",
+      "close": false,
+      "peer": null,
+      "peer_sends": null
+    },
+    {
+      "code": 136,
+      "reply": "0c0000008c00000004000000636c7562",
+      "close": false,
+      "peer": null,
+      "peer_sends": null
+    },
+    {
+      "code": 137,
+      "reply": "0c0000008c00000004000000636c7562",
+      "close": false,
+      "peer": null,
+      "peer_sends": null
+    }
+  ],
+  "peer_rules": [],
+  "peer_on_connect": null,
+  "greet_only": null,
+  "peer_later": null,
+  "distributed_connect_timeout": 10000,
+  "transfer_data": null,
+  "transfer_cut": -1,
+  "remote_token": 0,
+  "transfer_pierce_token": -1,
+  "sharing": false,
+  "receive_offset": -1,
+  "receive_linger": false,
+  "result": "ok",
+  "calls": [
+    {
+      "method": "WatchUser",
+      "args": [
+        "bob"
+      ],
+      "result": {
+        "ok": {
+          "AverageSpeed": 100,
+          "CountryCode": "ID",
+          "DirectoryCount": 7,
+          "FileCount": 6,
+          "SlotsFree": null,
+          "Status": 2,
+          "UploadCount": 5,
+          "Username": "bob"
+        }
+      }
+    },
+    {
+      "method": "GetUserStatistics",
+      "args": [
+        "bob"
+      ],
+      "result": {
+        "ok": {
+          "AverageSpeed": 300,
+          "DirectoryCount": 20,
+          "FileCount": 1000,
+          "UploadCount": 42,
+          "Username": "bob"
+        }
+      }
+    },
+    {
+      "method": "JoinRoom",
+      "args": [
+        "room",
+        false
+      ],
+      "result": {
+        "ok": {
+          "IsPrivate": false,
+          "Name": "room",
+          "OperatorCount": null,
+          "Operators": null,
+          "Owner": null,
+          "UserCount": 1,
+          "Users": [
+            {
+              "AverageSpeed": 100,
+              "CountryCode": "ID",
+              "DirectoryCount": 7,
+              "FileCount": 6,
+              "SlotsFree": 3,
+              "Status": 2,
+              "UploadCount": 5,
+              "Username": "bob"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "method": "JoinRoom",
+      "args": [
+        "club",
+        true
+      ],
+      "result": {
+        "ok": {
+          "IsPrivate": true,
+          "Name": "club",
+          "OperatorCount": 1,
+          "Operators": [
+            "op1"
+          ],
+          "Owner": "owner",
+          "UserCount": 0,
+          "Users": []
+        }
+      }
+    },
+    {
+      "method": "LeaveRoom",
+      "args": [
+        "room"
+      ],
+      "result": {
+        "ok": null
+      }
+    },
+    {
+      "method": "GetRoomList",
+      "args": [],
+      "result": {
+        "ok": {
+          "ModeratedRoomNameCount": 0,
+          "ModeratedRoomNames": [],
+          "Owned": [],
+          "OwnedCount": 0,
+          "Private": [],
+          "PrivateCount": 0,
+          "Public": [
+            {
+              "Name": "pub1",
+              "UserCount": 5,
+              "Users": []
+            }
+          ],
+          "PublicCount": 1
+        }
+      }
+    },
+    {
+      "method": "GetPrivileges",
+      "args": [],
+      "result": {
+        "ok": 3600
+      }
+    },
+    {
+      "method": "ChangePassword",
+      "args": [
+        "newp\u00E4ss"
+      ],
+      "result": {
+        "ok": null
+      }
+    },
+    {
+      "method": "AddPrivateRoomMember",
+      "args": [
+        "club",
+        "a"
+      ],
+      "result": {
+        "ok": null
+      }
+    },
+    {
+      "method": "RemovePrivateRoomMember",
+      "args": [
+        "club",
+        "a"
+      ],
+      "result": {
+        "ok": null
+      }
+    },
+    {
+      "method": "AddPrivateRoomModerator",
+      "args": [
+        "club",
+        "a"
+      ],
+      "result": {
+        "ok": null
+      }
+    },
+    {
+      "method": "RemovePrivateRoomModerator",
+      "args": [
+        "club",
+        "a"
+      ],
+      "result": {
+        "ok": null
+      }
+    },
+    {
+      "method": "DropPrivateRoomMembership",
+      "args": [
+        "club"
+      ],
+      "result": {
+        "ok": null
+      }
+    },
+    {
+      "method": "DropPrivateRoomOwnership",
+      "args": [
+        "club"
+      ],
+      "result": {
+        "ok": null
+      }
+    },
+    {
+      "method": "SetStatus",
+      "args": [
+        1
+      ],
+      "result": {
+        "ok": null
+      }
+    },
+    {
+      "method": "SetSharedCounts",
+      "args": [
+        3,
+        40
+      ],
+      "result": {
+        "ok": null
+      }
+    },
+    {
+      "method": "SetRoomTicker",
+      "args": [
+        "room",
+        "ticker \uD83C\uDFB5"
+      ],
+      "result": {
+        "ok": null
+      }
+    },
+    {
+      "method": "SendUploadSpeed",
+      "args": [
+        1000
+      ],
+      "result": {
+        "ok": null
+      }
+    },
+    {
+      "method": "SendRoomMessage",
+      "args": [
+        "room",
+        "hello"
+      ],
+      "result": {
+        "ok": null
+      }
+    },
+    {
+      "method": "SendPrivateMessage",
+      "args": [
+        "bob",
+        "hey \u00FC"
+      ],
+      "result": {
+        "ok": null
+      }
+    },
+    {
+      "method": "GrantUserPrivileges",
+      "args": [
+        "bob",
+        3
+      ],
+      "result": {
+        "ok": null
+      }
+    },
+    {
+      "method": "AcknowledgePrivateMessage",
+      "args": [
+        0
+      ],
+      "result": {
+        "ok": null
+      }
+    },
+    {
+      "method": "WatchUser",
+      "args": [
+        "\u200B"
+      ],
+      "result": {
+        "error": "TimeoutException",
+        "message": "The wait timed out after 1500 milliseconds"
+      }
+    }
+  ],
+  "log": [
+    {
+      "event": "StateChanged",
+      "args": [
+        1,
+        8,
+        "Connecting",
+        null
+      ]
+    },
+    {
+      "event": "StateChanged",
+      "args": [
+        8,
+        2,
+        "Connected to ",
+        null
+      ]
+    },
+    {
+      "event": "Connected",
+      "args": []
+    },
+    {
+      "event": "StateChanged",
+      "args": [
+        2,
+        18,
+        "Logging in",
+        null
+      ]
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "400000000100000004000000757365720400000070617373aa000000200000003633653738306333663332316431333130396337316266383138303534373665971c0000"
+    },
+    {
+      "conn": "server",
+      "dir": "s2c",
+      "hex": "1d00000001000000010700000057656c636f6d650100007f040000006861736800"
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "080000000200000050c30000"
+    },
+    {
+      "event": "ServerInfoReceived",
+      "args": [
+        {
+          "IsSupporter": false,
+          "ParentMinSpeed": null,
+          "ParentSpeedRatio": null,
+          "WishlistInterval": null
+        }
+      ]
+    },
+    {
+      "event": "StateChanged",
+      "args": [
+        18,
+        6,
+        "Logged in",
+        null
+      ]
+    },
+    {
+      "event": "LoggedIn",
+      "args": []
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "080000000200000050c30000"
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "050000008d00000000"
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "080000007e00000000000000"
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "0c0000007f0000000400000075736572"
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "050000006400000000"
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "050000004700000001"
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "0b0000000500000003000000626f62"
+    },
+    {
+      "conn": "server",
+      "dir": "s2c",
+      "hex": "2a0000000500000003000000626f6201020000006400000005000000000000000600000007000000020000004944"
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "0b0000002400000003000000626f62"
+    },
+    {
+      "conn": "server",
+      "dir": "s2c",
+      "hex": "1f0000002400000003000000626f622c0100002a00000000000000e803000014000000"
+    },
+    {
+      "event": "UserStatisticsChanged",
+      "args": [
+        {
+          "AverageSpeed": 300,
+          "DirectoryCount": 20,
+          "FileCount": 1000,
+          "UploadCount": 42,
+          "Username": "bob"
+        }
+      ]
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "100000000e00000004000000726f6f6d00000000"
+    },
+    {
+      "conn": "server",
+      "dir": "s2c",
+      "hex": "490000000e00000004000000726f6f6d0100000003000000626f620100000002000000010000006400000005000000000000000600000007000000010000000300000001000000020000004944"
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "100000000e00000004000000636c756201000000"
+    },
+    {
+      "conn": "server",
+      "dir": "s2c",
+      "hex": "340000000e00000004000000636c75620000000000000000000000000000000000000000050000006f776e657201000000030000006f7031"
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "0c0000000f00000004000000726f6f6d"
+    },
+    {
+      "conn": "server",
+      "dir": "s2c",
+      "hex": "0c0000000f00000004000000726f6f6d"
+    },
+    {
+      "event": "RoomLeft",
+      "args": [
+        {
+          "RoomName": "room",
+          "Username": "user"
+        }
+      ]
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "0400000040000000"
+    },
+    {
+      "conn": "server",
+      "dir": "s2c",
+      "hex": "2c0000004000000001000000040000007075623101000000050000000000000000000000000000000000000000000000"
+    },
+    {
+      "event": "RoomListReceived",
+      "args": [
+        {
+          "ModeratedRoomNameCount": 0,
+          "ModeratedRoomNames": [],
+          "Owned": [],
+          "OwnedCount": 0,
+          "Private": [],
+          "PrivateCount": 0,
+          "Public": [
+            {
+              "Name": "pub1",
+              "UserCount": 5,
+              "Users": []
+            }
+          ],
+          "PublicCount": 1
+        }
+      ]
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "040000005c000000"
+    },
+    {
+      "conn": "server",
+      "dir": "s2c",
+      "hex": "080000005c000000100e0000"
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "100000008e000000080000006e657770c3a47373"
+    },
+    {
+      "conn": "server",
+      "dir": "s2c",
+      "hex": "100000008e000000080000006e657770c3a47373"
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "110000008600000004000000636c75620100000061"
+    },
+    {
+      "conn": "server",
+      "dir": "s2c",
+      "hex": "110000008600000004000000636c75620100000061"
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "110000008700000004000000636c75620100000061"
+    },
+    {
+      "conn": "server",
+      "dir": "s2c",
+      "hex": "110000008700000004000000636c75620100000061"
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "110000008f00000004000000636c75620100000061"
+    },
+    {
+      "conn": "server",
+      "dir": "s2c",
+      "hex": "110000008f00000004000000636c75620100000061"
+    },
+    {
+      "event": "OperatorInPrivateRoomAddedRemoved",
+      "args": [
+        {
+          "Added": true,
+          "RoomName": "club",
+          "Username": "a"
+        }
+      ]
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "110000009000000004000000636c75620100000061"
+    },
+    {
+      "conn": "server",
+      "dir": "s2c",
+      "hex": "110000009000000004000000636c75620100000061"
+    },
+    {
+      "event": "OperatorInPrivateRoomAddedRemoved",
+      "args": [
+        {
+          "Added": false,
+          "RoomName": "club",
+          "Username": "a"
+        }
+      ]
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "0c0000008800000004000000636c7562"
+    },
+    {
+      "conn": "server",
+      "dir": "s2c",
+      "hex": "0c0000008c00000004000000636c7562"
+    },
+    {
+      "event": "PrivateRoomMembershipRemoved",
+      "args": [
+        "club"
+      ]
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "0c0000008900000004000000636c7562"
+    },
+    {
+      "conn": "server",
+      "dir": "s2c",
+      "hex": "0c0000008c00000004000000636c7562"
+    },
+    {
+      "event": "PrivateRoomMembershipRemoved",
+      "args": [
+        "club"
+      ]
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "080000001c00000001000000"
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "0c000000230000000300000028000000"
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "1b0000007400000004000000726f6f6d0b0000007469636b657220f09f8eb5"
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "0800000079000000e8030000"
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "150000000d00000004000000726f6f6d0500000068656c6c6f"
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "150000001600000003000000626f620600000068657920c3bc"
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "0f0000007b00000003000000626f6203000000"
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "080000001700000000000000"
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "0b0000000500000003000000e2808b"
+    },
+    {
+      "conn": "server",
+      "dir": "s2c",
+      "hex": "2a0000000500000003000000626f6201020000006400000005000000000000000600000007000000020000004944"
+    },
+    {
+      "event": "StateChanged",
+      "args": [
+        6,
+        32,
+        "test done",
+        null
+      ]
+    },
+    {
+      "event": "StateChanged",
+      "args": [
+        32,
+        1,
+        "test done",
+        null
+      ]
+    },
+    {
+      "event": "Disconnected",
+      "args": [
+        "test done",
+        null
+      ]
+    },
+    {
+      "conn": "server",
+      "closed_by": "client"
+    }
+  ]
+}

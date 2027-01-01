@@ -29,6 +29,8 @@ namespace Seeker
         public string IncompleteParentUri = null; //incomplete parent directory uri.  will be null if successfully downloaded or not yet created.
         public string IncompleteUri = null; //incomplete file uri.  will be null if successfully downloaded or not yet created.
         public TransferItemExtras TransferItemExtra;
+        /// <summary>UTC, set when added to a list; the sort by date uses it. Older saved items get one from TransferSorting.BackfillDates.</summary>
+        public DateTime DateAdded;
 
         [System.Xml.Serialization.XmlIgnoreAttribute]
         public TimeSpan? RemainingTime;

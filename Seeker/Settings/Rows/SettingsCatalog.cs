@@ -2,6 +2,7 @@ using AndroidX.AppCompat.App;
 using Common;
 using Seeker.Helpers;
 using Seeker.Managers;
+using Seeker.Player;
 using Seeker.Transfers;
 using Seeker.UPnP;
 using System;
@@ -359,6 +360,68 @@ namespace Seeker.Settings.Rows
                 IconRes = Resource.Drawable.dark_mode_28dp,
                 ValueProvider = ctx => SettingValueFormat.DayNightModeLabel(ctx, PreferencesState.DayNightMode),
                 OnClick = (h, r) => SettingPickers.PickDayNightMode(h, r),
+            });
+
+            rows.Add(new ValueRow
+            {
+                Id = "appearance.accent",
+                TitleRes = Resource.String.appearance_accent,
+                IconRes = Resource.Drawable.palette_28dp,
+                ValueProvider = ctx => ctx.GetString(Appearance.AccentLabel(ctx)),
+                OnClick = (h, r) => OptionPickerBottomSheet.ShowOptions(h, r,
+                    Array.ConvertAll(Appearance.Accents, a => (h.Activity.GetString(a.Label), a.Key)),
+                    () => Appearance.AccentKeyValue(h.Activity),
+                    v => Appearance.SetAccent(h.Activity, v)),
+            });
+
+            rows.Add(new ValueRow
+            {
+                Id = "appearance.background",
+                TitleRes = Resource.String.appearance_background,
+                IconRes = Resource.Drawable.imagesmode_36dp,
+                ValueProvider = ctx => ctx.GetString(Appearance.HasBackground(ctx) ? Resource.String.appearance_background_custom : Resource.String.appearance_background_none),
+                OnClick = (h, r) => OptionPickerBottomSheet.ShowOptions(h, r,
+                    new[] { (h.Activity.GetString(Resource.String.appearance_background_none), false), (h.Activity.GetString(Resource.String.appearance_background_pick), true) },
+                    () => Appearance.HasBackground(h.Activity),
+                    pick => { if (pick) { Appearance.Pick(h.Activity, Appearance.PickBackgroundRequest); } else { Appearance.RemoveBackground(h.Activity); } }),
+            });
+
+            rows.Add(new ValueRow
+            {
+                Id = "appearance.readability",
+                TitleRes = Resource.String.appearance_readability,
+                IconRes = Resource.Drawable.appearance_contrast_28dp,
+                ValueProvider = ctx => Appearance.Readability(ctx) + "%",
+                OnClick = (h, r) => OptionPickerBottomSheet.ShowOptions(h, r,
+                    Array.ConvertAll(Appearance.ReadabilitySteps, v => (v + "%", v)),
+                    () => Appearance.Readability(h.Activity),
+                    v => Appearance.SetReadability(h.Activity, v)),
+            });
+
+            int[] artLabels = { Resource.String.appearance_art_cover, Resource.String.appearance_art_disc, Resource.String.appearance_art_disc_custom };
+            rows.Add(new ValueRow
+            {
+                Id = "appearance.player_art",
+                TitleRes = Resource.String.appearance_player_art,
+                IconRes = Resource.Drawable.appearance_disc_28dp,
+                ValueProvider = ctx => ctx.GetString(artLabels[(int)Appearance.PlayerArt(ctx)]),
+                OnClick = (h, r) => OptionPickerBottomSheet.ShowOptions(h, r,
+                    Array.ConvertAll(Enum.GetValues<Appearance.ArtStyle>(), s => (h.Activity.GetString(artLabels[(int)s]), s)),
+                    () => Appearance.PlayerArt(h.Activity),
+                    // the custom style is only set once an image was really saved
+                    s => { if (s == Appearance.ArtStyle.DiscCustom) { Appearance.Pick(h.Activity, Appearance.PickDiscRequest); } else { Appearance.SetPlayerArt(h.Activity, s); } }),
+            });
+
+            rows.Add(new ActionRow
+            {
+                Id = "appearance.reset",
+                ButtonTextRes = Resource.String.appearance_reset,
+                Destructive = true,
+                OnClick = (h, r) =>
+                {
+                    Appearance.Reset(h.Activity);
+                    foreach (var id in new[] { "appearance.accent", "appearance.background", "appearance.readability", "appearance.player_art" }) { h.NotifyRowChanged(id); }
+                },
             });
 
             // ============================== SHARING ==============================

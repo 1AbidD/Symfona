@@ -1,5 +1,7 @@
 /*
  * Copyright (c) 2026 Arsen
+ * Copyright (c) 2026 MusicBay contributors
+ * Modified: playlist cards show the cover picked for the playlist
  *
  * This file is part of MusicBay
  *
@@ -105,7 +107,7 @@ namespace Seeker.Player
             // adapters are only replaced when something changed, so returning to Home keeps the row positions
             var quickList = root.FindViewById<RecyclerView>(Resource.Id.home_quick_list);
             string signature = string.Join(",", played.Select(s => s.Id)) + "|" + string.Join(",", added.Select(s => s.Id))
-                + "|" + albums.Count + "|" + string.Join(",", playlists.Select(p => p.Name + p.SongIds.Count));
+                + "|" + albums.Count + "|" + string.Join(",", playlists.Select(p => p.Name + p.SongIds.Count + ":" + p.SongIds.FirstOrDefault() + ":" + Playlists.CoverKey(activity, p)));
             if (quickList.Tag?.ToString() == signature) { return; }
             quickList.Tag = signature;
 
@@ -160,7 +162,9 @@ namespace Seeker.Player
                 i => context.Resources.GetQuantityString(Resource.Plurals.song_count, items[i].SongIds.Count, items[i].SongIds.Count),
                 (art, i) =>
                 {
+                    if (ArtLoader.LoadPlaylist(art, items[i], CardArtDp)) { return; }
                     if (firstSongs[i] != null) { ArtLoader.Load(art, firstSongs[i], CardArtDp); return; }
+                    art.Tag = null; // a cover still loading for a recycled card must not land here
                     int pad = (int)(40 * context.Resources.DisplayMetrics.Density);
                     art.SetPadding(pad, pad, pad, pad);
                     art.SetImageResource(Resource.Drawable.ic_queue_music_24);

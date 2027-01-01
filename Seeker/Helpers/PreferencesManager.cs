@@ -57,6 +57,7 @@ namespace Seeker
             PreferencesState.TransferViewShowSpeed = prefs.GetBoolean(KeyConsts.M_TransfersShowSpeed, true);
             PreferencesState.TransferViewShowTimeRemaining = prefs.GetBoolean(KeyConsts.M_TransfersShowTimeRemaining, true);
             PreferencesState.TransferViewGroupByFolder = prefs.GetBoolean(KeyConsts.M_TransfersGroupByFolder, false);
+            PreferencesState.TransferViewSort = (TransferSort)prefs.GetInt(KeyConsts.M_TransfersSort, (int)TransferSort.Oldest);
             PreferencesState.TransferViewInUploadsMode = prefs.GetBoolean(KeyConsts.M_TransfersInUploadsMode, false);
             PreferencesState.DisableDownloadToastNotification = prefs.GetBoolean(KeyConsts.M_DisableToastNotifications, true);
             PreferencesState.MemoryBackedDownload = prefs.GetBoolean(KeyConsts.M_MemoryBackedDownload, false);
@@ -249,6 +250,16 @@ namespace Seeker
             {
                 var editor = SeekerState.SharedPreferences.Edit();
                 editor.PutBoolean(KeyConsts.M_TransfersGroupByFolder, PreferencesState.TransferViewGroupByFolder);
+                editor.Apply();
+            }
+        }
+
+        public static void SaveTransferViewSort()
+        {
+            lock (SharedPrefLock)
+            {
+                var editor = SeekerState.SharedPreferences.Edit();
+                editor.PutInt(KeyConsts.M_TransfersSort, (int)PreferencesState.TransferViewSort);
                 editor.Apply();
             }
         }
@@ -940,6 +951,7 @@ namespace Seeker
                 editor.PutBoolean(KeyConsts.M_TransfersShowSpeed, PreferencesState.TransferViewShowSpeed);
                 editor.PutBoolean(KeyConsts.M_TransfersShowTimeRemaining, PreferencesState.TransferViewShowTimeRemaining);
                 editor.PutBoolean(KeyConsts.M_TransfersGroupByFolder, PreferencesState.TransferViewGroupByFolder);
+                editor.PutInt(KeyConsts.M_TransfersSort, (int)PreferencesState.TransferViewSort);
                 editor.PutBoolean(KeyConsts.M_TransfersInUploadsMode, PreferencesState.TransferViewInUploadsMode);
                 editor.PutBoolean(KeyConsts.M_OnlyFreeUploadSlots, PreferencesState.FreeUploadSlotsOnly);
                 editor.PutBoolean(KeyConsts.M_HideLockedSearch, PreferencesState.HideLockedResultsInSearch);

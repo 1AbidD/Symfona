@@ -568,20 +568,46 @@ namespace Seeker
 
         public void Add(TransferItem ti)
         {
+            if (ti.DateAdded == default)
+            {
+                ti.DateAdded = DateTime.UtcNow;
+            }
+            var sort = global::Common.PreferencesState.TransferViewSort;
             lock (AllTransferItems)
             {
-                AllTransferItems.Add(ti);
+                TransferSorting.InsertSorted(AllTransferItems, ti, TransferSorting.ForItems(sort));
             }
             lock (AllFolderItems)
             {
                 var matchingFolder = GetMatchingFolder(ti);
                 if (matchingFolder == null)
                 {
-                    AllFolderItems.Add(new FolderItem(ti.FolderName, ti.Username, ti));
+                    TransferSorting.InsertSorted(AllFolderItems, new FolderItem(ti.FolderName, ti.Username, ti), TransferSorting.ForFolders(sort));
                 }
                 else
                 {
                     matchingFolder.Add(ti);
+                }
+            }
+            MarkTransfersDirty();
+        }
+
+        /// <summary>Puts every list in the given order; Add keeps it from then on.</summary>
+        public void Resort(TransferSort sort)
+        {
+            lock (AllTransferItems)
+            {
+                TransferSorting.StableSort(AllTransferItems, TransferSorting.ForItems(sort));
+                lock (AllFolderItems)
+                {
+                    foreach (var folder in AllFolderItems)
+                    {
+                        lock (folder.TransferItems)
+                        {
+                            TransferSorting.StableSort(folder.TransferItems, TransferSorting.ForItems(sort));
+                        }
+                    }
+                    TransferSorting.StableSort(AllFolderItems, TransferSorting.ForFolders(sort));
                 }
             }
             MarkTransfersDirty();

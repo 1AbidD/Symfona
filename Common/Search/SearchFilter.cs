@@ -230,6 +230,21 @@ namespace Seeker
 
         public static void ParseFilterString(string filterString, List<string> wordsToAvoid, List<string> wordsToInclude, FilterSpecialFlags? filterSpecialFlags)
         {
+#if RUST_CORE
+            var parsed = Common.Native.RustCore.ParseFilterString(filterString, filterSpecialFlags != null);
+            wordsToAvoid.AddRange(parsed.WordsToAvoid);
+            wordsToInclude.AddRange(parsed.WordsToInclude);
+            // shortcut: Rust parses from default flags, so this assumes the caller passes fresh ones (TextFilter.Set does); pass the start values to Rust if a caller ever reuses flags.
+            if (filterSpecialFlags != null && parsed.SpecialFlags is { } f)
+            {
+                filterSpecialFlags.ContainsSpecialFlags = f.ContainsSpecialFlags;
+                filterSpecialFlags.MinFoldersInFile = f.MinFoldersInFile;
+                filterSpecialFlags.MinFileSizeMB = f.MinFileSizeMB;
+                filterSpecialFlags.MinBitRateKBS = f.MinBitRateKBS;
+                filterSpecialFlags.IsVBR = f.IsVBR;
+                filterSpecialFlags.IsCBR = f.IsCBR;
+            }
+#else
             List<string> filterStringSplit = filterString.Split(' ').ToList();
             foreach (string word in filterStringSplit)
             {
@@ -291,6 +306,7 @@ namespace Seeker
                     wordsToInclude.Add(word);
                 }
             }
+#endif
         }
 
         public static bool MatchesChipCriteria(SearchResponse s, ChipFilter chipFilter, bool hideLocked)

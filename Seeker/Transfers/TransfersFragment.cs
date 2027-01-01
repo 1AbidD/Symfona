@@ -193,6 +193,29 @@ namespace Seeker
             SetNoTransfersMessage();
         }
 
+        // dialog rows follow the TransferSort values
+        private static readonly int[] SortLabels = { Resource.String.transfers_sort_oldest, Resource.String.transfers_sort_newest, Resource.String.transfers_sort_az, Resource.String.transfers_sort_za };
+
+        private void ShowSortPicker()
+        {
+            var labels = SortLabels.Select(id => GetString(id)).ToArray();
+            new Google.Android.Material.Dialog.MaterialAlertDialogBuilder(RequireContext())
+                .SetTitle(Resource.String.transfers_sort)
+                .SetSingleChoiceItems(labels, (int)PreferencesState.TransferViewSort, (s, e) =>
+                {
+                    (s as IDialogInterface)?.Dismiss();
+                    var sort = (TransferSort)e.Which;
+                    if (sort == PreferencesState.TransferViewSort) { return; }
+                    PreferencesState.TransferViewSort = sort;
+                    PreferencesManager.SaveTransferViewSort();
+                    TransferItems.TransferItemManagerDL.Resort(sort);
+                    TransferItems.TransferItemManagerUploads.Resort(sort);
+                    SetRecyclerAdapter();
+                    recyclerViewTransferItems.ScrollToPosition(0);
+                })
+                .Show();
+        }
+
         public override bool OnOptionsItemSelected(IMenuItem item)
         {
             switch (item.ItemId)
@@ -217,6 +240,9 @@ namespace Seeker
                     ViewState.GroupByFolder = !ViewState.GroupByFolder;
                     PreferencesManager.SaveTransferViewGroupByFolder();
                     SetRecyclerAdapter();
+                    return true;
+                case Resource.Id.action_sort:
+                    ShowSortPicker();
                     return true;
                 case Resource.Id.action_show_size:
                     PreferencesState.TransferViewShowSizes = !PreferencesState.TransferViewShowSizes;

@@ -1,0 +1,295 @@
+{
+  "scenario": "users_and_privileges",
+  "username": "user",
+  "password": "pass",
+  "message_timeout": 1500,
+  "disconnect_at_end": true,
+  "auto_acknowledge": true,
+  "listen_port": null,
+  "peer_connect_timeout": 10000,
+  "peer_inactivity_timeout": 15000,
+  "rules": [
+    {
+      "code": 1,
+      "reply": "1d00000001000000010700000057656c636f6d650100007f040000006861736800",
+      "close": false,
+      "peer": null,
+      "peer_sends": null
+    },
+    {
+      "code": 71,
+      "reply": "100000000700000003000000626f6202000000011f0000002400000003000000626f622c0100002a00000000000000e8030000140000001400000045000000020000000200000070310200000070320a0000005b0000000200000070330f0000007c0000004d00000003000000626f621d000000160000000500000000f1536503000000626f620500000068656c6c6f011b00000016000000000000000000000003000000626f62030000006f6c640019000000a000000002000000030000006261640600000070687261736512000000420000000a00000061646d696e20736179730f000000e90300000900000003000000626f6208000000e90300000a0000000400000082000000",
+      "close": false,
+      "peer": null,
+      "peer_sends": null
+    }
+  ],
+  "peer_rules": [],
+  "peer_on_connect": null,
+  "greet_only": null,
+  "peer_later": null,
+  "distributed_connect_timeout": 10000,
+  "transfer_data": null,
+  "transfer_cut": -1,
+  "remote_token": 0,
+  "transfer_pierce_token": -1,
+  "sharing": false,
+  "receive_offset": -1,
+  "receive_linger": false,
+  "result": "ok",
+  "calls": [],
+  "log": [
+    {
+      "event": "StateChanged",
+      "args": [
+        1,
+        8,
+        "Connecting",
+        null
+      ]
+    },
+    {
+      "event": "StateChanged",
+      "args": [
+        8,
+        2,
+        "Connected to ",
+        null
+      ]
+    },
+    {
+      "event": "Connected",
+      "args": []
+    },
+    {
+      "event": "StateChanged",
+      "args": [
+        2,
+        18,
+        "Logging in",
+        null
+      ]
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "400000000100000004000000757365720400000070617373aa000000200000003633653738306333663332316431333130396337316266383138303534373665971c0000"
+    },
+    {
+      "conn": "server",
+      "dir": "s2c",
+      "hex": "1d00000001000000010700000057656c636f6d650100007f040000006861736800"
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "080000000200000050c30000"
+    },
+    {
+      "event": "ServerInfoReceived",
+      "args": [
+        {
+          "IsSupporter": false,
+          "ParentMinSpeed": null,
+          "ParentSpeedRatio": null,
+          "WishlistInterval": null
+        }
+      ]
+    },
+    {
+      "event": "StateChanged",
+      "args": [
+        18,
+        6,
+        "Logged in",
+        null
+      ]
+    },
+    {
+      "event": "LoggedIn",
+      "args": []
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "080000000200000050c30000"
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "050000008d00000000"
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "080000007e00000000000000"
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "0c0000007f0000000400000075736572"
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "050000006400000000"
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "050000004700000001"
+    },
+    {
+      "conn": "server",
+      "dir": "s2c",
+      "hex": "100000000700000003000000626f6202000000011f0000002400000003000000626f622c0100002a00000000000000e8030000140000001400000045000000020000000200000070310200000070320a0000005b0000000200000070330f0000007c0000004d00000003000000626f621d000000160000000500000000f1536503000000626f620500000068656c6c6f011b00000016000000000000000000000003000000626f62030000006f6c640019000000a000000002000000030000006261640600000070687261736512000000420000000a00000061646d696e20736179730f000000e90300000900000003000000626f6208000000e90300000a0000000400000082000000"
+    },
+    {
+      "event": "UserStatusChanged",
+      "args": [
+        {
+          "IsPrivileged": true,
+          "Presence": 2,
+          "Username": "bob"
+        }
+      ]
+    },
+    {
+      "event": "UserStatisticsChanged",
+      "args": [
+        {
+          "AverageSpeed": 300,
+          "DirectoryCount": 20,
+          "FileCount": 1000,
+          "UploadCount": 42,
+          "Username": "bob"
+        }
+      ]
+    },
+    {
+      "event": "PrivilegedUserListReceived",
+      "args": [
+        [
+          "p1",
+          "p2"
+        ]
+      ]
+    },
+    {
+      "event": "PrivilegeNotificationReceived",
+      "args": [
+        {
+          "Id": null,
+          "RequiresAcknowlegement": false,
+          "Username": "p3"
+        }
+      ]
+    },
+    {
+      "event": "PrivilegeNotificationReceived",
+      "args": [
+        {
+          "Id": 77,
+          "RequiresAcknowlegement": true,
+          "Username": "bob"
+        }
+      ]
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "080000007d0000004d000000"
+    },
+    {
+      "event": "PrivateMessageReceived",
+      "args": [
+        {
+          "Id": 5,
+          "Message": "hello",
+          "Replayed": false,
+          "Timestamp": "2023-11-14T22:13:20.0000000Z",
+          "Username": "bob"
+        }
+      ]
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "080000001700000005000000"
+    },
+    {
+      "event": "PrivateMessageReceived",
+      "args": [
+        {
+          "Id": 0,
+          "Message": "old",
+          "Replayed": true,
+          "Timestamp": "1970-01-01T00:00:00.0000000Z",
+          "Username": "bob"
+        }
+      ]
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "080000001700000000000000"
+    },
+    {
+      "event": "ExcludedSearchPhrasesReceived",
+      "args": [
+        [
+          "bad",
+          "phrase"
+        ]
+      ]
+    },
+    {
+      "event": "GlobalMessageReceived",
+      "args": [
+        "admin says"
+      ]
+    },
+    {
+      "event": "UserCannotConnect",
+      "args": [
+        {
+          "Token": 9,
+          "Username": "bob"
+        }
+      ]
+    },
+    {
+      "event": "DistributedNetworkReset",
+      "args": []
+    },
+    {
+      "event": "StateChanged",
+      "args": [
+        6,
+        32,
+        "test done",
+        null
+      ]
+    },
+    {
+      "event": "StateChanged",
+      "args": [
+        32,
+        1,
+        "test done",
+        null
+      ]
+    },
+    {
+      "event": "Disconnected",
+      "args": [
+        "test done",
+        null
+      ]
+    },
+    {
+      "conn": "server",
+      "closed_by": "client"
+    }
+  ]
+}

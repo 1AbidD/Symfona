@@ -401,6 +401,21 @@ namespace Seeker
                 //   NAME_CD2_Label_Year_Flac - we want "Name" "CD2" "Label" "Year" "Flac"
                 //   Album Name (1994.01.01) - we want "Album Name" "1994.01.01"
 
+#if RUST_CORE
+                var folderNames = new List<string>();
+                var parentFolderNames = new List<string>();
+                foreach (var response in responses)
+                {
+                    if (hideHidden && response.IsLockedOnly())
+                    {
+                        continue;
+                    }
+                    string firstFile = response.GetElementAtAdapterPosition(hideHidden, 0).Filename;
+                    folderNames.Add(SimpleHelpers.GetFolderNameFromFile(firstFile).ToString());
+                    parentFolderNames.Add(SimpleHelpers.GetParentFolderNameFromFile(firstFile).ToString());
+                }
+                return Common.Native.RustCore.GetKeywords(folderNames, parentFolderNames, searchTerm);
+#else
                 KeywordHelper keywordHelper = new KeywordHelper();
                 int totalCount = responses.Count;
                 for (int i = 0; i < totalCount; i++)
@@ -424,6 +439,7 @@ namespace Seeker
                 }
 
                 return keywordHelper.GetTopCandidates(searchTerm, MAX_KEYWORD_CHIPS);
+#endif
             }
             catch (Exception ex)
             {

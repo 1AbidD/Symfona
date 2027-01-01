@@ -60,6 +60,7 @@ namespace Common
         public const string M_TransfersShowSpeed = "Momento_TransfersShowSpeed";
         public const string M_TransfersShowTimeRemaining = "Momento_TransfersShowTimeRemaining";
         public const string M_TransfersGroupByFolder = "Momento_TransfersGroupByFolder";
+        public const string M_TransfersSort = "Momento_TransfersSort";
         public const string M_TransfersInUploadsMode = "Momento_TransfersInUploadsMode";
         public const string M_DisableToastNotifications = "Momento_DisableToastNotifications";
         public const string M_MemoryBackedDownload = "Momento_MemoryBackedDownload";

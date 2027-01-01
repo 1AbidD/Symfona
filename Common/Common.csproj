@@ -17,6 +17,15 @@
     <DefineConstants>$(DefineConstants);MOCK</DefineConstants>
   </PropertyGroup>
 
+  <!-- Kill switch (rust/DECISIONS.md, ADR-008): -p:UseRustCore=true runs ported code through rust/musicbay-core -->
+  <PropertyGroup Condition="'$(UseRustCore)' == 'true'">
+    <DefineConstants>$(DefineConstants);RUST_CORE</DefineConstants>
+  </PropertyGroup>
+  <!-- A separate kill switch for the network client (rust/DECISIONS.md, ADR-024): -p:UseRustClient=true compiles RustSoulseekClient -->
+  <PropertyGroup Condition="'$(UseRustClient)' == 'true'">
+    <DefineConstants>$(DefineConstants);RUST_CLIENT</DefineConstants>
+  </PropertyGroup>
+
   <!-- For 'Debug Mock' -->
   <PropertyGroup Condition="$(Configuration.StartsWith('Debug'))">
     <DefineConstants>$(DefineConstants);DEBUG</DefineConstants>

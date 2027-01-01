@@ -1,0 +1,452 @@
+{
+  "scenario": "peer_browse_and_folder_contents",
+  "username": "user",
+  "password": "pass",
+  "message_timeout": 1500,
+  "disconnect_at_end": true,
+  "auto_acknowledge": true,
+  "listen_port": 50123,
+  "peer_connect_timeout": 10000,
+  "peer_inactivity_timeout": 15000,
+  "rules": [
+    {
+      "code": 1,
+      "reply": "1d00000001000000010700000057656c636f6d650100007f040000006861736800",
+      "close": false,
+      "peer": null,
+      "peer_sends": null
+    },
+    {
+      "code": 3,
+      "reply": "130000000300000003000000626f620100007feeeeee7e",
+      "close": false,
+      "peer": null,
+      "peer_sends": null
+    }
+  ],
+  "peer_rules": [
+    {
+      "code": 4,
+      "reply": "a700000005000000789c63626060e00662dfd2e2cce418c79ca4d25c262097510121565492595c02918a313054d05508cecf4bd7cb2d3076f0f661000166200672991820c08111a81f485f0799a388c31c239839693989c90c6b94ffb00115b20031880f321064820e906005d2125039867246303f35b7a0a4126a1b582148734e7e72766a0a88c72800243eccefdb1a13f36cfad26773d6e8952796fd87807a90d9402e48270003de3980",
+      "close": false,
+      "peer": null,
+      "peer_sends": null
+    },
+    {
+      "code": 36,
+      "reply": "7800000025000000789c63626060e00662dfd2e2cce418c79ca4d25c464c21262097510121565492595c02918a313054d05508cecf4bd7cb2d3076f0f661000166200672991820c0016826c8d8eb2073147198630433272d273199618df21f36a042162006f14106824cd00112ac405a022ac750cec80000657626fc",
+      "close": false,
+      "peer": null,
+      "peer_sends": null
+    },
+    {
+      "code": 36,
+      "reply": "2000000025000000789c63616060e00662dfd2e2cce418c79ca4d25c208f01002bff045e",
+      "close": false,
+      "peer": null,
+      "peer_sends": null
+    }
+  ],
+  "peer_on_connect": null,
+  "greet_only": null,
+  "peer_later": null,
+  "distributed_connect_timeout": 10000,
+  "transfer_data": null,
+  "transfer_cut": -1,
+  "remote_token": 0,
+  "transfer_pierce_token": -1,
+  "sharing": false,
+  "receive_offset": -1,
+  "receive_linger": false,
+  "result": "ok",
+  "calls": [
+    {
+      "method": "Browse",
+      "args": [
+        "bob"
+      ],
+      "result": {
+        "ok": {
+          "directories": [
+            {
+              "name": "Music\\Album",
+              "files": [
+                {
+                  "code": 1,
+                  "filename": "Music\\Artist\\Album\\01 - Song.mp3",
+                  "size": 5000000,
+                  "extension": "mp3",
+                  "attributes": [
+                    [
+                      0,
+                      320
+                    ],
+                    [
+                      1,
+                      215
+                    ]
+                  ],
+                  "is_latin1": false,
+                  "is_directory_latin1": false
+                },
+                {
+                  "code": 1,
+                  "filename": "Music\\Artist\\Album\\02 - Song.flac",
+                  "size": 30000000000,
+                  "extension": "flac",
+                  "attributes": [
+                    [
+                      1,
+                      300
+                    ],
+                    [
+                      5,
+                      24
+                    ],
+                    [
+                      4,
+                      96000
+                    ]
+                  ],
+                  "is_latin1": false,
+                  "is_directory_latin1": false
+                }
+              ],
+              "is_latin1": false
+            },
+            {
+              "name": "empty",
+              "files": [],
+              "is_latin1": false
+            }
+          ],
+          "locked_directories": [
+            {
+              "name": "locked",
+              "files": [
+                {
+                  "code": 1,
+                  "filename": "\uD83C\uDFB5\\\\\u65E5\u672C.wav",
+                  "size": 9223372036854775807,
+                  "extension": "wav",
+                  "attributes": [],
+                  "is_latin1": false,
+                  "is_directory_latin1": false
+                }
+              ],
+              "is_latin1": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "method": "GetDirectoryContents",
+      "args": [
+        "bob",
+        "Music\\Album",
+        false
+      ],
+      "result": {
+        "ok": [
+          {
+            "name": "Music\\Album",
+            "files": [
+              {
+                "code": 1,
+                "filename": "Music\\Artist\\Album\\01 - Song.mp3",
+                "size": 5000000,
+                "extension": "mp3",
+                "attributes": [
+                  [
+                    0,
+                    320
+                  ],
+                  [
+                    1,
+                    215
+                  ]
+                ],
+                "is_latin1": false,
+                "is_directory_latin1": false
+              },
+              {
+                "code": 1,
+                "filename": "Music\\Artist\\Album\\02 - Song.flac",
+                "size": 30000000000,
+                "extension": "flac",
+                "attributes": [
+                  [
+                    1,
+                    300
+                  ],
+                  [
+                    5,
+                    24
+                  ],
+                  [
+                    4,
+                    96000
+                  ]
+                ],
+                "is_latin1": false,
+                "is_directory_latin1": false
+              }
+            ],
+            "is_latin1": false
+          }
+        ]
+      }
+    },
+    {
+      "method": "GetDirectoryContents",
+      "args": [
+        "bob",
+        "Music\\Album",
+        true
+      ],
+      "result": {
+        "ok": []
+      }
+    },
+    {
+      "method": "GetDirectoryContents",
+      "args": [
+        "bob",
+        " ",
+        false
+      ],
+      "result": {
+        "error": "ArgumentException",
+        "message": "The directory name must not be a null or empty string, or one consisting only of whitespace (Parameter \u0027directoryName\u0027)"
+      }
+    },
+    {
+      "method": "GetDirectoryContents",
+      "args": [
+        "\t",
+        "x",
+        false
+      ],
+      "result": {
+        "error": "ArgumentException",
+        "message": "The username must not be a null or empty string, or one consisting only of whitespace (Parameter \u0027username\u0027)"
+      }
+    },
+    {
+      "method": "Browse",
+      "args": [
+        " "
+      ],
+      "result": {
+        "error": "ArgumentException",
+        "message": "The username must not be a null or empty string, or one consisting only of whitespace (Parameter \u0027username\u0027)"
+      }
+    }
+  ],
+  "log": [
+    {
+      "event": "StateChanged",
+      "args": [
+        1,
+        8,
+        "Connecting",
+        null
+      ]
+    },
+    {
+      "event": "StateChanged",
+      "args": [
+        8,
+        2,
+        "Connected to ",
+        null
+      ]
+    },
+    {
+      "event": "Connected",
+      "args": []
+    },
+    {
+      "event": "StateChanged",
+      "args": [
+        2,
+        18,
+        "Logging in",
+        null
+      ]
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "400000000100000004000000757365720400000070617373aa000000200000003633653738306333663332316431333130396337316266383138303534373665971c0000"
+    },
+    {
+      "conn": "server",
+      "dir": "s2c",
+      "hex": "1d00000001000000010700000057656c636f6d650100007f040000006861736800"
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "0800000002000000cbc30000"
+    },
+    {
+      "event": "ServerInfoReceived",
+      "args": [
+        {
+          "IsSupporter": false,
+          "ParentMinSpeed": null,
+          "ParentSpeedRatio": null,
+          "WishlistInterval": null
+        }
+      ]
+    },
+    {
+      "event": "StateChanged",
+      "args": [
+        18,
+        6,
+        "Logged in",
+        null
+      ]
+    },
+    {
+      "event": "LoggedIn",
+      "args": []
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "0800000002000000cbc30000"
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "050000008d00000000"
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "080000007e00000000000000"
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "0c0000007f0000000400000075736572"
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "050000006400000000"
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "050000004700000001"
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "0b0000000300000003000000626f62"
+    },
+    {
+      "conn": "server",
+      "dir": "s2c",
+      "hex": "130000000300000003000000626f620100007fbbfb0000"
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "14000000120000000000000003000000626f620100000050"
+    },
+    {
+      "conn": "peer_in:0",
+      "dir": "c2s",
+      "hex": "12000000010400000075736572010000005001000000"
+    },
+    {
+      "conn": "peer_in:0",
+      "dir": "c2s",
+      "hex": "0400000004000000"
+    },
+    {
+      "conn": "peer_in:0",
+      "dir": "s2c",
+      "hex": "a700000005000000789c63626060e00662dfd2e2cce418c79ca4d25c262097510121565492595c02918a313054d05508cecf4bd7cb2d3076f0f661000166200672991820c08111a81f485f0799a388c31c239839693989c90c6b94ffb00115b20031880f321064820e906005d2125039867246303f35b7a0a4126a1b582148734e7e72766a0a88c72800243eccefdb1a13f36cfad26773d6e8952796fd87807a90d9402e48270003de3980"
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "0b0000000300000003000000626f62"
+    },
+    {
+      "conn": "server",
+      "dir": "s2c",
+      "hex": "130000000300000003000000626f620100007fbbfb0000"
+    },
+    {
+      "conn": "peer_in:0",
+      "dir": "c2s",
+      "hex": "1700000024000000020000000b0000004d757369635c416c62756d"
+    },
+    {
+      "conn": "peer_in:0",
+      "dir": "s2c",
+      "hex": "7800000025000000789c63626060e00662dfd2e2cce418c79ca4d25c464c21262097510121565492595c02918a313054d05508cecf4bd7cb2d3076f0f661000166200672991820c0016826c8d8eb2073147198630433272d273199618df21f36a042162006f14106824cd00112ac405a022ac750cec80000657626fc"
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "0b0000000300000003000000626f62"
+    },
+    {
+      "conn": "server",
+      "dir": "s2c",
+      "hex": "130000000300000003000000626f620100007fbbfb0000"
+    },
+    {
+      "conn": "peer_in:0",
+      "dir": "c2s",
+      "hex": "1700000024000000040000000b0000004d757369635c416c62756d"
+    },
+    {
+      "conn": "peer_in:0",
+      "dir": "s2c",
+      "hex": "2000000025000000789c63616060e00662dfd2e2cce418c79ca4d25c208f01002bff045e"
+    },
+    {
+      "event": "StateChanged",
+      "args": [
+        6,
+        32,
+        "test done",
+        null
+      ]
+    },
+    {
+      "event": "StateChanged",
+      "args": [
+        32,
+        1,
+        "test done",
+        null
+      ]
+    },
+    {
+      "event": "Disconnected",
+      "args": [
+        "test done",
+        null
+      ]
+    },
+    {
+      "conn": "server",
+      "closed_by": "client"
+    },
+    {
+      "conn": "peer_in:0",
+      "closed_by": "client"
+    }
+  ]
+}

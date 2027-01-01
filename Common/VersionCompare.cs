@@ -10,11 +10,15 @@ namespace Common
         /// </summary>
         public static bool IsNewer(string? releaseTag, string? installed)
         {
+#if RUST_CORE
+            return Native.RustCore.VersionIsNewer(releaseTag, installed);
+#else
             if (!TryParse(releaseTag, out var release) || !TryParse(installed, out var current))
             {
                 return false;
             }
             return release > current;
+#endif
         }
 
         private static bool TryParse(string? text, out Version version)

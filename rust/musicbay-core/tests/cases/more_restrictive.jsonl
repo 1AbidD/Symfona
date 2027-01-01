@@ -1,0 +1,1296 @@
+{"fn":"more_restrictive","args":["hello how are you","hello how are you"],"out":true}
+{"fn":"more_restrictive","args":["hello how are you","hello how are yo"],"out":true}
+{"fn":"more_restrictive","args":["hello how are you","hell"],"out":true}
+{"fn":"more_restrictive","args":["hello how are you","hello"],"out":true}
+{"fn":"more_restrictive","args":["hello how are you","hello -excludeTerms -a"],"out":false}
+{"fn":"more_restrictive","args":["hello how are you","hello -excludeTerms"],"out":false}
+{"fn":"more_restrictive","args":["hello how are you","hello -excludeTerms -b -c"],"out":false}
+{"fn":"more_restrictive","args":["hello how are you","hello -excludeTerms -a -b -c"],"out":false}
+{"fn":"more_restrictive","args":["hello how are you","hello -excludeTerms -"],"out":false}
+{"fn":"more_restrictive","args":["hello how are you","hello -aa"],"out":false}
+{"fn":"more_restrictive","args":["hello how are you","hello -a"],"out":false}
+{"fn":"more_restrictive","args":["hello how are you",""],"out":true}
+{"fn":"more_restrictive","args":["hello how are you"," "],"out":true}
+{"fn":"more_restrictive","args":["hello how are you","  hello  "],"out":true}
+{"fn":"more_restrictive","args":["hello how are you","-"],"out":true}
+{"fn":"more_restrictive","args":["hello how are you","--"],"out":false}
+{"fn":"more_restrictive","args":["hello how are you","-a -b"],"out":false}
+{"fn":"more_restrictive","args":["hello how are you","-b -a"],"out":false}
+{"fn":"more_restrictive","args":["hello how are you","a  b"],"out":false}
+{"fn":"more_restrictive","args":["hello how are you","a b"],"out":false}
+{"fn":"more_restrictive","args":["hello how are you","\u00ADhello"],"out":false}
+{"fn":"more_restrictive","args":["hello how are you","\u00AD-a hello"],"out":false}
+{"fn":"more_restrictive","args":["hello how are you","hello \u00AD-a"],"out":false}
+{"fn":"more_restrictive","args":["hello how are you","\u0000-a"],"out":false}
+{"fn":"more_restrictive","args":["hello how are you","h\u00E9llo"],"out":false}
+{"fn":"more_restrictive","args":["hello how are you","H\u00C9LLO"],"out":false}
+{"fn":"more_restrictive","args":["hello how are you","\uD83C\uDFB5 -\uD83C\uDFB5"],"out":false}
+{"fn":"more_restrictive","args":["hello how are you","-\u0301a"],"out":false}
+{"fn":"more_restrictive","args":["hello how are you","\u200B-a"],"out":false}
+{"fn":"more_restrictive","args":["hello how are you","\u0001-a"],"out":false}
+{"fn":"more_restrictive","args":["hello how are you","\uFEFF-a"],"out":false}
+{"fn":"more_restrictive","args":["hello how are you","\u00AD"],"out":false}
+{"fn":"more_restrictive","args":["hello how are you","x \u00AD -"],"out":false}
+{"fn":"more_restrictive","args":["hello how are you","\u0301-a"],"out":false}
+{"fn":"more_restrictive","args":["hello how are you","\u00AD-"],"out":false}
+{"fn":"more_restrictive","args":["hello how are you","\u00AD-\u00AD"],"out":false}
+{"fn":"more_restrictive","args":["hello how are yo","hello how are you"],"out":false}
+{"fn":"more_restrictive","args":["hello how are yo","hello how are yo"],"out":true}
+{"fn":"more_restrictive","args":["hello how are yo","hell"],"out":true}
+{"fn":"more_restrictive","args":["hello how are yo","hello"],"out":true}
+{"fn":"more_restrictive","args":["hello how are yo","hello -excludeTerms -a"],"out":false}
+{"fn":"more_restrictive","args":["hello how are yo","hello -excludeTerms"],"out":false}
+{"fn":"more_restrictive","args":["hello how are yo","hello -excludeTerms -b -c"],"out":false}
+{"fn":"more_restrictive","args":["hello how are yo","hello -excludeTerms -a -b -c"],"out":false}
+{"fn":"more_restrictive","args":["hello how are yo","hello -excludeTerms -"],"out":false}
+{"fn":"more_restrictive","args":["hello how are yo","hello -aa"],"out":false}
+{"fn":"more_restrictive","args":["hello how are yo","hello -a"],"out":false}
+{"fn":"more_restrictive","args":["hello how are yo",""],"out":true}
+{"fn":"more_restrictive","args":["hello how are yo"," "],"out":true}
+{"fn":"more_restrictive","args":["hello how are yo","  hello  "],"out":true}
+{"fn":"more_restrictive","args":["hello how are yo","-"],"out":true}
+{"fn":"more_restrictive","args":["hello how are yo","--"],"out":false}
+{"fn":"more_restrictive","args":["hello how are yo","-a -b"],"out":false}
+{"fn":"more_restrictive","args":["hello how are yo","-b -a"],"out":false}
+{"fn":"more_restrictive","args":["hello how are yo","a  b"],"out":false}
+{"fn":"more_restrictive","args":["hello how are yo","a b"],"out":false}
+{"fn":"more_restrictive","args":["hello how are yo","\u00ADhello"],"out":false}
+{"fn":"more_restrictive","args":["hello how are yo","\u00AD-a hello"],"out":false}
+{"fn":"more_restrictive","args":["hello how are yo","hello \u00AD-a"],"out":false}
+{"fn":"more_restrictive","args":["hello how are yo","\u0000-a"],"out":false}
+{"fn":"more_restrictive","args":["hello how are yo","h\u00E9llo"],"out":false}
+{"fn":"more_restrictive","args":["hello how are yo","H\u00C9LLO"],"out":false}
+{"fn":"more_restrictive","args":["hello how are yo","\uD83C\uDFB5 -\uD83C\uDFB5"],"out":false}
+{"fn":"more_restrictive","args":["hello how are yo","-\u0301a"],"out":false}
+{"fn":"more_restrictive","args":["hello how are yo","\u200B-a"],"out":false}
+{"fn":"more_restrictive","args":["hello how are yo","\u0001-a"],"out":false}
+{"fn":"more_restrictive","args":["hello how are yo","\uFEFF-a"],"out":false}
+{"fn":"more_restrictive","args":["hello how are yo","\u00AD"],"out":false}
+{"fn":"more_restrictive","args":["hello how are yo","x \u00AD -"],"out":false}
+{"fn":"more_restrictive","args":["hello how are yo","\u0301-a"],"out":false}
+{"fn":"more_restrictive","args":["hello how are yo","\u00AD-"],"out":false}
+{"fn":"more_restrictive","args":["hello how are yo","\u00AD-\u00AD"],"out":false}
+{"fn":"more_restrictive","args":["hell","hello how are you"],"out":false}
+{"fn":"more_restrictive","args":["hell","hello how are yo"],"out":false}
+{"fn":"more_restrictive","args":["hell","hell"],"out":true}
+{"fn":"more_restrictive","args":["hell","hello"],"out":false}
+{"fn":"more_restrictive","args":["hell","hello -excludeTerms -a"],"out":false}
+{"fn":"more_restrictive","args":["hell","hello -excludeTerms"],"out":false}
+{"fn":"more_restrictive","args":["hell","hello -excludeTerms -b -c"],"out":false}
+{"fn":"more_restrictive","args":["hell","hello -excludeTerms -a -b -c"],"out":false}
+{"fn":"more_restrictive","args":["hell","hello -excludeTerms -"],"out":false}
+{"fn":"more_restrictive","args":["hell","hello -aa"],"out":false}
+{"fn":"more_restrictive","args":["hell","hello -a"],"out":false}
+{"fn":"more_restrictive","args":["hell",""],"out":true}
+{"fn":"more_restrictive","args":["hell"," "],"out":true}
+{"fn":"more_restrictive","args":["hell","  hello  "],"out":false}
+{"fn":"more_restrictive","args":["hell","-"],"out":true}
+{"fn":"more_restrictive","args":["hell","--"],"out":false}
+{"fn":"more_restrictive","args":["hell","-a -b"],"out":false}
+{"fn":"more_restrictive","args":["hell","-b -a"],"out":false}
+{"fn":"more_restrictive","args":["hell","a  b"],"out":false}
+{"fn":"more_restrictive","args":["hell","a b"],"out":false}
+{"fn":"more_restrictive","args":["hell","\u00ADhello"],"out":false}
+{"fn":"more_restrictive","args":["hell","\u00AD-a hello"],"out":false}
+{"fn":"more_restrictive","args":["hell","hello \u00AD-a"],"out":false}
+{"fn":"more_restrictive","args":["hell","\u0000-a"],"out":false}
+{"fn":"more_restrictive","args":["hell","h\u00E9llo"],"out":false}
+{"fn":"more_restrictive","args":["hell","H\u00C9LLO"],"out":false}
+{"fn":"more_restrictive","args":["hell","\uD83C\uDFB5 -\uD83C\uDFB5"],"out":false}
+{"fn":"more_restrictive","args":["hell","-\u0301a"],"out":false}
+{"fn":"more_restrictive","args":["hell","\u200B-a"],"out":false}
+{"fn":"more_restrictive","args":["hell","\u0001-a"],"out":false}
+{"fn":"more_restrictive","args":["hell","\uFEFF-a"],"out":false}
+{"fn":"more_restrictive","args":["hell","\u00AD"],"out":false}
+{"fn":"more_restrictive","args":["hell","x \u00AD -"],"out":false}
+{"fn":"more_restrictive","args":["hell","\u0301-a"],"out":false}
+{"fn":"more_restrictive","args":["hell","\u00AD-"],"out":false}
+{"fn":"more_restrictive","args":["hell","\u00AD-\u00AD"],"out":false}
+{"fn":"more_restrictive","args":["hello","hello how are you"],"out":false}
+{"fn":"more_restrictive","args":["hello","hello how are yo"],"out":false}
+{"fn":"more_restrictive","args":["hello","hell"],"out":true}
+{"fn":"more_restrictive","args":["hello","hello"],"out":true}
+{"fn":"more_restrictive","args":["hello","hello -excludeTerms -a"],"out":false}
+{"fn":"more_restrictive","args":["hello","hello -excludeTerms"],"out":false}
+{"fn":"more_restrictive","args":["hello","hello -excludeTerms -b -c"],"out":false}
+{"fn":"more_restrictive","args":["hello","hello -excludeTerms -a -b -c"],"out":false}
+{"fn":"more_restrictive","args":["hello","hello -excludeTerms -"],"out":false}
+{"fn":"more_restrictive","args":["hello","hello -aa"],"out":false}
+{"fn":"more_restrictive","args":["hello","hello -a"],"out":false}
+{"fn":"more_restrictive","args":["hello",""],"out":true}
+{"fn":"more_restrictive","args":["hello"," "],"out":true}
+{"fn":"more_restrictive","args":["hello","  hello  "],"out":true}
+{"fn":"more_restrictive","args":["hello","-"],"out":true}
+{"fn":"more_restrictive","args":["hello","--"],"out":false}
+{"fn":"more_restrictive","args":["hello","-a -b"],"out":false}
+{"fn":"more_restrictive","args":["hello","-b -a"],"out":false}
+{"fn":"more_restrictive","args":["hello","a  b"],"out":false}
+{"fn":"more_restrictive","args":["hello","a b"],"out":false}
+{"fn":"more_restrictive","args":["hello","\u00ADhello"],"out":false}
+{"fn":"more_restrictive","args":["hello","\u00AD-a hello"],"out":false}
+{"fn":"more_restrictive","args":["hello","hello \u00AD-a"],"out":false}
+{"fn":"more_restrictive","args":["hello","\u0000-a"],"out":false}
+{"fn":"more_restrictive","args":["hello","h\u00E9llo"],"out":false}
+{"fn":"more_restrictive","args":["hello","H\u00C9LLO"],"out":false}
+{"fn":"more_restrictive","args":["hello","\uD83C\uDFB5 -\uD83C\uDFB5"],"out":false}
+{"fn":"more_restrictive","args":["hello","-\u0301a"],"out":false}
+{"fn":"more_restrictive","args":["hello","\u200B-a"],"out":false}
+{"fn":"more_restrictive","args":["hello","\u0001-a"],"out":false}
+{"fn":"more_restrictive","args":["hello","\uFEFF-a"],"out":false}
+{"fn":"more_restrictive","args":["hello","\u00AD"],"out":false}
+{"fn":"more_restrictive","args":["hello","x \u00AD -"],"out":false}
+{"fn":"more_restrictive","args":["hello","\u0301-a"],"out":false}
+{"fn":"more_restrictive","args":["hello","\u00AD-"],"out":false}
+{"fn":"more_restrictive","args":["hello","\u00AD-\u00AD"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -a","hello how are you"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -a","hello how are yo"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -a","hell"],"out":true}
+{"fn":"more_restrictive","args":["hello -excludeTerms -a","hello"],"out":true}
+{"fn":"more_restrictive","args":["hello -excludeTerms -a","hello -excludeTerms -a"],"out":true}
+{"fn":"more_restrictive","args":["hello -excludeTerms -a","hello -excludeTerms"],"out":true}
+{"fn":"more_restrictive","args":["hello -excludeTerms -a","hello -excludeTerms -b -c"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -a","hello -excludeTerms -a -b -c"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -a","hello -excludeTerms -"],"out":true}
+{"fn":"more_restrictive","args":["hello -excludeTerms -a","hello -aa"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -a","hello -a"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -a",""],"out":true}
+{"fn":"more_restrictive","args":["hello -excludeTerms -a"," "],"out":true}
+{"fn":"more_restrictive","args":["hello -excludeTerms -a","  hello  "],"out":true}
+{"fn":"more_restrictive","args":["hello -excludeTerms -a","-"],"out":true}
+{"fn":"more_restrictive","args":["hello -excludeTerms -a","--"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -a","-a -b"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -a","-b -a"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -a","a  b"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -a","a b"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -a","\u00ADhello"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -a","\u00AD-a hello"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -a","hello \u00AD-a"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -a","\u0000-a"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -a","h\u00E9llo"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -a","H\u00C9LLO"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -a","\uD83C\uDFB5 -\uD83C\uDFB5"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -a","-\u0301a"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -a","\u200B-a"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -a","\u0001-a"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -a","\uFEFF-a"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -a","\u00AD"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -a","x \u00AD -"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -a","\u0301-a"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -a","\u00AD-"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -a","\u00AD-\u00AD"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms","hello how are you"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms","hello how are yo"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms","hell"],"out":true}
+{"fn":"more_restrictive","args":["hello -excludeTerms","hello"],"out":true}
+{"fn":"more_restrictive","args":["hello -excludeTerms","hello -excludeTerms -a"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms","hello -excludeTerms"],"out":true}
+{"fn":"more_restrictive","args":["hello -excludeTerms","hello -excludeTerms -b -c"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms","hello -excludeTerms -a -b -c"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms","hello -excludeTerms -"],"out":true}
+{"fn":"more_restrictive","args":["hello -excludeTerms","hello -aa"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms","hello -a"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms",""],"out":true}
+{"fn":"more_restrictive","args":["hello -excludeTerms"," "],"out":true}
+{"fn":"more_restrictive","args":["hello -excludeTerms","  hello  "],"out":true}
+{"fn":"more_restrictive","args":["hello -excludeTerms","-"],"out":true}
+{"fn":"more_restrictive","args":["hello -excludeTerms","--"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms","-a -b"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms","-b -a"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms","a  b"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms","a b"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms","\u00ADhello"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms","\u00AD-a hello"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms","hello \u00AD-a"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms","\u0000-a"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms","h\u00E9llo"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms","H\u00C9LLO"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms","\uD83C\uDFB5 -\uD83C\uDFB5"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms","-\u0301a"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms","\u200B-a"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms","\u0001-a"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms","\uFEFF-a"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms","\u00AD"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms","x \u00AD -"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms","\u0301-a"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms","\u00AD-"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms","\u00AD-\u00AD"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -b -c","hello how are you"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -b -c","hello how are yo"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -b -c","hell"],"out":true}
+{"fn":"more_restrictive","args":["hello -excludeTerms -b -c","hello"],"out":true}
+{"fn":"more_restrictive","args":["hello -excludeTerms -b -c","hello -excludeTerms -a"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -b -c","hello -excludeTerms"],"out":true}
+{"fn":"more_restrictive","args":["hello -excludeTerms -b -c","hello -excludeTerms -b -c"],"out":true}
+{"fn":"more_restrictive","args":["hello -excludeTerms -b -c","hello -excludeTerms -a -b -c"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -b -c","hello -excludeTerms -"],"out":true}
+{"fn":"more_restrictive","args":["hello -excludeTerms -b -c","hello -aa"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -b -c","hello -a"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -b -c",""],"out":true}
+{"fn":"more_restrictive","args":["hello -excludeTerms -b -c"," "],"out":true}
+{"fn":"more_restrictive","args":["hello -excludeTerms -b -c","  hello  "],"out":true}
+{"fn":"more_restrictive","args":["hello -excludeTerms -b -c","-"],"out":true}
+{"fn":"more_restrictive","args":["hello -excludeTerms -b -c","--"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -b -c","-a -b"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -b -c","-b -a"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -b -c","a  b"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -b -c","a b"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -b -c","\u00ADhello"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -b -c","\u00AD-a hello"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -b -c","hello \u00AD-a"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -b -c","\u0000-a"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -b -c","h\u00E9llo"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -b -c","H\u00C9LLO"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -b -c","\uD83C\uDFB5 -\uD83C\uDFB5"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -b -c","-\u0301a"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -b -c","\u200B-a"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -b -c","\u0001-a"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -b -c","\uFEFF-a"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -b -c","\u00AD"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -b -c","x \u00AD -"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -b -c","\u0301-a"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -b -c","\u00AD-"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -b -c","\u00AD-\u00AD"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -a -b -c","hello how are you"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -a -b -c","hello how are yo"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -a -b -c","hell"],"out":true}
+{"fn":"more_restrictive","args":["hello -excludeTerms -a -b -c","hello"],"out":true}
+{"fn":"more_restrictive","args":["hello -excludeTerms -a -b -c","hello -excludeTerms -a"],"out":true}
+{"fn":"more_restrictive","args":["hello -excludeTerms -a -b -c","hello -excludeTerms"],"out":true}
+{"fn":"more_restrictive","args":["hello -excludeTerms -a -b -c","hello -excludeTerms -b -c"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -a -b -c","hello -excludeTerms -a -b -c"],"out":true}
+{"fn":"more_restrictive","args":["hello -excludeTerms -a -b -c","hello -excludeTerms -"],"out":true}
+{"fn":"more_restrictive","args":["hello -excludeTerms -a -b -c","hello -aa"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -a -b -c","hello -a"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -a -b -c",""],"out":true}
+{"fn":"more_restrictive","args":["hello -excludeTerms -a -b -c"," "],"out":true}
+{"fn":"more_restrictive","args":["hello -excludeTerms -a -b -c","  hello  "],"out":true}
+{"fn":"more_restrictive","args":["hello -excludeTerms -a -b -c","-"],"out":true}
+{"fn":"more_restrictive","args":["hello -excludeTerms -a -b -c","--"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -a -b -c","-a -b"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -a -b -c","-b -a"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -a -b -c","a  b"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -a -b -c","a b"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -a -b -c","\u00ADhello"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -a -b -c","\u00AD-a hello"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -a -b -c","hello \u00AD-a"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -a -b -c","\u0000-a"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -a -b -c","h\u00E9llo"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -a -b -c","H\u00C9LLO"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -a -b -c","\uD83C\uDFB5 -\uD83C\uDFB5"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -a -b -c","-\u0301a"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -a -b -c","\u200B-a"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -a -b -c","\u0001-a"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -a -b -c","\uFEFF-a"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -a -b -c","\u00AD"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -a -b -c","x \u00AD -"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -a -b -c","\u0301-a"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -a -b -c","\u00AD-"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -a -b -c","\u00AD-\u00AD"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -","hello how are you"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -","hello how are yo"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -","hell"],"out":true}
+{"fn":"more_restrictive","args":["hello -excludeTerms -","hello"],"out":true}
+{"fn":"more_restrictive","args":["hello -excludeTerms -","hello -excludeTerms -a"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -","hello -excludeTerms"],"out":true}
+{"fn":"more_restrictive","args":["hello -excludeTerms -","hello -excludeTerms -b -c"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -","hello -excludeTerms -a -b -c"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -","hello -excludeTerms -"],"out":true}
+{"fn":"more_restrictive","args":["hello -excludeTerms -","hello -aa"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -","hello -a"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -",""],"out":true}
+{"fn":"more_restrictive","args":["hello -excludeTerms -"," "],"out":true}
+{"fn":"more_restrictive","args":["hello -excludeTerms -","  hello  "],"out":true}
+{"fn":"more_restrictive","args":["hello -excludeTerms -","-"],"out":true}
+{"fn":"more_restrictive","args":["hello -excludeTerms -","--"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -","-a -b"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -","-b -a"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -","a  b"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -","a b"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -","\u00ADhello"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -","\u00AD-a hello"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -","hello \u00AD-a"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -","\u0000-a"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -","h\u00E9llo"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -","H\u00C9LLO"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -","\uD83C\uDFB5 -\uD83C\uDFB5"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -","-\u0301a"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -","\u200B-a"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -","\u0001-a"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -","\uFEFF-a"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -","\u00AD"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -","x \u00AD -"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -","\u0301-a"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -","\u00AD-"],"out":false}
+{"fn":"more_restrictive","args":["hello -excludeTerms -","\u00AD-\u00AD"],"out":false}
+{"fn":"more_restrictive","args":["hello -aa","hello how are you"],"out":false}
+{"fn":"more_restrictive","args":["hello -aa","hello how are yo"],"out":false}
+{"fn":"more_restrictive","args":["hello -aa","hell"],"out":true}
+{"fn":"more_restrictive","args":["hello -aa","hello"],"out":true}
+{"fn":"more_restrictive","args":["hello -aa","hello -excludeTerms -a"],"out":false}
+{"fn":"more_restrictive","args":["hello -aa","hello -excludeTerms"],"out":false}
+{"fn":"more_restrictive","args":["hello -aa","hello -excludeTerms -b -c"],"out":false}
+{"fn":"more_restrictive","args":["hello -aa","hello -excludeTerms -a -b -c"],"out":false}
+{"fn":"more_restrictive","args":["hello -aa","hello -excludeTerms -"],"out":false}
+{"fn":"more_restrictive","args":["hello -aa","hello -aa"],"out":true}
+{"fn":"more_restrictive","args":["hello -aa","hello -a"],"out":false}
+{"fn":"more_restrictive","args":["hello -aa",""],"out":true}
+{"fn":"more_restrictive","args":["hello -aa"," "],"out":true}
+{"fn":"more_restrictive","args":["hello -aa","  hello  "],"out":true}
+{"fn":"more_restrictive","args":["hello -aa","-"],"out":true}
+{"fn":"more_restrictive","args":["hello -aa","--"],"out":false}
+{"fn":"more_restrictive","args":["hello -aa","-a -b"],"out":false}
+{"fn":"more_restrictive","args":["hello -aa","-b -a"],"out":false}
+{"fn":"more_restrictive","args":["hello -aa","a  b"],"out":false}
+{"fn":"more_restrictive","args":["hello -aa","a b"],"out":false}
+{"fn":"more_restrictive","args":["hello -aa","\u00ADhello"],"out":false}
+{"fn":"more_restrictive","args":["hello -aa","\u00AD-a hello"],"out":false}
+{"fn":"more_restrictive","args":["hello -aa","hello \u00AD-a"],"out":false}
+{"fn":"more_restrictive","args":["hello -aa","\u0000-a"],"out":false}
+{"fn":"more_restrictive","args":["hello -aa","h\u00E9llo"],"out":false}
+{"fn":"more_restrictive","args":["hello -aa","H\u00C9LLO"],"out":false}
+{"fn":"more_restrictive","args":["hello -aa","\uD83C\uDFB5 -\uD83C\uDFB5"],"out":false}
+{"fn":"more_restrictive","args":["hello -aa","-\u0301a"],"out":false}
+{"fn":"more_restrictive","args":["hello -aa","\u200B-a"],"out":false}
+{"fn":"more_restrictive","args":["hello -aa","\u0001-a"],"out":false}
+{"fn":"more_restrictive","args":["hello -aa","\uFEFF-a"],"out":false}
+{"fn":"more_restrictive","args":["hello -aa","\u00AD"],"out":false}
+{"fn":"more_restrictive","args":["hello -aa","x \u00AD -"],"out":false}
+{"fn":"more_restrictive","args":["hello -aa","\u0301-a"],"out":false}
+{"fn":"more_restrictive","args":["hello -aa","\u00AD-"],"out":false}
+{"fn":"more_restrictive","args":["hello -aa","\u00AD-\u00AD"],"out":false}
+{"fn":"more_restrictive","args":["hello -a","hello how are you"],"out":false}
+{"fn":"more_restrictive","args":["hello -a","hello how are yo"],"out":false}
+{"fn":"more_restrictive","args":["hello -a","hell"],"out":true}
+{"fn":"more_restrictive","args":["hello -a","hello"],"out":true}
+{"fn":"more_restrictive","args":["hello -a","hello -excludeTerms -a"],"out":false}
+{"fn":"more_restrictive","args":["hello -a","hello -excludeTerms"],"out":false}
+{"fn":"more_restrictive","args":["hello -a","hello -excludeTerms -b -c"],"out":false}
+{"fn":"more_restrictive","args":["hello -a","hello -excludeTerms -a -b -c"],"out":false}
+{"fn":"more_restrictive","args":["hello -a","hello -excludeTerms -"],"out":false}
+{"fn":"more_restrictive","args":["hello -a","hello -aa"],"out":true}
+{"fn":"more_restrictive","args":["hello -a","hello -a"],"out":true}
+{"fn":"more_restrictive","args":["hello -a",""],"out":true}
+{"fn":"more_restrictive","args":["hello -a"," "],"out":true}
+{"fn":"more_restrictive","args":["hello -a","  hello  "],"out":true}
+{"fn":"more_restrictive","args":["hello -a","-"],"out":true}
+{"fn":"more_restrictive","args":["hello -a","--"],"out":false}
+{"fn":"more_restrictive","args":["hello -a","-a -b"],"out":false}
+{"fn":"more_restrictive","args":["hello -a","-b -a"],"out":false}
+{"fn":"more_restrictive","args":["hello -a","a  b"],"out":false}
+{"fn":"more_restrictive","args":["hello -a","a b"],"out":false}
+{"fn":"more_restrictive","args":["hello -a","\u00ADhello"],"out":false}
+{"fn":"more_restrictive","args":["hello -a","\u00AD-a hello"],"out":true}
+{"fn":"more_restrictive","args":["hello -a","hello \u00AD-a"],"out":true}
+{"fn":"more_restrictive","args":["hello -a","\u0000-a"],"out":true}
+{"fn":"more_restrictive","args":["hello -a","h\u00E9llo"],"out":false}
+{"fn":"more_restrictive","args":["hello -a","H\u00C9LLO"],"out":false}
+{"fn":"more_restrictive","args":["hello -a","\uD83C\uDFB5 -\uD83C\uDFB5"],"out":false}
+{"fn":"more_restrictive","args":["hello -a","-\u0301a"],"out":false}
+{"fn":"more_restrictive","args":["hello -a","\u200B-a"],"out":true}
+{"fn":"more_restrictive","args":["hello -a","\u0001-a"],"out":true}
+{"fn":"more_restrictive","args":["hello -a","\uFEFF-a"],"out":true}
+{"fn":"more_restrictive","args":["hello -a","\u00AD"],"out":false}
+{"fn":"more_restrictive","args":["hello -a","x \u00AD -"],"out":false}
+{"fn":"more_restrictive","args":["hello -a","\u0301-a"],"out":false}
+{"fn":"more_restrictive","args":["hello -a","\u00AD-"],"out":false}
+{"fn":"more_restrictive","args":["hello -a","\u00AD-\u00AD"],"out":false}
+{"fn":"more_restrictive","args":["","hello how are you"],"out":false}
+{"fn":"more_restrictive","args":["","hello how are yo"],"out":false}
+{"fn":"more_restrictive","args":["","hell"],"out":false}
+{"fn":"more_restrictive","args":["","hello"],"out":false}
+{"fn":"more_restrictive","args":["","hello -excludeTerms -a"],"out":false}
+{"fn":"more_restrictive","args":["","hello -excludeTerms"],"out":false}
+{"fn":"more_restrictive","args":["","hello -excludeTerms -b -c"],"out":false}
+{"fn":"more_restrictive","args":["","hello -excludeTerms -a -b -c"],"out":false}
+{"fn":"more_restrictive","args":["","hello -excludeTerms -"],"out":false}
+{"fn":"more_restrictive","args":["","hello -aa"],"out":false}
+{"fn":"more_restrictive","args":["","hello -a"],"out":false}
+{"fn":"more_restrictive","args":["",""],"out":true}
+{"fn":"more_restrictive","args":[""," "],"out":true}
+{"fn":"more_restrictive","args":["","  hello  "],"out":false}
+{"fn":"more_restrictive","args":["","-"],"out":true}
+{"fn":"more_restrictive","args":["","--"],"out":false}
+{"fn":"more_restrictive","args":["","-a -b"],"out":false}
+{"fn":"more_restrictive","args":["","-b -a"],"out":false}
+{"fn":"more_restrictive","args":["","a  b"],"out":false}
+{"fn":"more_restrictive","args":["","a b"],"out":false}
+{"fn":"more_restrictive","args":["","\u00ADhello"],"out":false}
+{"fn":"more_restrictive","args":["","\u00AD-a hello"],"out":false}
+{"fn":"more_restrictive","args":["","hello \u00AD-a"],"out":false}
+{"fn":"more_restrictive","args":["","\u0000-a"],"out":false}
+{"fn":"more_restrictive","args":["","h\u00E9llo"],"out":false}
+{"fn":"more_restrictive","args":["","H\u00C9LLO"],"out":false}
+{"fn":"more_restrictive","args":["","\uD83C\uDFB5 -\uD83C\uDFB5"],"out":false}
+{"fn":"more_restrictive","args":["","-\u0301a"],"out":false}
+{"fn":"more_restrictive","args":["","\u200B-a"],"out":false}
+{"fn":"more_restrictive","args":["","\u0001-a"],"out":false}
+{"fn":"more_restrictive","args":["","\uFEFF-a"],"out":false}
+{"fn":"more_restrictive","args":["","\u00AD"],"out":false}
+{"fn":"more_restrictive","args":["","x \u00AD -"],"out":false}
+{"fn":"more_restrictive","args":["","\u0301-a"],"out":false}
+{"fn":"more_restrictive","args":["","\u00AD-"],"out":false}
+{"fn":"more_restrictive","args":["","\u00AD-\u00AD"],"out":false}
+{"fn":"more_restrictive","args":[" ","hello how are you"],"out":false}
+{"fn":"more_restrictive","args":[" ","hello how are yo"],"out":false}
+{"fn":"more_restrictive","args":[" ","hell"],"out":false}
+{"fn":"more_restrictive","args":[" ","hello"],"out":false}
+{"fn":"more_restrictive","args":[" ","hello -excludeTerms -a"],"out":false}
+{"fn":"more_restrictive","args":[" ","hello -excludeTerms"],"out":false}
+{"fn":"more_restrictive","args":[" ","hello -excludeTerms -b -c"],"out":false}
+{"fn":"more_restrictive","args":[" ","hello -excludeTerms -a -b -c"],"out":false}
+{"fn":"more_restrictive","args":[" ","hello -excludeTerms -"],"out":false}
+{"fn":"more_restrictive","args":[" ","hello -aa"],"out":false}
+{"fn":"more_restrictive","args":[" ","hello -a"],"out":false}
+{"fn":"more_restrictive","args":[" ",""],"out":true}
+{"fn":"more_restrictive","args":[" "," "],"out":true}
+{"fn":"more_restrictive","args":[" ","  hello  "],"out":false}
+{"fn":"more_restrictive","args":[" ","-"],"out":true}
+{"fn":"more_restrictive","args":[" ","--"],"out":false}
+{"fn":"more_restrictive","args":[" ","-a -b"],"out":false}
+{"fn":"more_restrictive","args":[" ","-b -a"],"out":false}
+{"fn":"more_restrictive","args":[" ","a  b"],"out":false}
+{"fn":"more_restrictive","args":[" ","a b"],"out":false}
+{"fn":"more_restrictive","args":[" ","\u00ADhello"],"out":false}
+{"fn":"more_restrictive","args":[" ","\u00AD-a hello"],"out":false}
+{"fn":"more_restrictive","args":[" ","hello \u00AD-a"],"out":false}
+{"fn":"more_restrictive","args":[" ","\u0000-a"],"out":false}
+{"fn":"more_restrictive","args":[" ","h\u00E9llo"],"out":false}
+{"fn":"more_restrictive","args":[" ","H\u00C9LLO"],"out":false}
+{"fn":"more_restrictive","args":[" ","\uD83C\uDFB5 -\uD83C\uDFB5"],"out":false}
+{"fn":"more_restrictive","args":[" ","-\u0301a"],"out":false}
+{"fn":"more_restrictive","args":[" ","\u200B-a"],"out":false}
+{"fn":"more_restrictive","args":[" ","\u0001-a"],"out":false}
+{"fn":"more_restrictive","args":[" ","\uFEFF-a"],"out":false}
+{"fn":"more_restrictive","args":[" ","\u00AD"],"out":false}
+{"fn":"more_restrictive","args":[" ","x \u00AD -"],"out":false}
+{"fn":"more_restrictive","args":[" ","\u0301-a"],"out":false}
+{"fn":"more_restrictive","args":[" ","\u00AD-"],"out":false}
+{"fn":"more_restrictive","args":[" ","\u00AD-\u00AD"],"out":false}
+{"fn":"more_restrictive","args":["  hello  ","hello how are you"],"out":false}
+{"fn":"more_restrictive","args":["  hello  ","hello how are yo"],"out":false}
+{"fn":"more_restrictive","args":["  hello  ","hell"],"out":true}
+{"fn":"more_restrictive","args":["  hello  ","hello"],"out":true}
+{"fn":"more_restrictive","args":["  hello  ","hello -excludeTerms -a"],"out":false}
+{"fn":"more_restrictive","args":["  hello  ","hello -excludeTerms"],"out":false}
+{"fn":"more_restrictive","args":["  hello  ","hello -excludeTerms -b -c"],"out":false}
+{"fn":"more_restrictive","args":["  hello  ","hello -excludeTerms -a -b -c"],"out":false}
+{"fn":"more_restrictive","args":["  hello  ","hello -excludeTerms -"],"out":false}
+{"fn":"more_restrictive","args":["  hello  ","hello -aa"],"out":false}
+{"fn":"more_restrictive","args":["  hello  ","hello -a"],"out":false}
+{"fn":"more_restrictive","args":["  hello  ",""],"out":true}
+{"fn":"more_restrictive","args":["  hello  "," "],"out":true}
+{"fn":"more_restrictive","args":["  hello  ","  hello  "],"out":true}
+{"fn":"more_restrictive","args":["  hello  ","-"],"out":true}
+{"fn":"more_restrictive","args":["  hello  ","--"],"out":false}
+{"fn":"more_restrictive","args":["  hello  ","-a -b"],"out":false}
+{"fn":"more_restrictive","args":["  hello  ","-b -a"],"out":false}
+{"fn":"more_restrictive","args":["  hello  ","a  b"],"out":false}
+{"fn":"more_restrictive","args":["  hello  ","a b"],"out":false}
+{"fn":"more_restrictive","args":["  hello  ","\u00ADhello"],"out":false}
+{"fn":"more_restrictive","args":["  hello  ","\u00AD-a hello"],"out":false}
+{"fn":"more_restrictive","args":["  hello  ","hello \u00AD-a"],"out":false}
+{"fn":"more_restrictive","args":["  hello  ","\u0000-a"],"out":false}
+{"fn":"more_restrictive","args":["  hello  ","h\u00E9llo"],"out":false}
+{"fn":"more_restrictive","args":["  hello  ","H\u00C9LLO"],"out":false}
+{"fn":"more_restrictive","args":["  hello  ","\uD83C\uDFB5 -\uD83C\uDFB5"],"out":false}
+{"fn":"more_restrictive","args":["  hello  ","-\u0301a"],"out":false}
+{"fn":"more_restrictive","args":["  hello  ","\u200B-a"],"out":false}
+{"fn":"more_restrictive","args":["  hello  ","\u0001-a"],"out":false}
+{"fn":"more_restrictive","args":["  hello  ","\uFEFF-a"],"out":false}
+{"fn":"more_restrictive","args":["  hello  ","\u00AD"],"out":false}
+{"fn":"more_restrictive","args":["  hello  ","x \u00AD -"],"out":false}
+{"fn":"more_restrictive","args":["  hello  ","\u0301-a"],"out":false}
+{"fn":"more_restrictive","args":["  hello  ","\u00AD-"],"out":false}
+{"fn":"more_restrictive","args":["  hello  ","\u00AD-\u00AD"],"out":false}
+{"fn":"more_restrictive","args":["-","hello how are you"],"out":false}
+{"fn":"more_restrictive","args":["-","hello how are yo"],"out":false}
+{"fn":"more_restrictive","args":["-","hell"],"out":false}
+{"fn":"more_restrictive","args":["-","hello"],"out":false}
+{"fn":"more_restrictive","args":["-","hello -excludeTerms -a"],"out":false}
+{"fn":"more_restrictive","args":["-","hello -excludeTerms"],"out":false}
+{"fn":"more_restrictive","args":["-","hello -excludeTerms -b -c"],"out":false}
+{"fn":"more_restrictive","args":["-","hello -excludeTerms -a -b -c"],"out":false}
+{"fn":"more_restrictive","args":["-","hello -excludeTerms -"],"out":false}
+{"fn":"more_restrictive","args":["-","hello -aa"],"out":false}
+{"fn":"more_restrictive","args":["-","hello -a"],"out":false}
+{"fn":"more_restrictive","args":["-",""],"out":true}
+{"fn":"more_restrictive","args":["-"," "],"out":true}
+{"fn":"more_restrictive","args":["-","  hello  "],"out":false}
+{"fn":"more_restrictive","args":["-","-"],"out":true}
+{"fn":"more_restrictive","args":["-","--"],"out":false}
+{"fn":"more_restrictive","args":["-","-a -b"],"out":false}
+{"fn":"more_restrictive","args":["-","-b -a"],"out":false}
+{"fn":"more_restrictive","args":["-","a  b"],"out":false}
+{"fn":"more_restrictive","args":["-","a b"],"out":false}
+{"fn":"more_restrictive","args":["-","\u00ADhello"],"out":false}
+{"fn":"more_restrictive","args":["-","\u00AD-a hello"],"out":false}
+{"fn":"more_restrictive","args":["-","hello \u00AD-a"],"out":false}
+{"fn":"more_restrictive","args":["-","\u0000-a"],"out":false}
+{"fn":"more_restrictive","args":["-","h\u00E9llo"],"out":false}
+{"fn":"more_restrictive","args":["-","H\u00C9LLO"],"out":false}
+{"fn":"more_restrictive","args":["-","\uD83C\uDFB5 -\uD83C\uDFB5"],"out":false}
+{"fn":"more_restrictive","args":["-","-\u0301a"],"out":false}
+{"fn":"more_restrictive","args":["-","\u200B-a"],"out":false}
+{"fn":"more_restrictive","args":["-","\u0001-a"],"out":false}
+{"fn":"more_restrictive","args":["-","\uFEFF-a"],"out":false}
+{"fn":"more_restrictive","args":["-","\u00AD"],"out":false}
+{"fn":"more_restrictive","args":["-","x \u00AD -"],"out":false}
+{"fn":"more_restrictive","args":["-","\u0301-a"],"out":false}
+{"fn":"more_restrictive","args":["-","\u00AD-"],"out":false}
+{"fn":"more_restrictive","args":["-","\u00AD-\u00AD"],"out":false}
+{"fn":"more_restrictive","args":["--","hello how are you"],"out":false}
+{"fn":"more_restrictive","args":["--","hello how are yo"],"out":false}
+{"fn":"more_restrictive","args":["--","hell"],"out":false}
+{"fn":"more_restrictive","args":["--","hello"],"out":false}
+{"fn":"more_restrictive","args":["--","hello -excludeTerms -a"],"out":false}
+{"fn":"more_restrictive","args":["--","hello -excludeTerms"],"out":false}
+{"fn":"more_restrictive","args":["--","hello -excludeTerms -b -c"],"out":false}
+{"fn":"more_restrictive","args":["--","hello -excludeTerms -a -b -c"],"out":false}
+{"fn":"more_restrictive","args":["--","hello -excludeTerms -"],"out":false}
+{"fn":"more_restrictive","args":["--","hello -aa"],"out":false}
+{"fn":"more_restrictive","args":["--","hello -a"],"out":false}
+{"fn":"more_restrictive","args":["--",""],"out":true}
+{"fn":"more_restrictive","args":["--"," "],"out":true}
+{"fn":"more_restrictive","args":["--","  hello  "],"out":false}
+{"fn":"more_restrictive","args":["--","-"],"out":true}
+{"fn":"more_restrictive","args":["--","--"],"out":true}
+{"fn":"more_restrictive","args":["--","-a -b"],"out":false}
+{"fn":"more_restrictive","args":["--","-b -a"],"out":false}
+{"fn":"more_restrictive","args":["--","a  b"],"out":false}
+{"fn":"more_restrictive","args":["--","a b"],"out":false}
+{"fn":"more_restrictive","args":["--","\u00ADhello"],"out":false}
+{"fn":"more_restrictive","args":["--","\u00AD-a hello"],"out":false}
+{"fn":"more_restrictive","args":["--","hello \u00AD-a"],"out":false}
+{"fn":"more_restrictive","args":["--","\u0000-a"],"out":false}
+{"fn":"more_restrictive","args":["--","h\u00E9llo"],"out":false}
+{"fn":"more_restrictive","args":["--","H\u00C9LLO"],"out":false}
+{"fn":"more_restrictive","args":["--","\uD83C\uDFB5 -\uD83C\uDFB5"],"out":false}
+{"fn":"more_restrictive","args":["--","-\u0301a"],"out":false}
+{"fn":"more_restrictive","args":["--","\u200B-a"],"out":false}
+{"fn":"more_restrictive","args":["--","\u0001-a"],"out":false}
+{"fn":"more_restrictive","args":["--","\uFEFF-a"],"out":false}
+{"fn":"more_restrictive","args":["--","\u00AD"],"out":false}
+{"fn":"more_restrictive","args":["--","x \u00AD -"],"out":false}
+{"fn":"more_restrictive","args":["--","\u0301-a"],"out":false}
+{"fn":"more_restrictive","args":["--","\u00AD-"],"out":false}
+{"fn":"more_restrictive","args":["--","\u00AD-\u00AD"],"out":false}
+{"fn":"more_restrictive","args":["-a -b","hello how are you"],"out":false}
+{"fn":"more_restrictive","args":["-a -b","hello how are yo"],"out":false}
+{"fn":"more_restrictive","args":["-a -b","hell"],"out":false}
+{"fn":"more_restrictive","args":["-a -b","hello"],"out":false}
+{"fn":"more_restrictive","args":["-a -b","hello -excludeTerms -a"],"out":false}
+{"fn":"more_restrictive","args":["-a -b","hello -excludeTerms"],"out":false}
+{"fn":"more_restrictive","args":["-a -b","hello -excludeTerms -b -c"],"out":false}
+{"fn":"more_restrictive","args":["-a -b","hello -excludeTerms -a -b -c"],"out":false}
+{"fn":"more_restrictive","args":["-a -b","hello -excludeTerms -"],"out":false}
+{"fn":"more_restrictive","args":["-a -b","hello -aa"],"out":false}
+{"fn":"more_restrictive","args":["-a -b","hello -a"],"out":false}
+{"fn":"more_restrictive","args":["-a -b",""],"out":true}
+{"fn":"more_restrictive","args":["-a -b"," "],"out":true}
+{"fn":"more_restrictive","args":["-a -b","  hello  "],"out":false}
+{"fn":"more_restrictive","args":["-a -b","-"],"out":true}
+{"fn":"more_restrictive","args":["-a -b","--"],"out":false}
+{"fn":"more_restrictive","args":["-a -b","-a -b"],"out":true}
+{"fn":"more_restrictive","args":["-a -b","-b -a"],"out":false}
+{"fn":"more_restrictive","args":["-a -b","a  b"],"out":false}
+{"fn":"more_restrictive","args":["-a -b","a b"],"out":false}
+{"fn":"more_restrictive","args":["-a -b","\u00ADhello"],"out":false}
+{"fn":"more_restrictive","args":["-a -b","\u00AD-a hello"],"out":false}
+{"fn":"more_restrictive","args":["-a -b","hello \u00AD-a"],"out":false}
+{"fn":"more_restrictive","args":["-a -b","\u0000-a"],"out":true}
+{"fn":"more_restrictive","args":["-a -b","h\u00E9llo"],"out":false}
+{"fn":"more_restrictive","args":["-a -b","H\u00C9LLO"],"out":false}
+{"fn":"more_restrictive","args":["-a -b","\uD83C\uDFB5 -\uD83C\uDFB5"],"out":false}
+{"fn":"more_restrictive","args":["-a -b","-\u0301a"],"out":false}
+{"fn":"more_restrictive","args":["-a -b","\u200B-a"],"out":true}
+{"fn":"more_restrictive","args":["-a -b","\u0001-a"],"out":true}
+{"fn":"more_restrictive","args":["-a -b","\uFEFF-a"],"out":true}
+{"fn":"more_restrictive","args":["-a -b","\u00AD"],"out":false}
+{"fn":"more_restrictive","args":["-a -b","x \u00AD -"],"out":false}
+{"fn":"more_restrictive","args":["-a -b","\u0301-a"],"out":false}
+{"fn":"more_restrictive","args":["-a -b","\u00AD-"],"out":false}
+{"fn":"more_restrictive","args":["-a -b","\u00AD-\u00AD"],"out":false}
+{"fn":"more_restrictive","args":["-b -a","hello how are you"],"out":false}
+{"fn":"more_restrictive","args":["-b -a","hello how are yo"],"out":false}
+{"fn":"more_restrictive","args":["-b -a","hell"],"out":false}
+{"fn":"more_restrictive","args":["-b -a","hello"],"out":false}
+{"fn":"more_restrictive","args":["-b -a","hello -excludeTerms -a"],"out":false}
+{"fn":"more_restrictive","args":["-b -a","hello -excludeTerms"],"out":false}
+{"fn":"more_restrictive","args":["-b -a","hello -excludeTerms -b -c"],"out":false}
+{"fn":"more_restrictive","args":["-b -a","hello -excludeTerms -a -b -c"],"out":false}
+{"fn":"more_restrictive","args":["-b -a","hello -excludeTerms -"],"out":false}
+{"fn":"more_restrictive","args":["-b -a","hello -aa"],"out":false}
+{"fn":"more_restrictive","args":["-b -a","hello -a"],"out":false}
+{"fn":"more_restrictive","args":["-b -a",""],"out":true}
+{"fn":"more_restrictive","args":["-b -a"," "],"out":true}
+{"fn":"more_restrictive","args":["-b -a","  hello  "],"out":false}
+{"fn":"more_restrictive","args":["-b -a","-"],"out":true}
+{"fn":"more_restrictive","args":["-b -a","--"],"out":false}
+{"fn":"more_restrictive","args":["-b -a","-a -b"],"out":false}
+{"fn":"more_restrictive","args":["-b -a","-b -a"],"out":true}
+{"fn":"more_restrictive","args":["-b -a","a  b"],"out":false}
+{"fn":"more_restrictive","args":["-b -a","a b"],"out":false}
+{"fn":"more_restrictive","args":["-b -a","\u00ADhello"],"out":false}
+{"fn":"more_restrictive","args":["-b -a","\u00AD-a hello"],"out":false}
+{"fn":"more_restrictive","args":["-b -a","hello \u00AD-a"],"out":false}
+{"fn":"more_restrictive","args":["-b -a","\u0000-a"],"out":false}
+{"fn":"more_restrictive","args":["-b -a","h\u00E9llo"],"out":false}
+{"fn":"more_restrictive","args":["-b -a","H\u00C9LLO"],"out":false}
+{"fn":"more_restrictive","args":["-b -a","\uD83C\uDFB5 -\uD83C\uDFB5"],"out":false}
+{"fn":"more_restrictive","args":["-b -a","-\u0301a"],"out":false}
+{"fn":"more_restrictive","args":["-b -a","\u200B-a"],"out":false}
+{"fn":"more_restrictive","args":["-b -a","\u0001-a"],"out":false}
+{"fn":"more_restrictive","args":["-b -a","\uFEFF-a"],"out":false}
+{"fn":"more_restrictive","args":["-b -a","\u00AD"],"out":false}
+{"fn":"more_restrictive","args":["-b -a","x \u00AD -"],"out":false}
+{"fn":"more_restrictive","args":["-b -a","\u0301-a"],"out":false}
+{"fn":"more_restrictive","args":["-b -a","\u00AD-"],"out":false}
+{"fn":"more_restrictive","args":["-b -a","\u00AD-\u00AD"],"out":false}
+{"fn":"more_restrictive","args":["a  b","hello how are you"],"out":false}
+{"fn":"more_restrictive","args":["a  b","hello how are yo"],"out":false}
+{"fn":"more_restrictive","args":["a  b","hell"],"out":false}
+{"fn":"more_restrictive","args":["a  b","hello"],"out":false}
+{"fn":"more_restrictive","args":["a  b","hello -excludeTerms -a"],"out":false}
+{"fn":"more_restrictive","args":["a  b","hello -excludeTerms"],"out":false}
+{"fn":"more_restrictive","args":["a  b","hello -excludeTerms -b -c"],"out":false}
+{"fn":"more_restrictive","args":["a  b","hello -excludeTerms -a -b -c"],"out":false}
+{"fn":"more_restrictive","args":["a  b","hello -excludeTerms -"],"out":false}
+{"fn":"more_restrictive","args":["a  b","hello -aa"],"out":false}
+{"fn":"more_restrictive","args":["a  b","hello -a"],"out":false}
+{"fn":"more_restrictive","args":["a  b",""],"out":true}
+{"fn":"more_restrictive","args":["a  b"," "],"out":true}
+{"fn":"more_restrictive","args":["a  b","  hello  "],"out":false}
+{"fn":"more_restrictive","args":["a  b","-"],"out":true}
+{"fn":"more_restrictive","args":["a  b","--"],"out":false}
+{"fn":"more_restrictive","args":["a  b","-a -b"],"out":false}
+{"fn":"more_restrictive","args":["a  b","-b -a"],"out":false}
+{"fn":"more_restrictive","args":["a  b","a  b"],"out":true}
+{"fn":"more_restrictive","args":["a  b","a b"],"out":true}
+{"fn":"more_restrictive","args":["a  b","\u00ADhello"],"out":false}
+{"fn":"more_restrictive","args":["a  b","\u00AD-a hello"],"out":false}
+{"fn":"more_restrictive","args":["a  b","hello \u00AD-a"],"out":false}
+{"fn":"more_restrictive","args":["a  b","\u0000-a"],"out":false}
+{"fn":"more_restrictive","args":["a  b","h\u00E9llo"],"out":false}
+{"fn":"more_restrictive","args":["a  b","H\u00C9LLO"],"out":false}
+{"fn":"more_restrictive","args":["a  b","\uD83C\uDFB5 -\uD83C\uDFB5"],"out":false}
+{"fn":"more_restrictive","args":["a  b","-\u0301a"],"out":false}
+{"fn":"more_restrictive","args":["a  b","\u200B-a"],"out":false}
+{"fn":"more_restrictive","args":["a  b","\u0001-a"],"out":false}
+{"fn":"more_restrictive","args":["a  b","\uFEFF-a"],"out":false}
+{"fn":"more_restrictive","args":["a  b","\u00AD"],"out":false}
+{"fn":"more_restrictive","args":["a  b","x \u00AD -"],"out":false}
+{"fn":"more_restrictive","args":["a  b","\u0301-a"],"out":false}
+{"fn":"more_restrictive","args":["a  b","\u00AD-"],"out":false}
+{"fn":"more_restrictive","args":["a  b","\u00AD-\u00AD"],"out":false}
+{"fn":"more_restrictive","args":["a b","hello how are you"],"out":false}
+{"fn":"more_restrictive","args":["a b","hello how are yo"],"out":false}
+{"fn":"more_restrictive","args":["a b","hell"],"out":false}
+{"fn":"more_restrictive","args":["a b","hello"],"out":false}
+{"fn":"more_restrictive","args":["a b","hello -excludeTerms -a"],"out":false}
+{"fn":"more_restrictive","args":["a b","hello -excludeTerms"],"out":false}
+{"fn":"more_restrictive","args":["a b","hello -excludeTerms -b -c"],"out":false}
+{"fn":"more_restrictive","args":["a b","hello -excludeTerms -a -b -c"],"out":false}
+{"fn":"more_restrictive","args":["a b","hello -excludeTerms -"],"out":false}
+{"fn":"more_restrictive","args":["a b","hello -aa"],"out":false}
+{"fn":"more_restrictive","args":["a b","hello -a"],"out":false}
+{"fn":"more_restrictive","args":["a b",""],"out":true}
+{"fn":"more_restrictive","args":["a b"," "],"out":true}
+{"fn":"more_restrictive","args":["a b","  hello  "],"out":false}
+{"fn":"more_restrictive","args":["a b","-"],"out":true}
+{"fn":"more_restrictive","args":["a b","--"],"out":false}
+{"fn":"more_restrictive","args":["a b","-a -b"],"out":false}
+{"fn":"more_restrictive","args":["a b","-b -a"],"out":false}
+{"fn":"more_restrictive","args":["a b","a  b"],"out":true}
+{"fn":"more_restrictive","args":["a b","a b"],"out":true}
+{"fn":"more_restrictive","args":["a b","\u00ADhello"],"out":false}
+{"fn":"more_restrictive","args":["a b","\u00AD-a hello"],"out":false}
+{"fn":"more_restrictive","args":["a b","hello \u00AD-a"],"out":false}
+{"fn":"more_restrictive","args":["a b","\u0000-a"],"out":false}
+{"fn":"more_restrictive","args":["a b","h\u00E9llo"],"out":false}
+{"fn":"more_restrictive","args":["a b","H\u00C9LLO"],"out":false}
+{"fn":"more_restrictive","args":["a b","\uD83C\uDFB5 -\uD83C\uDFB5"],"out":false}
+{"fn":"more_restrictive","args":["a b","-\u0301a"],"out":false}
+{"fn":"more_restrictive","args":["a b","\u200B-a"],"out":false}
+{"fn":"more_restrictive","args":["a b","\u0001-a"],"out":false}
+{"fn":"more_restrictive","args":["a b","\uFEFF-a"],"out":false}
+{"fn":"more_restrictive","args":["a b","\u00AD"],"out":false}
+{"fn":"more_restrictive","args":["a b","x \u00AD -"],"out":false}
+{"fn":"more_restrictive","args":["a b","\u0301-a"],"out":false}
+{"fn":"more_restrictive","args":["a b","\u00AD-"],"out":false}
+{"fn":"more_restrictive","args":["a b","\u00AD-\u00AD"],"out":false}
+{"fn":"more_restrictive","args":["\u00ADhello","hello how are you"],"out":false}
+{"fn":"more_restrictive","args":["\u00ADhello","hello how are yo"],"out":false}
+{"fn":"more_restrictive","args":["\u00ADhello","hell"],"out":true}
+{"fn":"more_restrictive","args":["\u00ADhello","hello"],"out":true}
+{"fn":"more_restrictive","args":["\u00ADhello","hello -excludeTerms -a"],"out":false}
+{"fn":"more_restrictive","args":["\u00ADhello","hello -excludeTerms"],"out":false}
+{"fn":"more_restrictive","args":["\u00ADhello","hello -excludeTerms -b -c"],"out":false}
+{"fn":"more_restrictive","args":["\u00ADhello","hello -excludeTerms -a -b -c"],"out":false}
+{"fn":"more_restrictive","args":["\u00ADhello","hello -excludeTerms -"],"out":false}
+{"fn":"more_restrictive","args":["\u00ADhello","hello -aa"],"out":false}
+{"fn":"more_restrictive","args":["\u00ADhello","hello -a"],"out":false}
+{"fn":"more_restrictive","args":["\u00ADhello",""],"out":true}
+{"fn":"more_restrictive","args":["\u00ADhello"," "],"out":true}
+{"fn":"more_restrictive","args":["\u00ADhello","  hello  "],"out":true}
+{"fn":"more_restrictive","args":["\u00ADhello","-"],"out":true}
+{"fn":"more_restrictive","args":["\u00ADhello","--"],"out":false}
+{"fn":"more_restrictive","args":["\u00ADhello","-a -b"],"out":false}
+{"fn":"more_restrictive","args":["\u00ADhello","-b -a"],"out":false}
+{"fn":"more_restrictive","args":["\u00ADhello","a  b"],"out":false}
+{"fn":"more_restrictive","args":["\u00ADhello","a b"],"out":false}
+{"fn":"more_restrictive","args":["\u00ADhello","\u00ADhello"],"out":true}
+{"fn":"more_restrictive","args":["\u00ADhello","\u00AD-a hello"],"out":false}
+{"fn":"more_restrictive","args":["\u00ADhello","hello \u00AD-a"],"out":false}
+{"fn":"more_restrictive","args":["\u00ADhello","\u0000-a"],"out":false}
+{"fn":"more_restrictive","args":["\u00ADhello","h\u00E9llo"],"out":false}
+{"fn":"more_restrictive","args":["\u00ADhello","H\u00C9LLO"],"out":false}
+{"fn":"more_restrictive","args":["\u00ADhello","\uD83C\uDFB5 -\uD83C\uDFB5"],"out":false}
+{"fn":"more_restrictive","args":["\u00ADhello","-\u0301a"],"out":false}
+{"fn":"more_restrictive","args":["\u00ADhello","\u200B-a"],"out":false}
+{"fn":"more_restrictive","args":["\u00ADhello","\u0001-a"],"out":false}
+{"fn":"more_restrictive","args":["\u00ADhello","\uFEFF-a"],"out":false}
+{"fn":"more_restrictive","args":["\u00ADhello","\u00AD"],"out":true}
+{"fn":"more_restrictive","args":["\u00ADhello","x \u00AD -"],"out":false}
+{"fn":"more_restrictive","args":["\u00ADhello","\u0301-a"],"out":false}
+{"fn":"more_restrictive","args":["\u00ADhello","\u00AD-"],"out":false}
+{"fn":"more_restrictive","args":["\u00ADhello","\u00AD-\u00AD"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-a hello","hello how are you"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-a hello","hello how are yo"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-a hello","hell"],"out":true}
+{"fn":"more_restrictive","args":["\u00AD-a hello","hello"],"out":true}
+{"fn":"more_restrictive","args":["\u00AD-a hello","hello -excludeTerms -a"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-a hello","hello -excludeTerms"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-a hello","hello -excludeTerms -b -c"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-a hello","hello -excludeTerms -a -b -c"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-a hello","hello -excludeTerms -"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-a hello","hello -aa"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-a hello","hello -a"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-a hello",""],"out":true}
+{"fn":"more_restrictive","args":["\u00AD-a hello"," "],"out":true}
+{"fn":"more_restrictive","args":["\u00AD-a hello","  hello  "],"out":true}
+{"fn":"more_restrictive","args":["\u00AD-a hello","-"],"out":true}
+{"fn":"more_restrictive","args":["\u00AD-a hello","--"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-a hello","-a -b"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-a hello","-b -a"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-a hello","a  b"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-a hello","a b"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-a hello","\u00ADhello"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-a hello","\u00AD-a hello"],"out":true}
+{"fn":"more_restrictive","args":["\u00AD-a hello","hello \u00AD-a"],"out":true}
+{"fn":"more_restrictive","args":["\u00AD-a hello","\u0000-a"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-a hello","h\u00E9llo"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-a hello","H\u00C9LLO"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-a hello","\uD83C\uDFB5 -\uD83C\uDFB5"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-a hello","-\u0301a"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-a hello","\u200B-a"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-a hello","\u0001-a"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-a hello","\uFEFF-a"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-a hello","\u00AD"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-a hello","x \u00AD -"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-a hello","\u0301-a"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-a hello","\u00AD-"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-a hello","\u00AD-\u00AD"],"out":false}
+{"fn":"more_restrictive","args":["hello \u00AD-a","hello how are you"],"out":false}
+{"fn":"more_restrictive","args":["hello \u00AD-a","hello how are yo"],"out":false}
+{"fn":"more_restrictive","args":["hello \u00AD-a","hell"],"out":true}
+{"fn":"more_restrictive","args":["hello \u00AD-a","hello"],"out":true}
+{"fn":"more_restrictive","args":["hello \u00AD-a","hello -excludeTerms -a"],"out":false}
+{"fn":"more_restrictive","args":["hello \u00AD-a","hello -excludeTerms"],"out":false}
+{"fn":"more_restrictive","args":["hello \u00AD-a","hello -excludeTerms -b -c"],"out":false}
+{"fn":"more_restrictive","args":["hello \u00AD-a","hello -excludeTerms -a -b -c"],"out":false}
+{"fn":"more_restrictive","args":["hello \u00AD-a","hello -excludeTerms -"],"out":false}
+{"fn":"more_restrictive","args":["hello \u00AD-a","hello -aa"],"out":false}
+{"fn":"more_restrictive","args":["hello \u00AD-a","hello -a"],"out":false}
+{"fn":"more_restrictive","args":["hello \u00AD-a",""],"out":true}
+{"fn":"more_restrictive","args":["hello \u00AD-a"," "],"out":true}
+{"fn":"more_restrictive","args":["hello \u00AD-a","  hello  "],"out":true}
+{"fn":"more_restrictive","args":["hello \u00AD-a","-"],"out":true}
+{"fn":"more_restrictive","args":["hello \u00AD-a","--"],"out":false}
+{"fn":"more_restrictive","args":["hello \u00AD-a","-a -b"],"out":false}
+{"fn":"more_restrictive","args":["hello \u00AD-a","-b -a"],"out":false}
+{"fn":"more_restrictive","args":["hello \u00AD-a","a  b"],"out":false}
+{"fn":"more_restrictive","args":["hello \u00AD-a","a b"],"out":false}
+{"fn":"more_restrictive","args":["hello \u00AD-a","\u00ADhello"],"out":false}
+{"fn":"more_restrictive","args":["hello \u00AD-a","\u00AD-a hello"],"out":true}
+{"fn":"more_restrictive","args":["hello \u00AD-a","hello \u00AD-a"],"out":true}
+{"fn":"more_restrictive","args":["hello \u00AD-a","\u0000-a"],"out":false}
+{"fn":"more_restrictive","args":["hello \u00AD-a","h\u00E9llo"],"out":false}
+{"fn":"more_restrictive","args":["hello \u00AD-a","H\u00C9LLO"],"out":false}
+{"fn":"more_restrictive","args":["hello \u00AD-a","\uD83C\uDFB5 -\uD83C\uDFB5"],"out":false}
+{"fn":"more_restrictive","args":["hello \u00AD-a","-\u0301a"],"out":false}
+{"fn":"more_restrictive","args":["hello \u00AD-a","\u200B-a"],"out":false}
+{"fn":"more_restrictive","args":["hello \u00AD-a","\u0001-a"],"out":false}
+{"fn":"more_restrictive","args":["hello \u00AD-a","\uFEFF-a"],"out":false}
+{"fn":"more_restrictive","args":["hello \u00AD-a","\u00AD"],"out":false}
+{"fn":"more_restrictive","args":["hello \u00AD-a","x \u00AD -"],"out":false}
+{"fn":"more_restrictive","args":["hello \u00AD-a","\u0301-a"],"out":false}
+{"fn":"more_restrictive","args":["hello \u00AD-a","\u00AD-"],"out":false}
+{"fn":"more_restrictive","args":["hello \u00AD-a","\u00AD-\u00AD"],"out":false}
+{"fn":"more_restrictive","args":["\u0000-a","hello how are you"],"out":false}
+{"fn":"more_restrictive","args":["\u0000-a","hello how are yo"],"out":false}
+{"fn":"more_restrictive","args":["\u0000-a","hell"],"out":false}
+{"fn":"more_restrictive","args":["\u0000-a","hello"],"out":false}
+{"fn":"more_restrictive","args":["\u0000-a","hello -excludeTerms -a"],"out":false}
+{"fn":"more_restrictive","args":["\u0000-a","hello -excludeTerms"],"out":false}
+{"fn":"more_restrictive","args":["\u0000-a","hello -excludeTerms -b -c"],"out":false}
+{"fn":"more_restrictive","args":["\u0000-a","hello -excludeTerms -a -b -c"],"out":false}
+{"fn":"more_restrictive","args":["\u0000-a","hello -excludeTerms -"],"out":false}
+{"fn":"more_restrictive","args":["\u0000-a","hello -aa"],"out":false}
+{"fn":"more_restrictive","args":["\u0000-a","hello -a"],"out":false}
+{"fn":"more_restrictive","args":["\u0000-a",""],"out":true}
+{"fn":"more_restrictive","args":["\u0000-a"," "],"out":true}
+{"fn":"more_restrictive","args":["\u0000-a","  hello  "],"out":false}
+{"fn":"more_restrictive","args":["\u0000-a","-"],"out":true}
+{"fn":"more_restrictive","args":["\u0000-a","--"],"out":false}
+{"fn":"more_restrictive","args":["\u0000-a","-a -b"],"out":false}
+{"fn":"more_restrictive","args":["\u0000-a","-b -a"],"out":false}
+{"fn":"more_restrictive","args":["\u0000-a","a  b"],"out":false}
+{"fn":"more_restrictive","args":["\u0000-a","a b"],"out":false}
+{"fn":"more_restrictive","args":["\u0000-a","\u00ADhello"],"out":false}
+{"fn":"more_restrictive","args":["\u0000-a","\u00AD-a hello"],"out":false}
+{"fn":"more_restrictive","args":["\u0000-a","hello \u00AD-a"],"out":false}
+{"fn":"more_restrictive","args":["\u0000-a","\u0000-a"],"out":true}
+{"fn":"more_restrictive","args":["\u0000-a","h\u00E9llo"],"out":false}
+{"fn":"more_restrictive","args":["\u0000-a","H\u00C9LLO"],"out":false}
+{"fn":"more_restrictive","args":["\u0000-a","\uD83C\uDFB5 -\uD83C\uDFB5"],"out":false}
+{"fn":"more_restrictive","args":["\u0000-a","-\u0301a"],"out":false}
+{"fn":"more_restrictive","args":["\u0000-a","\u200B-a"],"out":false}
+{"fn":"more_restrictive","args":["\u0000-a","\u0001-a"],"out":false}
+{"fn":"more_restrictive","args":["\u0000-a","\uFEFF-a"],"out":false}
+{"fn":"more_restrictive","args":["\u0000-a","\u00AD"],"out":false}
+{"fn":"more_restrictive","args":["\u0000-a","x \u00AD -"],"out":false}
+{"fn":"more_restrictive","args":["\u0000-a","\u0301-a"],"out":false}
+{"fn":"more_restrictive","args":["\u0000-a","\u00AD-"],"out":false}
+{"fn":"more_restrictive","args":["\u0000-a","\u00AD-\u00AD"],"out":false}
+{"fn":"more_restrictive","args":["h\u00E9llo","hello how are you"],"out":false}
+{"fn":"more_restrictive","args":["h\u00E9llo","hello how are yo"],"out":false}
+{"fn":"more_restrictive","args":["h\u00E9llo","hell"],"out":false}
+{"fn":"more_restrictive","args":["h\u00E9llo","hello"],"out":false}
+{"fn":"more_restrictive","args":["h\u00E9llo","hello -excludeTerms -a"],"out":false}
+{"fn":"more_restrictive","args":["h\u00E9llo","hello -excludeTerms"],"out":false}
+{"fn":"more_restrictive","args":["h\u00E9llo","hello -excludeTerms -b -c"],"out":false}
+{"fn":"more_restrictive","args":["h\u00E9llo","hello -excludeTerms -a -b -c"],"out":false}
+{"fn":"more_restrictive","args":["h\u00E9llo","hello -excludeTerms -"],"out":false}
+{"fn":"more_restrictive","args":["h\u00E9llo","hello -aa"],"out":false}
+{"fn":"more_restrictive","args":["h\u00E9llo","hello -a"],"out":false}
+{"fn":"more_restrictive","args":["h\u00E9llo",""],"out":true}
+{"fn":"more_restrictive","args":["h\u00E9llo"," "],"out":true}
+{"fn":"more_restrictive","args":["h\u00E9llo","  hello  "],"out":false}
+{"fn":"more_restrictive","args":["h\u00E9llo","-"],"out":true}
+{"fn":"more_restrictive","args":["h\u00E9llo","--"],"out":false}
+{"fn":"more_restrictive","args":["h\u00E9llo","-a -b"],"out":false}
+{"fn":"more_restrictive","args":["h\u00E9llo","-b -a"],"out":false}
+{"fn":"more_restrictive","args":["h\u00E9llo","a  b"],"out":false}
+{"fn":"more_restrictive","args":["h\u00E9llo","a b"],"out":false}
+{"fn":"more_restrictive","args":["h\u00E9llo","\u00ADhello"],"out":false}
+{"fn":"more_restrictive","args":["h\u00E9llo","\u00AD-a hello"],"out":false}
+{"fn":"more_restrictive","args":["h\u00E9llo","hello \u00AD-a"],"out":false}
+{"fn":"more_restrictive","args":["h\u00E9llo","\u0000-a"],"out":false}
+{"fn":"more_restrictive","args":["h\u00E9llo","h\u00E9llo"],"out":true}
+{"fn":"more_restrictive","args":["h\u00E9llo","H\u00C9LLO"],"out":false}
+{"fn":"more_restrictive","args":["h\u00E9llo","\uD83C\uDFB5 -\uD83C\uDFB5"],"out":false}
+{"fn":"more_restrictive","args":["h\u00E9llo","-\u0301a"],"out":false}
+{"fn":"more_restrictive","args":["h\u00E9llo","\u200B-a"],"out":false}
+{"fn":"more_restrictive","args":["h\u00E9llo","\u0001-a"],"out":false}
+{"fn":"more_restrictive","args":["h\u00E9llo","\uFEFF-a"],"out":false}
+{"fn":"more_restrictive","args":["h\u00E9llo","\u00AD"],"out":false}
+{"fn":"more_restrictive","args":["h\u00E9llo","x \u00AD -"],"out":false}
+{"fn":"more_restrictive","args":["h\u00E9llo","\u0301-a"],"out":false}
+{"fn":"more_restrictive","args":["h\u00E9llo","\u00AD-"],"out":false}
+{"fn":"more_restrictive","args":["h\u00E9llo","\u00AD-\u00AD"],"out":false}
+{"fn":"more_restrictive","args":["H\u00C9LLO","hello how are you"],"out":false}
+{"fn":"more_restrictive","args":["H\u00C9LLO","hello how are yo"],"out":false}
+{"fn":"more_restrictive","args":["H\u00C9LLO","hell"],"out":false}
+{"fn":"more_restrictive","args":["H\u00C9LLO","hello"],"out":false}
+{"fn":"more_restrictive","args":["H\u00C9LLO","hello -excludeTerms -a"],"out":false}
+{"fn":"more_restrictive","args":["H\u00C9LLO","hello -excludeTerms"],"out":false}
+{"fn":"more_restrictive","args":["H\u00C9LLO","hello -excludeTerms -b -c"],"out":false}
+{"fn":"more_restrictive","args":["H\u00C9LLO","hello -excludeTerms -a -b -c"],"out":false}
+{"fn":"more_restrictive","args":["H\u00C9LLO","hello -excludeTerms -"],"out":false}
+{"fn":"more_restrictive","args":["H\u00C9LLO","hello -aa"],"out":false}
+{"fn":"more_restrictive","args":["H\u00C9LLO","hello -a"],"out":false}
+{"fn":"more_restrictive","args":["H\u00C9LLO",""],"out":true}
+{"fn":"more_restrictive","args":["H\u00C9LLO"," "],"out":true}
+{"fn":"more_restrictive","args":["H\u00C9LLO","  hello  "],"out":false}
+{"fn":"more_restrictive","args":["H\u00C9LLO","-"],"out":true}
+{"fn":"more_restrictive","args":["H\u00C9LLO","--"],"out":false}
+{"fn":"more_restrictive","args":["H\u00C9LLO","-a -b"],"out":false}
+{"fn":"more_restrictive","args":["H\u00C9LLO","-b -a"],"out":false}
+{"fn":"more_restrictive","args":["H\u00C9LLO","a  b"],"out":false}
+{"fn":"more_restrictive","args":["H\u00C9LLO","a b"],"out":false}
+{"fn":"more_restrictive","args":["H\u00C9LLO","\u00ADhello"],"out":false}
+{"fn":"more_restrictive","args":["H\u00C9LLO","\u00AD-a hello"],"out":false}
+{"fn":"more_restrictive","args":["H\u00C9LLO","hello \u00AD-a"],"out":false}
+{"fn":"more_restrictive","args":["H\u00C9LLO","\u0000-a"],"out":false}
+{"fn":"more_restrictive","args":["H\u00C9LLO","h\u00E9llo"],"out":false}
+{"fn":"more_restrictive","args":["H\u00C9LLO","H\u00C9LLO"],"out":true}
+{"fn":"more_restrictive","args":["H\u00C9LLO","\uD83C\uDFB5 -\uD83C\uDFB5"],"out":false}
+{"fn":"more_restrictive","args":["H\u00C9LLO","-\u0301a"],"out":false}
+{"fn":"more_restrictive","args":["H\u00C9LLO","\u200B-a"],"out":false}
+{"fn":"more_restrictive","args":["H\u00C9LLO","\u0001-a"],"out":false}
+{"fn":"more_restrictive","args":["H\u00C9LLO","\uFEFF-a"],"out":false}
+{"fn":"more_restrictive","args":["H\u00C9LLO","\u00AD"],"out":false}
+{"fn":"more_restrictive","args":["H\u00C9LLO","x \u00AD -"],"out":false}
+{"fn":"more_restrictive","args":["H\u00C9LLO","\u0301-a"],"out":false}
+{"fn":"more_restrictive","args":["H\u00C9LLO","\u00AD-"],"out":false}
+{"fn":"more_restrictive","args":["H\u00C9LLO","\u00AD-\u00AD"],"out":false}
+{"fn":"more_restrictive","args":["\uD83C\uDFB5 -\uD83C\uDFB5","hello how are you"],"out":false}
+{"fn":"more_restrictive","args":["\uD83C\uDFB5 -\uD83C\uDFB5","hello how are yo"],"out":false}
+{"fn":"more_restrictive","args":["\uD83C\uDFB5 -\uD83C\uDFB5","hell"],"out":false}
+{"fn":"more_restrictive","args":["\uD83C\uDFB5 -\uD83C\uDFB5","hello"],"out":false}
+{"fn":"more_restrictive","args":["\uD83C\uDFB5 -\uD83C\uDFB5","hello -excludeTerms -a"],"out":false}
+{"fn":"more_restrictive","args":["\uD83C\uDFB5 -\uD83C\uDFB5","hello -excludeTerms"],"out":false}
+{"fn":"more_restrictive","args":["\uD83C\uDFB5 -\uD83C\uDFB5","hello -excludeTerms -b -c"],"out":false}
+{"fn":"more_restrictive","args":["\uD83C\uDFB5 -\uD83C\uDFB5","hello -excludeTerms -a -b -c"],"out":false}
+{"fn":"more_restrictive","args":["\uD83C\uDFB5 -\uD83C\uDFB5","hello -excludeTerms -"],"out":false}
+{"fn":"more_restrictive","args":["\uD83C\uDFB5 -\uD83C\uDFB5","hello -aa"],"out":false}
+{"fn":"more_restrictive","args":["\uD83C\uDFB5 -\uD83C\uDFB5","hello -a"],"out":false}
+{"fn":"more_restrictive","args":["\uD83C\uDFB5 -\uD83C\uDFB5",""],"out":true}
+{"fn":"more_restrictive","args":["\uD83C\uDFB5 -\uD83C\uDFB5"," "],"out":true}
+{"fn":"more_restrictive","args":["\uD83C\uDFB5 -\uD83C\uDFB5","  hello  "],"out":false}
+{"fn":"more_restrictive","args":["\uD83C\uDFB5 -\uD83C\uDFB5","-"],"out":true}
+{"fn":"more_restrictive","args":["\uD83C\uDFB5 -\uD83C\uDFB5","--"],"out":false}
+{"fn":"more_restrictive","args":["\uD83C\uDFB5 -\uD83C\uDFB5","-a -b"],"out":false}
+{"fn":"more_restrictive","args":["\uD83C\uDFB5 -\uD83C\uDFB5","-b -a"],"out":false}
+{"fn":"more_restrictive","args":["\uD83C\uDFB5 -\uD83C\uDFB5","a  b"],"out":false}
+{"fn":"more_restrictive","args":["\uD83C\uDFB5 -\uD83C\uDFB5","a b"],"out":false}
+{"fn":"more_restrictive","args":["\uD83C\uDFB5 -\uD83C\uDFB5","\u00ADhello"],"out":false}
+{"fn":"more_restrictive","args":["\uD83C\uDFB5 -\uD83C\uDFB5","\u00AD-a hello"],"out":false}
+{"fn":"more_restrictive","args":["\uD83C\uDFB5 -\uD83C\uDFB5","hello \u00AD-a"],"out":false}
+{"fn":"more_restrictive","args":["\uD83C\uDFB5 -\uD83C\uDFB5","\u0000-a"],"out":false}
+{"fn":"more_restrictive","args":["\uD83C\uDFB5 -\uD83C\uDFB5","h\u00E9llo"],"out":false}
+{"fn":"more_restrictive","args":["\uD83C\uDFB5 -\uD83C\uDFB5","H\u00C9LLO"],"out":false}
+{"fn":"more_restrictive","args":["\uD83C\uDFB5 -\uD83C\uDFB5","\uD83C\uDFB5 -\uD83C\uDFB5"],"out":true}
+{"fn":"more_restrictive","args":["\uD83C\uDFB5 -\uD83C\uDFB5","-\u0301a"],"out":false}
+{"fn":"more_restrictive","args":["\uD83C\uDFB5 -\uD83C\uDFB5","\u200B-a"],"out":false}
+{"fn":"more_restrictive","args":["\uD83C\uDFB5 -\uD83C\uDFB5","\u0001-a"],"out":false}
+{"fn":"more_restrictive","args":["\uD83C\uDFB5 -\uD83C\uDFB5","\uFEFF-a"],"out":false}
+{"fn":"more_restrictive","args":["\uD83C\uDFB5 -\uD83C\uDFB5","\u00AD"],"out":false}
+{"fn":"more_restrictive","args":["\uD83C\uDFB5 -\uD83C\uDFB5","x \u00AD -"],"out":false}
+{"fn":"more_restrictive","args":["\uD83C\uDFB5 -\uD83C\uDFB5","\u0301-a"],"out":false}
+{"fn":"more_restrictive","args":["\uD83C\uDFB5 -\uD83C\uDFB5","\u00AD-"],"out":false}
+{"fn":"more_restrictive","args":["\uD83C\uDFB5 -\uD83C\uDFB5","\u00AD-\u00AD"],"out":false}
+{"fn":"more_restrictive","args":["-\u0301a","hello how are you"],"out":false}
+{"fn":"more_restrictive","args":["-\u0301a","hello how are yo"],"out":false}
+{"fn":"more_restrictive","args":["-\u0301a","hell"],"out":false}
+{"fn":"more_restrictive","args":["-\u0301a","hello"],"out":false}
+{"fn":"more_restrictive","args":["-\u0301a","hello -excludeTerms -a"],"out":false}
+{"fn":"more_restrictive","args":["-\u0301a","hello -excludeTerms"],"out":false}
+{"fn":"more_restrictive","args":["-\u0301a","hello -excludeTerms -b -c"],"out":false}
+{"fn":"more_restrictive","args":["-\u0301a","hello -excludeTerms -a -b -c"],"out":false}
+{"fn":"more_restrictive","args":["-\u0301a","hello -excludeTerms -"],"out":false}
+{"fn":"more_restrictive","args":["-\u0301a","hello -aa"],"out":false}
+{"fn":"more_restrictive","args":["-\u0301a","hello -a"],"out":false}
+{"fn":"more_restrictive","args":["-\u0301a",""],"out":true}
+{"fn":"more_restrictive","args":["-\u0301a"," "],"out":true}
+{"fn":"more_restrictive","args":["-\u0301a","  hello  "],"out":false}
+{"fn":"more_restrictive","args":["-\u0301a","-"],"out":true}
+{"fn":"more_restrictive","args":["-\u0301a","--"],"out":false}
+{"fn":"more_restrictive","args":["-\u0301a","-a -b"],"out":false}
+{"fn":"more_restrictive","args":["-\u0301a","-b -a"],"out":false}
+{"fn":"more_restrictive","args":["-\u0301a","a  b"],"out":false}
+{"fn":"more_restrictive","args":["-\u0301a","a b"],"out":false}
+{"fn":"more_restrictive","args":["-\u0301a","\u00ADhello"],"out":false}
+{"fn":"more_restrictive","args":["-\u0301a","\u00AD-a hello"],"out":false}
+{"fn":"more_restrictive","args":["-\u0301a","hello \u00AD-a"],"out":false}
+{"fn":"more_restrictive","args":["-\u0301a","\u0000-a"],"out":false}
+{"fn":"more_restrictive","args":["-\u0301a","h\u00E9llo"],"out":false}
+{"fn":"more_restrictive","args":["-\u0301a","H\u00C9LLO"],"out":false}
+{"fn":"more_restrictive","args":["-\u0301a","\uD83C\uDFB5 -\uD83C\uDFB5"],"out":false}
+{"fn":"more_restrictive","args":["-\u0301a","-\u0301a"],"out":true}
+{"fn":"more_restrictive","args":["-\u0301a","\u200B-a"],"out":false}
+{"fn":"more_restrictive","args":["-\u0301a","\u0001-a"],"out":false}
+{"fn":"more_restrictive","args":["-\u0301a","\uFEFF-a"],"out":false}
+{"fn":"more_restrictive","args":["-\u0301a","\u00AD"],"out":false}
+{"fn":"more_restrictive","args":["-\u0301a","x \u00AD -"],"out":false}
+{"fn":"more_restrictive","args":["-\u0301a","\u0301-a"],"out":false}
+{"fn":"more_restrictive","args":["-\u0301a","\u00AD-"],"out":false}
+{"fn":"more_restrictive","args":["-\u0301a","\u00AD-\u00AD"],"out":false}
+{"fn":"more_restrictive","args":["\u200B-a","hello how are you"],"out":false}
+{"fn":"more_restrictive","args":["\u200B-a","hello how are yo"],"out":false}
+{"fn":"more_restrictive","args":["\u200B-a","hell"],"out":false}
+{"fn":"more_restrictive","args":["\u200B-a","hello"],"out":false}
+{"fn":"more_restrictive","args":["\u200B-a","hello -excludeTerms -a"],"out":false}
+{"fn":"more_restrictive","args":["\u200B-a","hello -excludeTerms"],"out":false}
+{"fn":"more_restrictive","args":["\u200B-a","hello -excludeTerms -b -c"],"out":false}
+{"fn":"more_restrictive","args":["\u200B-a","hello -excludeTerms -a -b -c"],"out":false}
+{"fn":"more_restrictive","args":["\u200B-a","hello -excludeTerms -"],"out":false}
+{"fn":"more_restrictive","args":["\u200B-a","hello -aa"],"out":false}
+{"fn":"more_restrictive","args":["\u200B-a","hello -a"],"out":false}
+{"fn":"more_restrictive","args":["\u200B-a",""],"out":true}
+{"fn":"more_restrictive","args":["\u200B-a"," "],"out":true}
+{"fn":"more_restrictive","args":["\u200B-a","  hello  "],"out":false}
+{"fn":"more_restrictive","args":["\u200B-a","-"],"out":true}
+{"fn":"more_restrictive","args":["\u200B-a","--"],"out":false}
+{"fn":"more_restrictive","args":["\u200B-a","-a -b"],"out":false}
+{"fn":"more_restrictive","args":["\u200B-a","-b -a"],"out":false}
+{"fn":"more_restrictive","args":["\u200B-a","a  b"],"out":false}
+{"fn":"more_restrictive","args":["\u200B-a","a b"],"out":false}
+{"fn":"more_restrictive","args":["\u200B-a","\u00ADhello"],"out":false}
+{"fn":"more_restrictive","args":["\u200B-a","\u00AD-a hello"],"out":false}
+{"fn":"more_restrictive","args":["\u200B-a","hello \u00AD-a"],"out":false}
+{"fn":"more_restrictive","args":["\u200B-a","\u0000-a"],"out":false}
+{"fn":"more_restrictive","args":["\u200B-a","h\u00E9llo"],"out":false}
+{"fn":"more_restrictive","args":["\u200B-a","H\u00C9LLO"],"out":false}
+{"fn":"more_restrictive","args":["\u200B-a","\uD83C\uDFB5 -\uD83C\uDFB5"],"out":false}
+{"fn":"more_restrictive","args":["\u200B-a","-\u0301a"],"out":false}
+{"fn":"more_restrictive","args":["\u200B-a","\u200B-a"],"out":true}
+{"fn":"more_restrictive","args":["\u200B-a","\u0001-a"],"out":false}
+{"fn":"more_restrictive","args":["\u200B-a","\uFEFF-a"],"out":false}
+{"fn":"more_restrictive","args":["\u200B-a","\u00AD"],"out":false}
+{"fn":"more_restrictive","args":["\u200B-a","x \u00AD -"],"out":false}
+{"fn":"more_restrictive","args":["\u200B-a","\u0301-a"],"out":false}
+{"fn":"more_restrictive","args":["\u200B-a","\u00AD-"],"out":false}
+{"fn":"more_restrictive","args":["\u200B-a","\u00AD-\u00AD"],"out":false}
+{"fn":"more_restrictive","args":["\u0001-a","hello how are you"],"out":false}
+{"fn":"more_restrictive","args":["\u0001-a","hello how are yo"],"out":false}
+{"fn":"more_restrictive","args":["\u0001-a","hell"],"out":false}
+{"fn":"more_restrictive","args":["\u0001-a","hello"],"out":false}
+{"fn":"more_restrictive","args":["\u0001-a","hello -excludeTerms -a"],"out":false}
+{"fn":"more_restrictive","args":["\u0001-a","hello -excludeTerms"],"out":false}
+{"fn":"more_restrictive","args":["\u0001-a","hello -excludeTerms -b -c"],"out":false}
+{"fn":"more_restrictive","args":["\u0001-a","hello -excludeTerms -a -b -c"],"out":false}
+{"fn":"more_restrictive","args":["\u0001-a","hello -excludeTerms -"],"out":false}
+{"fn":"more_restrictive","args":["\u0001-a","hello -aa"],"out":false}
+{"fn":"more_restrictive","args":["\u0001-a","hello -a"],"out":false}
+{"fn":"more_restrictive","args":["\u0001-a",""],"out":true}
+{"fn":"more_restrictive","args":["\u0001-a"," "],"out":true}
+{"fn":"more_restrictive","args":["\u0001-a","  hello  "],"out":false}
+{"fn":"more_restrictive","args":["\u0001-a","-"],"out":true}
+{"fn":"more_restrictive","args":["\u0001-a","--"],"out":false}
+{"fn":"more_restrictive","args":["\u0001-a","-a -b"],"out":false}
+{"fn":"more_restrictive","args":["\u0001-a","-b -a"],"out":false}
+{"fn":"more_restrictive","args":["\u0001-a","a  b"],"out":false}
+{"fn":"more_restrictive","args":["\u0001-a","a b"],"out":false}
+{"fn":"more_restrictive","args":["\u0001-a","\u00ADhello"],"out":false}
+{"fn":"more_restrictive","args":["\u0001-a","\u00AD-a hello"],"out":false}
+{"fn":"more_restrictive","args":["\u0001-a","hello \u00AD-a"],"out":false}
+{"fn":"more_restrictive","args":["\u0001-a","\u0000-a"],"out":false}
+{"fn":"more_restrictive","args":["\u0001-a","h\u00E9llo"],"out":false}
+{"fn":"more_restrictive","args":["\u0001-a","H\u00C9LLO"],"out":false}
+{"fn":"more_restrictive","args":["\u0001-a","\uD83C\uDFB5 -\uD83C\uDFB5"],"out":false}
+{"fn":"more_restrictive","args":["\u0001-a","-\u0301a"],"out":false}
+{"fn":"more_restrictive","args":["\u0001-a","\u200B-a"],"out":false}
+{"fn":"more_restrictive","args":["\u0001-a","\u0001-a"],"out":true}
+{"fn":"more_restrictive","args":["\u0001-a","\uFEFF-a"],"out":false}
+{"fn":"more_restrictive","args":["\u0001-a","\u00AD"],"out":false}
+{"fn":"more_restrictive","args":["\u0001-a","x \u00AD -"],"out":false}
+{"fn":"more_restrictive","args":["\u0001-a","\u0301-a"],"out":false}
+{"fn":"more_restrictive","args":["\u0001-a","\u00AD-"],"out":false}
+{"fn":"more_restrictive","args":["\u0001-a","\u00AD-\u00AD"],"out":false}
+{"fn":"more_restrictive","args":["\uFEFF-a","hello how are you"],"out":false}
+{"fn":"more_restrictive","args":["\uFEFF-a","hello how are yo"],"out":false}
+{"fn":"more_restrictive","args":["\uFEFF-a","hell"],"out":false}
+{"fn":"more_restrictive","args":["\uFEFF-a","hello"],"out":false}
+{"fn":"more_restrictive","args":["\uFEFF-a","hello -excludeTerms -a"],"out":false}
+{"fn":"more_restrictive","args":["\uFEFF-a","hello -excludeTerms"],"out":false}
+{"fn":"more_restrictive","args":["\uFEFF-a","hello -excludeTerms -b -c"],"out":false}
+{"fn":"more_restrictive","args":["\uFEFF-a","hello -excludeTerms -a -b -c"],"out":false}
+{"fn":"more_restrictive","args":["\uFEFF-a","hello -excludeTerms -"],"out":false}
+{"fn":"more_restrictive","args":["\uFEFF-a","hello -aa"],"out":false}
+{"fn":"more_restrictive","args":["\uFEFF-a","hello -a"],"out":false}
+{"fn":"more_restrictive","args":["\uFEFF-a",""],"out":true}
+{"fn":"more_restrictive","args":["\uFEFF-a"," "],"out":true}
+{"fn":"more_restrictive","args":["\uFEFF-a","  hello  "],"out":false}
+{"fn":"more_restrictive","args":["\uFEFF-a","-"],"out":true}
+{"fn":"more_restrictive","args":["\uFEFF-a","--"],"out":false}
+{"fn":"more_restrictive","args":["\uFEFF-a","-a -b"],"out":false}
+{"fn":"more_restrictive","args":["\uFEFF-a","-b -a"],"out":false}
+{"fn":"more_restrictive","args":["\uFEFF-a","a  b"],"out":false}
+{"fn":"more_restrictive","args":["\uFEFF-a","a b"],"out":false}
+{"fn":"more_restrictive","args":["\uFEFF-a","\u00ADhello"],"out":false}
+{"fn":"more_restrictive","args":["\uFEFF-a","\u00AD-a hello"],"out":false}
+{"fn":"more_restrictive","args":["\uFEFF-a","hello \u00AD-a"],"out":false}
+{"fn":"more_restrictive","args":["\uFEFF-a","\u0000-a"],"out":false}
+{"fn":"more_restrictive","args":["\uFEFF-a","h\u00E9llo"],"out":false}
+{"fn":"more_restrictive","args":["\uFEFF-a","H\u00C9LLO"],"out":false}
+{"fn":"more_restrictive","args":["\uFEFF-a","\uD83C\uDFB5 -\uD83C\uDFB5"],"out":false}
+{"fn":"more_restrictive","args":["\uFEFF-a","-\u0301a"],"out":false}
+{"fn":"more_restrictive","args":["\uFEFF-a","\u200B-a"],"out":false}
+{"fn":"more_restrictive","args":["\uFEFF-a","\u0001-a"],"out":false}
+{"fn":"more_restrictive","args":["\uFEFF-a","\uFEFF-a"],"out":true}
+{"fn":"more_restrictive","args":["\uFEFF-a","\u00AD"],"out":false}
+{"fn":"more_restrictive","args":["\uFEFF-a","x \u00AD -"],"out":false}
+{"fn":"more_restrictive","args":["\uFEFF-a","\u0301-a"],"out":false}
+{"fn":"more_restrictive","args":["\uFEFF-a","\u00AD-"],"out":false}
+{"fn":"more_restrictive","args":["\uFEFF-a","\u00AD-\u00AD"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD","hello how are you"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD","hello how are yo"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD","hell"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD","hello"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD","hello -excludeTerms -a"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD","hello -excludeTerms"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD","hello -excludeTerms -b -c"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD","hello -excludeTerms -a -b -c"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD","hello -excludeTerms -"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD","hello -aa"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD","hello -a"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD",""],"out":true}
+{"fn":"more_restrictive","args":["\u00AD"," "],"out":true}
+{"fn":"more_restrictive","args":["\u00AD","  hello  "],"out":false}
+{"fn":"more_restrictive","args":["\u00AD","-"],"out":true}
+{"fn":"more_restrictive","args":["\u00AD","--"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD","-a -b"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD","-b -a"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD","a  b"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD","a b"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD","\u00ADhello"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD","\u00AD-a hello"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD","hello \u00AD-a"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD","\u0000-a"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD","h\u00E9llo"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD","H\u00C9LLO"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD","\uD83C\uDFB5 -\uD83C\uDFB5"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD","-\u0301a"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD","\u200B-a"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD","\u0001-a"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD","\uFEFF-a"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD","\u00AD"],"out":true}
+{"fn":"more_restrictive","args":["\u00AD","x \u00AD -"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD","\u0301-a"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD","\u00AD-"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD","\u00AD-\u00AD"],"out":false}
+{"fn":"more_restrictive","args":["x \u00AD -","hello how are you"],"out":false}
+{"fn":"more_restrictive","args":["x \u00AD -","hello how are yo"],"out":false}
+{"fn":"more_restrictive","args":["x \u00AD -","hell"],"out":false}
+{"fn":"more_restrictive","args":["x \u00AD -","hello"],"out":false}
+{"fn":"more_restrictive","args":["x \u00AD -","hello -excludeTerms -a"],"out":false}
+{"fn":"more_restrictive","args":["x \u00AD -","hello -excludeTerms"],"out":false}
+{"fn":"more_restrictive","args":["x \u00AD -","hello -excludeTerms -b -c"],"out":false}
+{"fn":"more_restrictive","args":["x \u00AD -","hello -excludeTerms -a -b -c"],"out":false}
+{"fn":"more_restrictive","args":["x \u00AD -","hello -excludeTerms -"],"out":false}
+{"fn":"more_restrictive","args":["x \u00AD -","hello -aa"],"out":false}
+{"fn":"more_restrictive","args":["x \u00AD -","hello -a"],"out":false}
+{"fn":"more_restrictive","args":["x \u00AD -",""],"out":true}
+{"fn":"more_restrictive","args":["x \u00AD -"," "],"out":true}
+{"fn":"more_restrictive","args":["x \u00AD -","  hello  "],"out":false}
+{"fn":"more_restrictive","args":["x \u00AD -","-"],"out":true}
+{"fn":"more_restrictive","args":["x \u00AD -","--"],"out":false}
+{"fn":"more_restrictive","args":["x \u00AD -","-a -b"],"out":false}
+{"fn":"more_restrictive","args":["x \u00AD -","-b -a"],"out":false}
+{"fn":"more_restrictive","args":["x \u00AD -","a  b"],"out":false}
+{"fn":"more_restrictive","args":["x \u00AD -","a b"],"out":false}
+{"fn":"more_restrictive","args":["x \u00AD -","\u00ADhello"],"out":false}
+{"fn":"more_restrictive","args":["x \u00AD -","\u00AD-a hello"],"out":false}
+{"fn":"more_restrictive","args":["x \u00AD -","hello \u00AD-a"],"out":false}
+{"fn":"more_restrictive","args":["x \u00AD -","\u0000-a"],"out":false}
+{"fn":"more_restrictive","args":["x \u00AD -","h\u00E9llo"],"out":false}
+{"fn":"more_restrictive","args":["x \u00AD -","H\u00C9LLO"],"out":false}
+{"fn":"more_restrictive","args":["x \u00AD -","\uD83C\uDFB5 -\uD83C\uDFB5"],"out":false}
+{"fn":"more_restrictive","args":["x \u00AD -","-\u0301a"],"out":false}
+{"fn":"more_restrictive","args":["x \u00AD -","\u200B-a"],"out":false}
+{"fn":"more_restrictive","args":["x \u00AD -","\u0001-a"],"out":false}
+{"fn":"more_restrictive","args":["x \u00AD -","\uFEFF-a"],"out":false}
+{"fn":"more_restrictive","args":["x \u00AD -","\u00AD"],"out":true}
+{"fn":"more_restrictive","args":["x \u00AD -","x \u00AD -"],"out":true}
+{"fn":"more_restrictive","args":["x \u00AD -","\u0301-a"],"out":false}
+{"fn":"more_restrictive","args":["x \u00AD -","\u00AD-"],"out":false}
+{"fn":"more_restrictive","args":["x \u00AD -","\u00AD-\u00AD"],"out":false}
+{"fn":"more_restrictive","args":["\u0301-a","hello how are you"],"out":false}
+{"fn":"more_restrictive","args":["\u0301-a","hello how are yo"],"out":false}
+{"fn":"more_restrictive","args":["\u0301-a","hell"],"out":false}
+{"fn":"more_restrictive","args":["\u0301-a","hello"],"out":false}
+{"fn":"more_restrictive","args":["\u0301-a","hello -excludeTerms -a"],"out":false}
+{"fn":"more_restrictive","args":["\u0301-a","hello -excludeTerms"],"out":false}
+{"fn":"more_restrictive","args":["\u0301-a","hello -excludeTerms -b -c"],"out":false}
+{"fn":"more_restrictive","args":["\u0301-a","hello -excludeTerms -a -b -c"],"out":false}
+{"fn":"more_restrictive","args":["\u0301-a","hello -excludeTerms -"],"out":false}
+{"fn":"more_restrictive","args":["\u0301-a","hello -aa"],"out":false}
+{"fn":"more_restrictive","args":["\u0301-a","hello -a"],"out":false}
+{"fn":"more_restrictive","args":["\u0301-a",""],"out":true}
+{"fn":"more_restrictive","args":["\u0301-a"," "],"out":true}
+{"fn":"more_restrictive","args":["\u0301-a","  hello  "],"out":false}
+{"fn":"more_restrictive","args":["\u0301-a","-"],"out":true}
+{"fn":"more_restrictive","args":["\u0301-a","--"],"out":false}
+{"fn":"more_restrictive","args":["\u0301-a","-a -b"],"out":false}
+{"fn":"more_restrictive","args":["\u0301-a","-b -a"],"out":false}
+{"fn":"more_restrictive","args":["\u0301-a","a  b"],"out":false}
+{"fn":"more_restrictive","args":["\u0301-a","a b"],"out":false}
+{"fn":"more_restrictive","args":["\u0301-a","\u00ADhello"],"out":false}
+{"fn":"more_restrictive","args":["\u0301-a","\u00AD-a hello"],"out":false}
+{"fn":"more_restrictive","args":["\u0301-a","hello \u00AD-a"],"out":false}
+{"fn":"more_restrictive","args":["\u0301-a","\u0000-a"],"out":false}
+{"fn":"more_restrictive","args":["\u0301-a","h\u00E9llo"],"out":false}
+{"fn":"more_restrictive","args":["\u0301-a","H\u00C9LLO"],"out":false}
+{"fn":"more_restrictive","args":["\u0301-a","\uD83C\uDFB5 -\uD83C\uDFB5"],"out":false}
+{"fn":"more_restrictive","args":["\u0301-a","-\u0301a"],"out":false}
+{"fn":"more_restrictive","args":["\u0301-a","\u200B-a"],"out":false}
+{"fn":"more_restrictive","args":["\u0301-a","\u0001-a"],"out":false}
+{"fn":"more_restrictive","args":["\u0301-a","\uFEFF-a"],"out":false}
+{"fn":"more_restrictive","args":["\u0301-a","\u00AD"],"out":false}
+{"fn":"more_restrictive","args":["\u0301-a","x \u00AD -"],"out":false}
+{"fn":"more_restrictive","args":["\u0301-a","\u0301-a"],"out":true}
+{"fn":"more_restrictive","args":["\u0301-a","\u00AD-"],"out":false}
+{"fn":"more_restrictive","args":["\u0301-a","\u00AD-\u00AD"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-","hello how are you"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-","hello how are yo"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-","hell"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-","hello"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-","hello -excludeTerms -a"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-","hello -excludeTerms"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-","hello -excludeTerms -b -c"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-","hello -excludeTerms -a -b -c"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-","hello -excludeTerms -"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-","hello -aa"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-","hello -a"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-",""],"out":true}
+{"fn":"more_restrictive","args":["\u00AD-"," "],"out":true}
+{"fn":"more_restrictive","args":["\u00AD-","  hello  "],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-","-"],"out":true}
+{"fn":"more_restrictive","args":["\u00AD-","--"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-","-a -b"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-","-b -a"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-","a  b"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-","a b"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-","\u00ADhello"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-","\u00AD-a hello"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-","hello \u00AD-a"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-","\u0000-a"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-","h\u00E9llo"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-","H\u00C9LLO"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-","\uD83C\uDFB5 -\uD83C\uDFB5"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-","-\u0301a"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-","\u200B-a"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-","\u0001-a"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-","\uFEFF-a"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-","\u00AD"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-","x \u00AD -"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-","\u0301-a"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-","\u00AD-"],"out":true}
+{"fn":"more_restrictive","args":["\u00AD-","\u00AD-\u00AD"],"out":true}
+{"fn":"more_restrictive","args":["\u00AD-\u00AD","hello how are you"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-\u00AD","hello how are yo"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-\u00AD","hell"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-\u00AD","hello"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-\u00AD","hello -excludeTerms -a"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-\u00AD","hello -excludeTerms"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-\u00AD","hello -excludeTerms -b -c"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-\u00AD","hello -excludeTerms -a -b -c"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-\u00AD","hello -excludeTerms -"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-\u00AD","hello -aa"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-\u00AD","hello -a"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-\u00AD",""],"out":true}
+{"fn":"more_restrictive","args":["\u00AD-\u00AD"," "],"out":true}
+{"fn":"more_restrictive","args":["\u00AD-\u00AD","  hello  "],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-\u00AD","-"],"out":true}
+{"fn":"more_restrictive","args":["\u00AD-\u00AD","--"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-\u00AD","-a -b"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-\u00AD","-b -a"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-\u00AD","a  b"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-\u00AD","a b"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-\u00AD","\u00ADhello"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-\u00AD","\u00AD-a hello"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-\u00AD","hello \u00AD-a"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-\u00AD","\u0000-a"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-\u00AD","h\u00E9llo"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-\u00AD","H\u00C9LLO"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-\u00AD","\uD83C\uDFB5 -\uD83C\uDFB5"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-\u00AD","-\u0301a"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-\u00AD","\u200B-a"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-\u00AD","\u0001-a"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-\u00AD","\uFEFF-a"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-\u00AD","\u00AD"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-\u00AD","x \u00AD -"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-\u00AD","\u0301-a"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-\u00AD","\u00AD-"],"out":false}
+{"fn":"more_restrictive","args":["\u00AD-\u00AD","\u00AD-\u00AD"],"out":true}

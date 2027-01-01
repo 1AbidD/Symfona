@@ -1,0 +1,465 @@
+{
+  "scenario": "requests_bad_arguments",
+  "username": "user",
+  "password": "pass",
+  "message_timeout": 1500,
+  "disconnect_at_end": true,
+  "auto_acknowledge": true,
+  "listen_port": null,
+  "peer_connect_timeout": 10000,
+  "peer_inactivity_timeout": 15000,
+  "rules": [
+    {
+      "code": 1,
+      "reply": "1d00000001000000010700000057656c636f6d650100007f040000006861736800",
+      "close": false,
+      "peer": null,
+      "peer_sends": null
+    }
+  ],
+  "peer_rules": [],
+  "peer_on_connect": null,
+  "greet_only": null,
+  "peer_later": null,
+  "distributed_connect_timeout": 10000,
+  "transfer_data": null,
+  "transfer_cut": -1,
+  "remote_token": 0,
+  "transfer_pierce_token": -1,
+  "sharing": false,
+  "receive_offset": -1,
+  "receive_linger": false,
+  "result": "ok",
+  "calls": [
+    {
+      "method": "WatchUser",
+      "args": [
+        " "
+      ],
+      "result": {
+        "error": "ArgumentException",
+        "message": "The username must not be a null or empty string, or one consisting of only whitespace (Parameter \u0027username\u0027)"
+      }
+    },
+    {
+      "method": "WatchUser",
+      "args": [
+        "\u3000"
+      ],
+      "result": {
+        "error": "ArgumentException",
+        "message": "The username must not be a null or empty string, or one consisting of only whitespace (Parameter \u0027username\u0027)"
+      }
+    },
+    {
+      "method": "GetUserStatistics",
+      "args": [
+        ""
+      ],
+      "result": {
+        "error": "ArgumentException",
+        "message": "The username must not be a null or empty string, or one consisting of only whitespace (Parameter \u0027username\u0027)"
+      }
+    },
+    {
+      "method": "SetSharedCounts",
+      "args": [
+        -1,
+        0
+      ],
+      "result": {
+        "error": "ArgumentOutOfRangeException",
+        "message": "The directory count must be equal to or greater than zero (Parameter \u0027directories\u0027)\r\nActual value was -1."
+      }
+    },
+    {
+      "method": "SetSharedCounts",
+      "args": [
+        0,
+        -1
+      ],
+      "result": {
+        "error": "ArgumentOutOfRangeException",
+        "message": "The file count must be equal to or greater than zero (Parameter \u0027files\u0027)\r\nActual value was -1."
+      }
+    },
+    {
+      "method": "SetRoomTicker",
+      "args": [
+        " ",
+        "x"
+      ],
+      "result": {
+        "error": "ArgumentException",
+        "message": "The room name must not be a null or empty string, or one consisting only of whitespace (Parameter \u0027roomName\u0027)"
+      }
+    },
+    {
+      "method": "SetRoomTicker",
+      "args": [
+        "r",
+        ""
+      ],
+      "result": {
+        "error": "ArgumentException",
+        "message": "The message must not be a null or empty string (Parameter \u0027message\u0027)"
+      }
+    },
+    {
+      "method": "SendUploadSpeed",
+      "args": [
+        0
+      ],
+      "result": {
+        "error": "ArgumentOutOfRangeException",
+        "message": "The upload speed must be greater than zero (Parameter \u0027speed\u0027)"
+      }
+    },
+    {
+      "method": "SendRoomMessage",
+      "args": [
+        "",
+        "x"
+      ],
+      "result": {
+        "error": "ArgumentException",
+        "message": "The room name must not be a null or empty string, or one consisting only of whitespace (Parameter \u0027roomName\u0027)"
+      }
+    },
+    {
+      "method": "SendRoomMessage",
+      "args": [
+        "r",
+        ""
+      ],
+      "result": {
+        "error": "ArgumentException",
+        "message": "The message must not be a null or empty string (Parameter \u0027message\u0027)"
+      }
+    },
+    {
+      "method": "SendPrivateMessage",
+      "args": [
+        "\t",
+        "x"
+      ],
+      "result": {
+        "error": "ArgumentException",
+        "message": "The username must not be a null or empty string, or one consisting only of whitespace (Parameter \u0027username\u0027)"
+      }
+    },
+    {
+      "method": "SendPrivateMessage",
+      "args": [
+        "u",
+        ""
+      ],
+      "result": {
+        "error": "ArgumentException",
+        "message": "The message must not be a null or empty string (Parameter \u0027message\u0027)"
+      }
+    },
+    {
+      "method": "RemovePrivateRoomModerator",
+      "args": [
+        "",
+        "u"
+      ],
+      "result": {
+        "error": "ArgumentException",
+        "message": "The room name must not be a null or empty string, or one consisting of only whitespace (Parameter \u0027roomName\u0027)"
+      }
+    },
+    {
+      "method": "RemovePrivateRoomModerator",
+      "args": [
+        "r",
+        " "
+      ],
+      "result": {
+        "error": "ArgumentException",
+        "message": "The username must not be a null or empty string, or one consisting of only whitespace (Parameter \u0027username\u0027)"
+      }
+    },
+    {
+      "method": "RemovePrivateRoomMember",
+      "args": [
+        " ",
+        "u"
+      ],
+      "result": {
+        "error": "ArgumentException",
+        "message": "The room name must not be a null or empty string, or one consisting of only whitespace (Parameter \u0027roomName\u0027)"
+      }
+    },
+    {
+      "method": "RemovePrivateRoomMember",
+      "args": [
+        "r",
+        ""
+      ],
+      "result": {
+        "error": "ArgumentException",
+        "message": "The username must not be a null or empty string, or one consisting of only whitespace (Parameter \u0027username\u0027)"
+      }
+    },
+    {
+      "method": "LeaveRoom",
+      "args": [
+        ""
+      ],
+      "result": {
+        "error": "ArgumentException",
+        "message": "The room name must not be a null or empty string, or one consisting of only whitespace (Parameter \u0027roomName\u0027)"
+      }
+    },
+    {
+      "method": "JoinRoom",
+      "args": [
+        " ",
+        false
+      ],
+      "result": {
+        "error": "ArgumentException",
+        "message": "The room name must not be a null or empty string, or one consisting of only whitespace (Parameter \u0027roomName\u0027)"
+      }
+    },
+    {
+      "method": "GrantUserPrivileges",
+      "args": [
+        "",
+        1
+      ],
+      "result": {
+        "error": "ArgumentException",
+        "message": "The username must not be a null or empty string, or one consisting of only whitespace (Parameter \u0027username\u0027)"
+      }
+    },
+    {
+      "method": "GrantUserPrivileges",
+      "args": [
+        "u",
+        0
+      ],
+      "result": {
+        "error": "ArgumentException",
+        "message": "The number of days granted must be greater than zero (Parameter \u0027days\u0027)"
+      }
+    },
+    {
+      "method": "DropPrivateRoomOwnership",
+      "args": [
+        ""
+      ],
+      "result": {
+        "error": "ArgumentException",
+        "message": "The room name must not be a null or empty string, or one consisting of only whitespace (Parameter \u0027roomName\u0027)"
+      }
+    },
+    {
+      "method": "DropPrivateRoomMembership",
+      "args": [
+        "\n"
+      ],
+      "result": {
+        "error": "ArgumentException",
+        "message": "The room name must not be a null or empty string, or one consisting of only whitespace (Parameter \u0027roomName\u0027)"
+      }
+    },
+    {
+      "method": "ChangePassword",
+      "args": [
+        " "
+      ],
+      "result": {
+        "error": "ArgumentException",
+        "message": "The password must not be a null or empty string, or one consisting only of whitespace (Parameter \u0027password\u0027)"
+      }
+    },
+    {
+      "method": "AddPrivateRoomModerator",
+      "args": [
+        "",
+        "u"
+      ],
+      "result": {
+        "error": "ArgumentException",
+        "message": "The room name must not be a null or empty string, or one consisting of only whitespace (Parameter \u0027roomName\u0027)"
+      }
+    },
+    {
+      "method": "AddPrivateRoomModerator",
+      "args": [
+        "r",
+        ""
+      ],
+      "result": {
+        "error": "ArgumentException",
+        "message": "The username must not be a null or empty string, or one consisting of only whitespace (Parameter \u0027username\u0027)"
+      }
+    },
+    {
+      "method": "AddPrivateRoomMember",
+      "args": [
+        "",
+        "u"
+      ],
+      "result": {
+        "error": "ArgumentException",
+        "message": "The room name must not be a null or empty string, or one consisting of only whitespace (Parameter \u0027roomName\u0027)"
+      }
+    },
+    {
+      "method": "AddPrivateRoomMember",
+      "args": [
+        "r",
+        "\u00A0"
+      ],
+      "result": {
+        "error": "ArgumentException",
+        "message": "The username must not be a null or empty string, or one consisting of only whitespace (Parameter \u0027username\u0027)"
+      }
+    },
+    {
+      "method": "AcknowledgePrivateMessage",
+      "args": [
+        -1
+      ],
+      "result": {
+        "error": "ArgumentException",
+        "message": "The private message ID must be greater than zero (Parameter \u0027privateMessageId\u0027)"
+      }
+    }
+  ],
+  "log": [
+    {
+      "event": "StateChanged",
+      "args": [
+        1,
+        8,
+        "Connecting",
+        null
+      ]
+    },
+    {
+      "event": "StateChanged",
+      "args": [
+        8,
+        2,
+        "Connected to ",
+        null
+      ]
+    },
+    {
+      "event": "Connected",
+      "args": []
+    },
+    {
+      "event": "StateChanged",
+      "args": [
+        2,
+        18,
+        "Logging in",
+        null
+      ]
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "400000000100000004000000757365720400000070617373aa000000200000003633653738306333663332316431333130396337316266383138303534373665971c0000"
+    },
+    {
+      "conn": "server",
+      "dir": "s2c",
+      "hex": "1d00000001000000010700000057656c636f6d650100007f040000006861736800"
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "080000000200000050c30000"
+    },
+    {
+      "event": "ServerInfoReceived",
+      "args": [
+        {
+          "IsSupporter": false,
+          "ParentMinSpeed": null,
+          "ParentSpeedRatio": null,
+          "WishlistInterval": null
+        }
+      ]
+    },
+    {
+      "event": "StateChanged",
+      "args": [
+        18,
+        6,
+        "Logged in",
+        null
+      ]
+    },
+    {
+      "event": "LoggedIn",
+      "args": []
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "080000000200000050c30000"
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "050000008d00000000"
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "080000007e00000000000000"
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "0c0000007f0000000400000075736572"
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "050000006400000000"
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "050000004700000001"
+    },
+    {
+      "event": "StateChanged",
+      "args": [
+        6,
+        32,
+        "test done",
+        null
+      ]
+    },
+    {
+      "conn": "server",
+      "closed_by": "client"
+    },
+    {
+      "event": "StateChanged",
+      "args": [
+        32,
+        1,
+        "test done",
+        null
+      ]
+    },
+    {
+      "event": "Disconnected",
+      "args": [
+        "test done",
+        null
+      ]
+    }
+  ]
+}

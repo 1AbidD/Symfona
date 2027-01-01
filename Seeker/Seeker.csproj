@@ -111,7 +111,7 @@
       <Version>1.2.0.1</Version>
     </PackageReference>
     <PackageReference Include="Xamarin.Google.Android.Material" Version="1.13.0.1" />
-    <PackageReference Include="YoutubeExplode" Version="6.6.3" />
+    <PackageReference Include="YoutubeExplode" Version="6.6.5" />
     <PackageReference Include="TagLibSharp" Version="2.3.0" />
     <PackageReference Include="Xamarin.AndroidX.Legacy.Support.Core.Utils" Version="1.0.0.35" />
     <PackageReference Include="Xamarin.AndroidX.DocumentFile">
@@ -140,6 +140,21 @@
     <Compile Remove="Soulseek.NET-master\**" />
   </ItemGroup>
   <PropertyGroup />
+  <!-- Rust core (rust/DECISIONS.md, ADR-008): build the .so files first with rust/build-android.ps1. The ABI comes from the folder name. -->
+  <!-- -p:MusicBayAbis=android-arm64 builds those ABIs only, for a smaller APK to try on a phone; unlike RuntimeIdentifiers it does not reach the library projects -->
+  <PropertyGroup Condition="'$(MusicBayAbis)' != ''">
+    <RuntimeIdentifiers>$(MusicBayAbis)</RuntimeIdentifiers>
+  </PropertyGroup>
+  <!-- The network client through Rust (rust/DECISIONS.md, ADR-024, ADR-034): -p:UseRustClient=true -->
+  <PropertyGroup Condition="'$(UseRustClient)' == 'true'">
+    <DefineConstants>$(DefineConstants);RUST_CLIENT</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(UseRustCore)' == 'true' Or '$(UseRustClient)' == 'true'">
+    <AndroidNativeLibrary Include="..\rust\target\jniLibs\*\libmusicbay_core.so" />
+  </ItemGroup>
+  <Target Name="CheckRustCore" BeforeTargets="Build" Condition="('$(UseRustCore)' == 'true' Or '$(UseRustClient)' == 'true') And !Exists('..\rust\target\jniLibs\arm64-v8a\libmusicbay_core.so')">
+    <Error Text="UseRustCore or UseRustClient is on but rust/target/jniLibs is empty. Run rust/build-android.ps1 first." />
+  </Target>
   <!-- Adds MANAGE_EXTERNAL_STORAGE for non Playstore -->
   <ItemGroup Condition="'$(Configuration)' == 'Debug Mock'">
     <AndroidManifestOverlay Include="Properties\AndroidManifest.Mock.xml" />

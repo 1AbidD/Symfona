@@ -1,5 +1,7 @@
 /*
  * Copyright (c) 2026 Arsen
+ * Copyright (c) 2026 MusicBay contributors
+ * Modified: playlist covers; their key is shared with Home
  *
  * This file is part of MusicBay
  *
@@ -22,6 +24,7 @@ using Android.Graphics;
 using Android.Util;
 using Android.Widget;
 using System;
+using System.Linq;
 using System.Threading.Tasks;
 
 namespace Seeker.Player
@@ -42,6 +45,30 @@ namespace Seeker.Player
         {
             Load(view, "album:" + album.Folder, sizeDp,
                 (context, size) => ReadFolderCover(context, album.Folder, size) ?? ReadEmbedded(context, album.Songs[0], size), null);
+        }
+
+        /// <summary>A playlist's cover: the image the user picked, else the chosen song's. False, and nothing loaded, when it has none.</summary>
+        public static bool LoadPlaylist(ImageView view, Playlist playlist, int sizeDp)
+        {
+            var context = view.Context;
+            if (!Playlists.HasCover(context, playlist)) { return false; }
+            string picked = Playlists.CoverPath(context, playlist);
+            string key = "playlist:" + Playlists.CoverKey(context, playlist);
+            long songId = playlist.CoverSongId;
+            Load(view, key, sizeDp, (appContext, size) =>
+            {
+                if (System.IO.File.Exists(picked)) { return ReadFile(picked, size); }
+                var song = MediaLibrary.Query(appContext, "_id = " + songId, null, 1, allFolders: true).FirstOrDefault();
+                return song == null ? null : ReadForSong(appContext, song, size);
+            }, null);
+            return true;
+        }
+
+        static Bitmap ReadFile(string path, int size)
+        {
+            var bounds = new BitmapFactory.Options { InJustDecodeBounds = true };
+            BitmapFactory.DecodeFile(path, bounds);
+            return BitmapFactory.DecodeFile(path, new BitmapFactory.Options { InSampleSize = Math.Max(1, Math.Min(bounds.OutWidth, bounds.OutHeight) / size) });
         }
 
         /// <summary>Blocking; call off the UI thread.</summary>

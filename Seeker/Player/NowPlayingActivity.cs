@@ -1,5 +1,7 @@
 /*
  * Copyright (c) 2026 Arsen
+ * Copyright (c) 2026 MusicBay contributors
+ * Modified: no add-to-playlist button for streamed songs, which playlists cannot hold
  *
  * This file is part of MusicBay
  *
@@ -17,12 +19,14 @@
  * along with MusicBay. If not, see <http://www.gnu.org/licenses/>.
  */
 
+using Android.Animation;
 using Android.App;
 using Android.Content;
 using Android.Graphics;
 using Android.Graphics.Drawables;
 using Android.OS;
 using Android.Views;
+using Android.Views.Animations;
 using Android.Widget;
 using AndroidX.Core.Graphics;
 using AndroidX.RecyclerView.Widget;
@@ -41,17 +45,21 @@ namespace Seeker.Player
         const float BackdropBlurDp = 24f;
         const int ScrimTopAlpha = 90;
         const int ScrimMiddleAlpha = 170;
+        const long DiscTurnMs = 10000;
 
         View scrim;
         GestureDetector closeGesture;
         ImageView backdrop, art, outputIcon;
-        TextView title, artist, format, elapsed, total, outputLabel;
+        TextView title, artist, format, elapsed, total, outputLabel, speed;
         SeekBar seek;
         ImageButton play, shuffle, repeat;
         Handler handler;
         bool dragging;
         bool alive;
         long shownSongId = -1;
+        bool customBackdrop;
+        VinylDrawable vinyl;
+        ObjectAnimator spin;
 
         protected override void OnCreate(Bundle savedInstanceState)
         {
@@ -62,7 +70,15 @@ namespace Seeker.Player
             closeGesture = new GestureDetector(this, new FlingDownToClose(this));
             scrim = FindViewById(Resource.Id.np_scrim);
             backdrop = FindViewById<ImageView>(Resource.Id.np_backdrop);
-            if (OperatingSystem.IsAndroidVersionAtLeast(31))
+            var custom = Appearance.Backdrop(this);
+            if (custom != null)
+            {
+                // already softened by the readability setting, and dimmed with the page colour instead of the artwork's gradient
+                customBackdrop = true;
+                backdrop.SetImageBitmap(custom);
+                backdrop.SetColorFilter(Appearance.Dim(this), PorterDuff.Mode.SrcAtop);
+            }
+            else if (OperatingSystem.IsAndroidVersionAtLeast(31))
             {
                 float blur = BackdropBlurDp * Resources.DisplayMetrics.Density;
                 backdrop.SetRenderEffect(RenderEffect.CreateBlurEffect(blur, blur, Shader.TileMode.Clamp));
@@ -79,7 +95,20 @@ namespace Seeker.Player
             repeat = FindViewById<ImageButton>(Resource.Id.np_repeat);
             outputIcon = FindViewById<ImageView>(Resource.Id.np_output_icon);
             outputLabel = FindViewById<TextView>(Resource.Id.np_output_label);
+            speed = FindViewById<TextView>(Resource.Id.np_speed);
+            speed.Click += (s, e) => PickSpeed();
             handler = new Handler(Looper.MainLooper);
+            if (Appearance.PlayerArt(this) != Appearance.ArtStyle.Cover)
+            {
+                vinyl = new VinylDrawable(this);
+                vinyl.SetLabel(Appearance.DiscLabel(this));
+                art.Foreground = vinyl;
+                art.OutlineProvider = new OvalOutline();
+                spin = ObjectAnimator.OfFloat(art, "rotation", 0f, 360f);
+                spin.SetDuration(DiscTurnMs);
+                spin.RepeatCount = ValueAnimator.Infinite;
+                spin.SetInterpolator(new LinearInterpolator());
+            }
 
             // square artwork that shrinks on short screens instead of pushing the controls off
             var artHolder = FindViewById(Resource.Id.np_art_holder);
@@ -123,7 +152,37 @@ namespace Seeker.Player
         {
             alive = false;
             Playback.Changed -= Refresh;
+            UpdateSpin();
             base.OnStop();
+        }
+
+        protected override void OnDestroy()
+        {
+            spin?.Cancel();
+            base.OnDestroy();
+        }
+
+        // turns only while a song plays on a visible screen, and never with the system's animations removed
+        void UpdateSpin()
+        {
+            if (spin == null) { return; }
+            bool run = alive && Playback.IsPlaying && Appearance.AnimationsEnabled(this);
+            if (!run) { if (spin.IsStarted && !spin.IsPaused) { spin.Pause(); } }
+            else if (!spin.IsStarted) { spin.Start(); }
+            else if (spin.IsPaused) { spin.Resume(); }
+        }
+
+        void PickSpeed()
+        {
+            var song = Playback.Current;
+            if (song == null) { return; }
+            if (BitPerfect.Active) { Toast.MakeText(this, Resource.String.speed_bitperfect_off, ToastLength.Short).Show(); }
+            long playlistId = Playback.PlaylistId;
+            PlaybackSpeed.Pick(this, Resource.String.speed_song, PlaybackSpeed.For(this, song),
+                chosen => { PlaybackSpeed.SetForSong(this, song, chosen); Refresh(); },
+                Resource.String.speed_whole_playlist,
+                playlistId < 0 ? null : () => PlaybackSpeed.Pick(this, Resource.String.speed_playlist, PlaybackSpeed.ForPlaylist(this, playlistId),
+                    chosen => { PlaybackSpeed.SetForPlaylist(this, playlistId, chosen); Refresh(); }));
         }
 
         void Refresh()
@@ -150,17 +209,26 @@ namespace Seeker.Player
             if (song.Id != shownSongId)
             {
                 shownSongId = song.Id;
+                // playlists hold phone songs only, as in the row menu
+                FindViewById(Resource.Id.np_add).Visibility = song.StreamId == null ? ViewStates.Visible : ViewStates.Gone;
                 SetBackdrop(null);
                 ArtLoader.Load(art, song, ArtDp, SetBackdrop);
                 LoadFormat(song);
             }
             if (song.StreamId != null) { format.Text = GetString(Resource.String.stream_source) + (song.StreamFormat == null ? "" : " · " + song.StreamFormat); }
+            float currentSpeed = PlaybackSpeed.For(this, song);
+            speed.Text = PlaybackSpeed.Label(currentSpeed);
+            speed.ContentDescription = GetString(Resource.String.speed) + " " + speed.Text;
+            speed.SetTextColor(Seeker.UiHelpers.GetColorFromAttribute(this, currentSpeed == 1f ? Resource.Attribute.cellTextColor : Resource.Attribute.mainPurple));
             RefreshOutput();
+            UpdateSpin();
         }
 
         // the artwork's average colour fades into the page, ending above the title so text contrast never depends on the artwork
         void SetBackdrop(Bitmap bitmap)
         {
+            if (vinyl != null && Appearance.DiscLabel(this) == null) { vinyl.SetLabel(bitmap); }
+            if (customBackdrop) { return; }
             backdrop.SetImageBitmap(bitmap == null ? null : Bitmap.CreateScaledBitmap(bitmap, BackdropPixels, BackdropPixels, true));
             int page = PlayerFormat.ThemeColor(this, Android.Resource.Attribute.ColorBackground);
             scrim.Background = new GradientDrawable(GradientDrawable.Orientation.TopBottom,
@@ -236,6 +304,7 @@ namespace Seeker.Player
                 elapsed.Text = PlayerFormat.Duration(Playback.PositionMs);
             }
             RefreshOutput();
+            UpdateSpin(); // also notices the system animation setting changing while this screen is open
             handler.PostDelayed(Tick, 500);
         }
 

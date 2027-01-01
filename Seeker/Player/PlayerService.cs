@@ -1,5 +1,7 @@
 /*
  * Copyright (c) 2026 Arsen
+ * Copyright (c) 2026 MusicBay contributors
+ * Modified: songs carry the date they were added, for sorting the library; a stream the player rejects says so instead of skipping silently; a refusal by YouTube or a lost connection stops the queue
  *
  * This file is part of MusicBay
  *
@@ -25,6 +27,7 @@ using Android.OS;
 using Android.Provider;
 using Android.Widget;
 using AndroidX.Core.Content;
+using Common;
 using Seeker.Helpers;
 using System;
 using System.Collections.Generic;
@@ -43,6 +46,8 @@ namespace Seeker.Player
         public long AlbumId;
         public string Folder;
         public int Track;
+        /// <summary>When MediaStore added the file, in Unix seconds; sorts the library by newest.</summary>
+        public long DateAdded;
         /// <summary>YouTube video ID for a song streamed from YouTube Music; null for a file on the phone.</summary>
         public string StreamId;
         public string ArtUrl;
@@ -76,8 +81,32 @@ namespace Seeker.Player
         public static List<Song> Queue = new List<Song>();
         public static int Index = -1;
         public static bool IsPlaying;
-        // shortcut: session-only (not persisted), and shuffle picks a random next song, so a song can repeat before all were played. Build a shuffled order if that matters.
-        public static bool Shuffle;
+        // shortcut: session-only (not persisted).
+        // Shuffle reorders Queue itself (current song first, the rest random), so every song plays once per round and Previous / the queue sheet follow that order.
+        public static bool Shuffle
+        {
+            get => shuffle;
+            set
+            {
+                if (value == shuffle) { return; }
+                shuffle = value;
+                var current = Current;
+                if (value)
+                {
+                    unshuffled = new List<Song>(Queue);
+                    Queue = ShuffleOrder.Shuffled(Queue, Index, random);
+                    Index = current == null ? -1 : 0;
+                }
+                else
+                {
+                    Queue = ShuffleOrder.Unshuffled(unshuffled, Queue);
+                    Index = current == null ? -1 : Queue.IndexOf(current);
+                }
+            }
+        }
+        static bool shuffle;
+        static List<Song> unshuffled = new List<Song>();
+        static readonly Random random = new Random();
         public static RepeatMode Repeat = RepeatMode.Off;
 
         public static void SeekTo(int ms) => PlayerService.Instance?.SeekTo(ms);
@@ -90,10 +119,20 @@ namespace Seeker.Player
         internal static void RaiseChanged() => Changed?.Invoke();
 
         // copied: the queue changes independently of the list the screen that started it is showing
-        public static void Play(Context c, List<Song> queue, int index)
+        /// <summary>The playlist the queue was started from, or -1. Its speed applies to songs without their own.</summary>
+        public static long PlaylistId = -1;
+
+        public static void Play(Context c, List<Song> queue, int index, long playlistId = -1)
         {
+            PlaylistId = playlistId;
             Queue = new List<Song>(queue);
             Index = index;
+            if (shuffle)
+            {
+                unshuffled = new List<Song>(queue);
+                Queue = ShuffleOrder.Shuffled(queue, index, random);
+                Index = 0;
+            }
             Send(c, ActionPlay);
         }
 
@@ -122,8 +161,6 @@ namespace Seeker.Player
         const string ChannelId = "musicbay_playback";
 
         public static PlayerService Instance;
-
-        static readonly Random random = new Random();
 
         MediaPlayer player;
         bool prepared;
@@ -218,12 +255,18 @@ namespace Seeker.Player
             {
                 prepared = true;
                 if (resumeAtMs > 0) { player.SeekTo(resumeAtMs); resumeAtMs = 0; }
-                if (RequestFocus()) { player.Start(); Playback.IsPlaying = true; }
+                if (RequestFocus()) { StartPlayer(); Playback.IsPlaying = true; }
                 Refresh();
             };
             player.Completion += (s, e) => { if (Playback.Repeat == Playback.RepeatMode.One) { StartCurrent(); } else { Advance(1); } };
             // an unplayable file must not stall the queue
-            player.Error += (s, e) => { e.Handled = true; Advance(1, skipUnplayable: true); };
+            player.Error += (s, e) =>
+            {
+                e.Handled = true;
+                Logger.Debug("player failed on " + song.Title + ": " + e.What + " " + e.Extra);
+                if (song.StreamId != null) { Toast.MakeText(this, GetString(Resource.String.stream_failed, song.Title), ToastLength.Short).Show(); }
+                Advance(1, skipUnplayable: true);
+            };
             if (song.StreamId != null)
             {
                 OpenStream(player, song);
@@ -253,6 +296,13 @@ namespace Seeker.Player
                 .ThenByDescending(s => s.Bitrate.BitsPerSecond)
                 .First();
 
+        /// <summary>The message for a failure every other song would meet too, or 0 when only this song is at fault. Going on would just send YouTube more requests.</summary>
+        internal static int StreamsDown(Exception ex) =>
+            // the library has no exception of its own for YouTube's "Sign in to confirm you're not a bot"
+            ex is YoutubeExplode.Exceptions.RequestLimitExceededException || ex.Message.Contains("not a bot") ? Resource.String.stream_blocked
+            : ex is System.Net.Http.HttpRequestException ? Resource.String.stream_search_failed
+            : 0;
+
         async void OpenStream(MediaPlayer target, Song song)
         {
             try
@@ -270,9 +320,38 @@ namespace Seeker.Player
             catch (Exception ex)
             {
                 if (player != target) { return; }
-                Logger.Debug("stream could not open " + song.Title + ": " + ex.Message);
+                Logger.Debug("stream could not open " + song.Title + ": " + ex);
+                int down = StreamsDown(ex);
+                if (down != 0)
+                {
+                    Toast.MakeText(this, down, ToastLength.Long).Show();
+                    Stop(); // the song stays current, so Play tries it again
+                    return;
+                }
                 Toast.MakeText(this, GetString(Resource.String.stream_failed, song.Title), ToastLength.Short).Show();
                 Advance(1, skipUnplayable: true);
+            }
+        }
+
+        void StartPlayer()
+        {
+            player.Start();
+            ApplySpeed();
+        }
+
+        // after prepare, a non-zero speed also starts playback, so it is only set while playing; a paused player gets it on its next start
+        internal void ApplySpeed()
+        {
+            if (player == null || !prepared || !player.IsPlaying) { return; }
+            // bit-perfect means no processing, and time-stretching is processing
+            float speed = BitPerfect.Active ? 1f : PlaybackSpeed.For(this, Playback.Current);
+            try
+            {
+                player.PlaybackParams = new PlaybackParams().SetSpeed(speed).SetPitch(1f);
+            }
+            catch (Java.Lang.Exception ex)
+            {
+                Logger.Debug("speed " + speed + " refused: " + ex.Message);
             }
         }
 
@@ -287,7 +366,7 @@ namespace Seeker.Player
             }
             else if (prepared && RequestFocus())
             {
-                player.Start();
+                StartPlayer();
                 Playback.IsPlaying = true;
             }
             Refresh();
@@ -296,18 +375,8 @@ namespace Seeker.Player
         // skipUnplayable walks straight to the end: otherwise shuffle / repeat-all could loop forever over files that all fail.
         void Advance(int delta, bool skipUnplayable = false)
         {
-            int count = Playback.Queue.Count;
-            int next = Playback.Index + delta;
-            if (delta > 0 && Playback.Shuffle && !skipUnplayable && count > 1)
-            {
-                do { next = random.Next(count); } while (next == Playback.Index);
-            }
-            if (next < 0) { next = 0; }
-            if (next >= count)
-            {
-                if (Playback.Repeat == Playback.RepeatMode.All && !skipUnplayable) { next = 0; }
-                else { Stop(); return; }
-            }
+            int next = ShuffleOrder.Step(Playback.Index, delta, Playback.Queue.Count, Playback.Repeat == Playback.RepeatMode.All && !skipUnplayable);
+            if (next < 0) { Stop(); return; }
             Playback.Index = next;
             StartCurrent();
         }
@@ -359,7 +428,7 @@ namespace Seeker.Player
                     if (pausedByFocusLoss)
                     {
                         pausedByFocusLoss = false;
-                        player.Start();
+                        StartPlayer();
                         Playback.IsPlaying = true;
                         Refresh();
                     }

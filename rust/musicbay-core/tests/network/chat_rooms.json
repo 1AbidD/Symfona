@@ -1,0 +1,308 @@
+{
+  "scenario": "chat_rooms",
+  "username": "user",
+  "password": "pass",
+  "message_timeout": 1500,
+  "disconnect_at_end": true,
+  "auto_acknowledge": true,
+  "listen_port": null,
+  "peer_connect_timeout": 10000,
+  "peer_inactivity_timeout": 15000,
+  "rules": [
+    {
+      "code": 1,
+      "reply": "1d00000001000000010700000057656c636f6d650100007f040000006861736800",
+      "close": false,
+      "peer": null,
+      "peer_sends": null
+    },
+    {
+      "code": 71,
+      "reply": "1e0000000d00000004000000726f6f6d03000000626f6207000000686920f09f8eb51d0000009800000004000000726f6f6d03000000626f62060000007075626c6963350000001000000004000000726f6f6d0300000065766502000000e803000000f2052a010000000a0000000200000001000000020000004944130000001100000004000000726f6f6d030000006576650c0000000f00000004000000726f6f6d2a0000007100000004000000726f6f6d0200000003000000626f6202000000743103000000657665020000007432190000007200000004000000726f6f6d03000000626f62020000007433130000007300000004000000726f6f6d03000000626f624a00000040000000020000000400000070756231040000007075623202000000050000000700000001000000030000006f776e0100000003000000000000000000000001000000030000006f776e",
+      "close": false,
+      "peer": null,
+      "peer_sends": null
+    }
+  ],
+  "peer_rules": [],
+  "peer_on_connect": null,
+  "greet_only": null,
+  "peer_later": null,
+  "distributed_connect_timeout": 10000,
+  "transfer_data": null,
+  "transfer_cut": -1,
+  "remote_token": 0,
+  "transfer_pierce_token": -1,
+  "sharing": false,
+  "receive_offset": -1,
+  "receive_linger": false,
+  "result": "ok",
+  "calls": [],
+  "log": [
+    {
+      "event": "StateChanged",
+      "args": [
+        1,
+        8,
+        "Connecting",
+        null
+      ]
+    },
+    {
+      "event": "StateChanged",
+      "args": [
+        8,
+        2,
+        "Connected to ",
+        null
+      ]
+    },
+    {
+      "event": "Connected",
+      "args": []
+    },
+    {
+      "event": "StateChanged",
+      "args": [
+        2,
+        18,
+        "Logging in",
+        null
+      ]
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "400000000100000004000000757365720400000070617373aa000000200000003633653738306333663332316431333130396337316266383138303534373665971c0000"
+    },
+    {
+      "conn": "server",
+      "dir": "s2c",
+      "hex": "1d00000001000000010700000057656c636f6d650100007f040000006861736800"
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "080000000200000050c30000"
+    },
+    {
+      "event": "ServerInfoReceived",
+      "args": [
+        {
+          "IsSupporter": false,
+          "ParentMinSpeed": null,
+          "ParentSpeedRatio": null,
+          "WishlistInterval": null
+        }
+      ]
+    },
+    {
+      "event": "StateChanged",
+      "args": [
+        18,
+        6,
+        "Logged in",
+        null
+      ]
+    },
+    {
+      "event": "LoggedIn",
+      "args": []
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "080000000200000050c30000"
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "050000008d00000000"
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "080000007e00000000000000"
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "0c0000007f0000000400000075736572"
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "050000006400000000"
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "050000004700000001"
+    },
+    {
+      "conn": "server",
+      "dir": "s2c",
+      "hex": "1e0000000d00000004000000726f6f6d03000000626f6207000000686920f09f8eb51d0000009800000004000000726f6f6d03000000626f62060000007075626c6963350000001000000004000000726f6f6d0300000065766502000000e803000000f2052a010000000a0000000200000001000000020000004944130000001100000004000000726f6f6d030000006576650c0000000f00000004000000726f6f6d2a0000007100000004000000726f6f6d0200000003000000626f6202000000743103000000657665020000007432190000007200000004000000726f6f6d03000000626f62020000007433130000007300000004000000726f6f6d03000000626f624a00000040000000020000000400000070756231040000007075623202000000050000000700000001000000030000006f776e0100000003000000000000000000000001000000030000006f776e"
+    },
+    {
+      "event": "RoomMessageReceived",
+      "args": [
+        {
+          "Message": "hi \uD83C\uDFB5",
+          "RoomName": "room",
+          "Username": "bob"
+        }
+      ]
+    },
+    {
+      "event": "PublicChatMessageReceived",
+      "args": [
+        {
+          "Message": "public",
+          "RoomName": "room",
+          "Username": "bob"
+        }
+      ]
+    },
+    {
+      "event": "RoomJoined",
+      "args": [
+        {
+          "RoomName": "room",
+          "UserData": {
+            "AverageSpeed": 1000,
+            "CountryCode": "ID",
+            "DirectoryCount": 2,
+            "FileCount": 10,
+            "SlotsFree": 1,
+            "Status": 2,
+            "UploadCount": 5000000000,
+            "Username": "eve"
+          },
+          "Username": "eve"
+        }
+      ]
+    },
+    {
+      "event": "RoomLeft",
+      "args": [
+        {
+          "RoomName": "room",
+          "Username": "eve"
+        }
+      ]
+    },
+    {
+      "event": "RoomLeft",
+      "args": [
+        {
+          "RoomName": "room",
+          "Username": "user"
+        }
+      ]
+    },
+    {
+      "event": "RoomTickerListReceived",
+      "args": [
+        {
+          "RoomName": "room",
+          "TickerCount": 2,
+          "Tickers": [
+            {
+              "Message": "t1",
+              "Username": "bob"
+            },
+            {
+              "Message": "t2",
+              "Username": "eve"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "event": "RoomTickerAdded",
+      "args": [
+        {
+          "RoomName": "room",
+          "Ticker": {
+            "Message": "t3",
+            "Username": "bob"
+          }
+        }
+      ]
+    },
+    {
+      "event": "RoomTickerRemoved",
+      "args": [
+        {
+          "RoomName": "room",
+          "Username": "bob"
+        }
+      ]
+    },
+    {
+      "event": "RoomListReceived",
+      "args": [
+        {
+          "ModeratedRoomNameCount": 1,
+          "ModeratedRoomNames": [
+            "own"
+          ],
+          "Owned": [
+            {
+              "Name": "own",
+              "UserCount": 3,
+              "Users": []
+            }
+          ],
+          "OwnedCount": 1,
+          "Private": [],
+          "PrivateCount": 0,
+          "Public": [
+            {
+              "Name": "pub1",
+              "UserCount": 5,
+              "Users": []
+            },
+            {
+              "Name": "pub2",
+              "UserCount": 7,
+              "Users": []
+            }
+          ],
+          "PublicCount": 2
+        }
+      ]
+    },
+    {
+      "event": "StateChanged",
+      "args": [
+        6,
+        32,
+        "test done",
+        null
+      ]
+    },
+    {
+      "conn": "server",
+      "closed_by": "client"
+    },
+    {
+      "event": "StateChanged",
+      "args": [
+        32,
+        1,
+        "test done",
+        null
+      ]
+    },
+    {
+      "event": "Disconnected",
+      "args": [
+        "test done",
+        null
+      ]
+    }
+  ]
+}

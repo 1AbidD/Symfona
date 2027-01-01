@@ -1,0 +1,128 @@
+{
+  "scenario": "reconfigure_when_disconnected",
+  "username": "user",
+  "password": "pass",
+  "message_timeout": 1500,
+  "disconnect_at_end": true,
+  "auto_acknowledge": true,
+  "listen_port": null,
+  "peer_connect_timeout": 10000,
+  "peer_inactivity_timeout": 15000,
+  "rules": [
+    {
+      "code": 1,
+      "reply": "1400000001000000000b000000494e56414c494450415353",
+      "close": false,
+      "peer": null,
+      "peer_sends": null
+    }
+  ],
+  "peer_rules": [],
+  "peer_on_connect": null,
+  "greet_only": null,
+  "peer_later": null,
+  "distributed_connect_timeout": 10000,
+  "transfer_data": null,
+  "transfer_cut": -1,
+  "remote_token": 0,
+  "transfer_pierce_token": -1,
+  "sharing": false,
+  "receive_offset": -1,
+  "receive_linger": false,
+  "result": {
+    "error": "LoginRejectedException",
+    "message": "The server rejected login attempt: INVALIDPASS"
+  },
+  "calls": [
+    {
+      "method": "Reconfigure",
+      "args": [
+        true,
+        null,
+        null,
+        null,
+        null
+      ],
+      "result": {
+        "ok": false
+      }
+    }
+  ],
+  "log": [
+    {
+      "event": "StateChanged",
+      "args": [
+        1,
+        8,
+        "Connecting",
+        null
+      ]
+    },
+    {
+      "event": "StateChanged",
+      "args": [
+        8,
+        2,
+        "Connected to ",
+        null
+      ]
+    },
+    {
+      "event": "Connected",
+      "args": []
+    },
+    {
+      "event": "StateChanged",
+      "args": [
+        2,
+        18,
+        "Logging in",
+        null
+      ]
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "400000000100000004000000757365720400000070617373aa000000200000003633653738306333663332316431333130396337316266383138303534373665971c0000"
+    },
+    {
+      "conn": "server",
+      "dir": "s2c",
+      "hex": "1400000001000000000b000000494e56414c494450415353"
+    },
+    {
+      "conn": "server",
+      "dir": "c2s",
+      "hex": "080000000200000050c30000"
+    },
+    {
+      "event": "StateChanged",
+      "args": [
+        18,
+        32,
+        "The server rejected login attempt: INVALIDPASS",
+        "LoginRejectedException"
+      ]
+    },
+    {
+      "event": "StateChanged",
+      "args": [
+        32,
+        1,
+        "The server rejected login attempt: INVALIDPASS",
+        "LoginRejectedException"
+      ]
+    },
+    {
+      "event": "Disconnected",
+      "args": [
+        "The server rejected login attempt: INVALIDPASS",
+        "LoginRejectedException"
+      ]
+    },
+    {
+      "conn": "server",
+      "closed_by": "client"
+    }
+  ]
+}

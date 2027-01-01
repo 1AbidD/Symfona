@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="transfers_sort">Sort</string>
+    <string name="transfers_sort_newest">Newest first</string>
+    <string name="transfers_sort_oldest">Oldest first</string>
+    <string name="transfers_sort_az">Name A–Z</string>
+    <string name="transfers_sort_za">Name Z–A</string>
+</resources>

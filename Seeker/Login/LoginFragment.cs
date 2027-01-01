@@ -152,6 +152,7 @@ namespace Seeker
         public override void OnResume()
         {
             base.OnResume();
+            Seeker.Player.Appearance.ApplyBackground(rootView);
 
             SeekerState.SoulseekClient.StateChanged += SoulseekClient_StateChanged;
             UpdateConnectionStatus(SeekerState.SoulseekClient.State);

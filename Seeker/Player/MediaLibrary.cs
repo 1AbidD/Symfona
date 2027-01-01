@@ -1,5 +1,7 @@
 /*
  * Copyright (c) 2026 Arsen
+ * Copyright (c) 2026 MusicBay contributors
+ * Modified: reads the date each song was added, for sorting the library
  *
  * This file is part of MusicBay
  *
@@ -143,7 +145,7 @@ namespace Seeker.Player
         public static List<Song> Query(Context context, string selection, string order, int limit = int.MaxValue, bool allFolders = false)
         {
             var result = new List<Song>();
-            var projection = new[] { "_id", "title", "artist", "album", "duration", "album_id", "_data", "track" };
+            var projection = new[] { "_id", "title", "artist", "album", "duration", "album_id", "_data", "track", "date_added" };
             using var cursor = context.ContentResolver.Query(MediaStore.Audio.Media.ExternalContentUri, projection, selection, null, order);
             if (cursor == null) { return result; }
             string unknownArtist = context.GetString(Resource.String.unknown_artist);
@@ -163,6 +165,7 @@ namespace Seeker.Player
                     AlbumId = cursor.GetLong(5),
                     Folder = folder,
                     Track = cursor.GetInt(7),
+                    DateAdded = cursor.GetLong(8),
                 });
             }
             return result;

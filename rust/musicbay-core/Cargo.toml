@@ -1,0 +1,25 @@
+[package]
+name = "musicbay-core"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-only"
+description = "Core logic of MusicBay, ported from C#, called from the Android app through a C ABI."
+publish = false
+
+[lib]
+name = "musicbay_core"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+indexmap = "2"
+flate2 = "1"
+md-5 = "0.10"
+rmp-serde = "1"
+serde = { version = "1", features = ["derive"] }
+# already in the tree through tokio; "all" for TCP_USER_TIMEOUT
+socket2 = { version = "0.6", features = ["all"] }
+tokio = { version = "1", features = ["rt-multi-thread", "net", "io-util", "sync", "time", "macros"] }
+unicode-properties = { version = "0.1", default-features = false, features = ["general-category"] }
+
+[dev-dependencies]
+serde_json = "1"

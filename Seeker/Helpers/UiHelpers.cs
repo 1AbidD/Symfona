@@ -955,6 +955,7 @@ namespace Seeker
             {
                 a.SetTheme(ThemeHelper.ToDayThemeProper(PreferencesState.DayModeVariant));
             }
+            Seeker.Player.Appearance.ApplyAccent(a);
         }
 
         public static View GetViewForSnackbar()

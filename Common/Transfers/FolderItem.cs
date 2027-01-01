@@ -345,7 +345,7 @@ namespace Seeker
         {
             lock (TransferItems)
             {
-                TransferItems.Add(ti);
+                TransferSorting.InsertSorted(TransferItems, ti, TransferSorting.ForItems(global::Common.PreferencesState.TransferViewSort));
             }
         }
     }

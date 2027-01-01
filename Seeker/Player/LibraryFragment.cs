@@ -1,5 +1,7 @@
 /*
  * Copyright (c) 2026 Arsen
+ * Copyright (c) 2026 MusicBay contributors
+ * Modified: a remembered sort per section, and playlist covers in the list
  *
  * This file is part of MusicBay
  *
@@ -49,13 +51,18 @@ namespace Seeker.Player
 
         enum Section { Songs, Albums, Artists, Playlists }
 
+        // the lists arrive A–Z, so NameAz keeps them as they are; playlists default to Oldest, their creation order
+        enum LibrarySort { NameAz, NameZa, Newest, Oldest }
+        static readonly int[] SortLabels = { Resource.String.transfers_sort_az, Resource.String.transfers_sort_za, Resource.String.transfers_sort_newest, Resource.String.transfers_sort_oldest };
+        const string SortKeyPrefix = "library_sort_";
+
         /// <summary>Set before switching to this tab to open it on Playlists.</summary>
         public static bool OpenOnPlaylists;
 
         RecyclerView list;
         TextView message, count;
         Button messageAction;
-        ImageButton action, clearSearch;
+        ImageButton action, clearSearch, sortButton;
         EditText search;
         RadioGroup sections;
         Action onMessageAction;
@@ -82,6 +89,8 @@ namespace Seeker.Player
             action = view.FindViewById<ImageButton>(Resource.Id.library_action);
             action.Click += (s, e) => { if (section == Section.Playlists) { NewPlaylist(); } else { ShuffleAll(); } };
             view.FindViewById(Resource.Id.library_folders).Click += (s, e) => ShowFolders();
+            sortButton = view.FindViewById<ImageButton>(Resource.Id.library_sort);
+            sortButton.Click += (s, e) => ShowSortPicker();
 
             search = view.FindViewById<EditText>(Resource.Id.library_search);
             clearSearch = view.FindViewById<ImageButton>(Resource.Id.library_search_clear);
@@ -207,14 +216,15 @@ namespace Seeker.Player
             string query = Query;
             bool Matches(params string[] fields) => query.Length == 0 || fields.Any(f => MediaLibrary.SearchKey(f).Contains(query));
 
-            songs = allSongs.Where(s => Matches(s.Title, s.Artist, s.Album)).ToList();
+            var sort = SortOf(section);
+            songs = Sorted(allSongs.Where(s => Matches(s.Title, s.Artist, s.Album)).ToList(), sort, s => s.DateAdded);
             var scroll = keepScroll ? list.GetLayoutManager()?.OnSaveInstanceState() : null;
             string countText;
             int shown;
             switch (section)
             {
                 case Section.Albums:
-                    var albums = allAlbums.Where(a => Matches(a.Title, a.Artist)).ToList();
+                    var albums = Sorted(allAlbums.Where(a => Matches(a.Title, a.Artist)).ToList(), sort, a => a.Songs.Max(s => s.DateAdded));
                     UseGrid();
                     list.SetAdapter(new CoverCardAdapter(albums.Count, i => albums[i].Title, i => albums[i].Artist,
                         (art, i) => ArtLoader.LoadAlbum(art, albums[i], AlbumArtDp),
@@ -223,7 +233,7 @@ namespace Seeker.Player
                     countText = Resources.GetQuantityString(Resource.Plurals.album_count, shown, shown);
                     break;
                 case Section.Artists:
-                    var artists = allArtists.Where(a => Matches(a.Name)).ToList();
+                    var artists = Sorted(allArtists.Where(a => Matches(a.Name)).ToList(), sort, a => a.Songs.Max(s => s.DateAdded));
                     UseRows();
                     list.SetAdapter(new CollectionAdapter(artists.Count, i => artists[i].Name,
                         i => Resources.GetQuantityString(Resource.Plurals.song_count, artists[i].Songs.Count, artists[i].Songs.Count),
@@ -234,12 +244,13 @@ namespace Seeker.Player
                     countText = Resources.GetQuantityString(Resource.Plurals.artist_count, shown, shown);
                     break;
                 case Section.Playlists:
-                    var playlists = Playlists.All(Context).Where(p => Matches(p.Name)).ToList();
+                    var playlists = Sorted(Playlists.All(Context).Where(p => Matches(p.Name)).OrderBy(p => p.Name, StringComparer.CurrentCultureIgnoreCase).ToList(),
+                        sort, p => p.Id); // a playlist's id is the time it was made
                     UseRows();
                     list.SetAdapter(new CollectionAdapter(playlists.Count, i => playlists[i].Name,
                         i => Resources.GetQuantityString(Resource.Plurals.song_count, playlists[i].SongIds.Count, playlists[i].SongIds.Count),
                         Resource.Drawable.ic_queue_music_24,
-                        i => Open(playlists[i])));
+                        i => Open(playlists[i]), cover: (art, i) => ArtLoader.LoadPlaylist(art, playlists[i], ArtistArtDp)));
                     shown = playlists.Count;
                     countText = Resources.GetQuantityString(Resource.Plurals.playlist_count, shown, shown);
                     break;
@@ -259,6 +270,35 @@ namespace Seeker.Player
             else if (section == Section.Playlists) { Show(GetString(Resource.String.playlists_empty), GetString(Resource.String.playlist_new), NewPlaylist); }
             else if (MediaLibrary.HiddenFolders(Context).Count > 0) { Show(GetString(Resource.String.library_all_hidden), GetString(Resource.String.library_folders_action), ShowFolders); }
             else { Show(GetString(Resource.String.library_empty), null, null); }
+        }
+
+        ISharedPreferences Prefs() => Context.GetSharedPreferences(PrefsName, FileCreationMode.Private);
+
+        LibrarySort SortOf(Section s) =>
+            (LibrarySort)Prefs().GetInt(SortKeyPrefix + s, (int)(s == Section.Playlists ? LibrarySort.Oldest : LibrarySort.NameAz));
+
+        /// <param name="byName">The items A–Z.</param>
+        static List<T> Sorted<T>(List<T> byName, LibrarySort sort, Func<T, long> added) => sort switch
+        {
+            LibrarySort.NameZa => Enumerable.Reverse(byName).ToList(),
+            LibrarySort.Newest => byName.OrderByDescending(added).ToList(),
+            LibrarySort.Oldest => byName.OrderBy(added).ToList(),
+            _ => byName,
+        };
+
+        void ShowSortPicker()
+        {
+            var shownSection = section;
+            new MaterialAlertDialogBuilder(RequireContext())
+                .SetTitle(Resource.String.transfers_sort)
+                .SetSingleChoiceItems(SortLabels.Select(id => GetString(id)).ToArray(), (int)SortOf(shownSection), (s, e) =>
+                {
+                    (s as IDialogInterface)?.Dismiss();
+                    Prefs().Edit().PutInt(SortKeyPrefix + shownSection, e.Which).Apply();
+                    Render(false);
+                    list.ScrollToPosition(0);
+                })
+                .Show();
         }
 
         void UseRows()
@@ -287,6 +327,7 @@ namespace Seeker.Player
             list.Visibility = ViewStates.Visible;
             count.Text = countText;
             action.Visibility = ViewStates.Visible;
+            sortButton.Visibility = ViewStates.Visible;
         }
 
         void Show(string text, string actionText, Action onAction)
@@ -294,6 +335,7 @@ namespace Seeker.Player
             list.Visibility = ViewStates.Gone;
             count.Text = "";
             action.Visibility = ViewStates.Invisible;
+            sortButton.Visibility = ViewStates.Gone;
             message.Text = text;
             message.Visibility = ViewStates.Visible;
             messageAction.Visibility = actionText == null ? ViewStates.Gone : ViewStates.Visible;
@@ -394,10 +436,14 @@ namespace Seeker.Player
             readonly int icon;
             readonly Action<int> onClick;
             readonly Func<int, Song> artOf;
+            readonly Func<ImageView, int, bool> cover;
 
-            public CollectionAdapter(int itemCount, Func<int, string> name, Func<int, string> detail, int icon, Action<int> onClick, Func<int, Song> artOf = null)
+            /// <param name="cover">Loads a row's own picture, returning false when it has none and shows the icon.</param>
+            public CollectionAdapter(int itemCount, Func<int, string> name, Func<int, string> detail, int icon, Action<int> onClick, Func<int, Song> artOf = null,
+                Func<ImageView, int, bool> cover = null)
             {
                 this.artOf = artOf;
+                this.cover = cover;
                 this.itemCount = itemCount;
                 this.name = name;
                 this.detail = detail;
@@ -428,6 +474,9 @@ namespace Seeker.Player
                     ArtLoader.Load(holder.Art, artOf(position), ArtistArtDp);
                     return;
                 }
+                if (cover != null && cover(holder.Art, position)) { return; }
+                holder.Art.Tag = null; // a cover still loading for a recycled row must not land here
+                holder.Art.SetScaleType(ImageView.ScaleType.FitCenter);
                 holder.Art.SetImageResource(icon);
                 holder.Art.SetColorFilter(new Android.Graphics.Color(PlayerFormat.ThemeColor(context, Resource.Attribute.cellTextColorSubdued)));
                 int pad = (int)(14 * context.Resources.DisplayMetrics.Density);

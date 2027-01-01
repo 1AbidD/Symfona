@@ -1,5 +1,7 @@
 /*
  * Copyright (c) 2026 Arsen
+ * Copyright (c) 2026 MusicBay contributors
+ * Modified: a refusal by YouTube or a lost connection ends the batch
  *
  * This file is part of MusicBay
  *
@@ -141,6 +143,15 @@ namespace Seeker.Player
                 {
                     failed++;
                     Logger.Debug("stream download failed for " + song.Title + ": " + ex.Message);
+                    if (PlayerService.StreamsDown(ex) != 0)
+                    {
+                        lock (gate)
+                        {
+                            failed += queue.Count;
+                            done += queue.Count;
+                            queue.Clear();
+                        }
+                    }
                 }
                 lock (gate) { done++; }
                 Raise();

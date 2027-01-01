@@ -1,5 +1,7 @@
 /*
  * Copyright (c) 2026 Arsen
+ * Copyright (c) 2026 MusicBay contributors
+ * Modified: the playlist cover: a song's cover, an image the user picks, or none
  *
  * This file is part of MusicBay
  *
@@ -26,6 +28,7 @@ using AndroidX.RecyclerView.Widget;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 
 namespace Seeker.Player
 {
@@ -37,11 +40,15 @@ namespace Seeker.Player
         public const string ExtraId = "playlist_id";
         const int MenuRename = 1;
         const int MenuDelete = 2;
+        const int MenuSpeed = 3;
+        const int MenuCover = 4;
+        const int PickCoverRequest = 7311;
 
         Playlist playlist;
         List<Song> songs = new List<Song>();
         RecyclerView list;
         TextView name, detail, empty;
+        ImageView cover;
         View playButton, shuffleButton;
 
         protected override void OnCreate(Bundle savedInstanceState)
@@ -54,6 +61,7 @@ namespace Seeker.Player
             name = FindViewById<TextView>(Resource.Id.playlist_name);
             detail = FindViewById<TextView>(Resource.Id.playlist_detail);
             empty = FindViewById<TextView>(Resource.Id.playlist_empty);
+            cover = FindViewById<ImageView>(Resource.Id.playlist_cover);
             list = FindViewById<RecyclerView>(Resource.Id.playlist_list);
             list.SetLayoutManager(new LinearLayoutManager(this));
             list.AddItemDecoration(new InsetDivider(this));
@@ -80,6 +88,7 @@ namespace Seeker.Player
         void RefreshHeader()
         {
             name.Text = playlist.Name;
+            cover.Visibility = ArtLoader.LoadPlaylist(cover, playlist, 240) ? ViewStates.Visible : ViewStates.Gone;
             long totalMs = songs.Sum(s => s.DurationMs);
             detail.Text = Resources.GetQuantityString(Resource.Plurals.song_count, songs.Count, songs.Count) + " · " + PlayerFormat.Duration(totalMs);
             bool hasSongs = songs.Count > 0;
@@ -90,7 +99,7 @@ namespace Seeker.Player
 
         void PlayFrom(int position)
         {
-            Playback.Play(this, new List<Song>(songs), position);
+            Playback.Play(this, new List<Song>(songs), position, playlist.Id);
             StartActivity(new Intent(this, typeof(NowPlayingActivity)));
         }
 
@@ -107,9 +116,20 @@ namespace Seeker.Player
             var popup = new PopupMenu(this, anchor);
             popup.Menu.Add(0, MenuRename, 0, Resource.String.playlist_rename);
             popup.Menu.Add(0, MenuDelete, 1, Resource.String.playlist_delete);
+            popup.Menu.Add(0, MenuSpeed, 2, GetString(Resource.String.speed_playlist) + " (" + PlaybackSpeed.Label(PlaybackSpeed.ForPlaylist(this, playlist.Id)) + ")");
+            popup.Menu.Add(0, MenuCover, 3, Resource.String.playlist_cover);
             popup.MenuItemClick += (s, e) =>
             {
-                if (e.Item.ItemId == MenuRename)
+                if (e.Item.ItemId == MenuCover)
+                {
+                    ShowCoverChoices();
+                }
+                else if (e.Item.ItemId == MenuSpeed)
+                {
+                    PlaybackSpeed.Pick(this, Resource.String.speed_playlist, PlaybackSpeed.ForPlaylist(this, playlist.Id),
+                        speed => PlaybackSpeed.SetForPlaylist(this, playlist.Id, speed));
+                }
+                else if (e.Item.ItemId == MenuRename)
                 {
                     SongActions.PromptName(this, Resource.String.playlist_rename, playlist.Name, newName =>
                     {
@@ -127,6 +147,55 @@ namespace Seeker.Player
                 }
             };
             popup.Show();
+        }
+
+        void ShowCoverChoices()
+        {
+            var choices = new List<(int Label, Action Run)>();
+            if (songs.Count > 0) { choices.Add((Resource.String.playlist_cover_song, PickSongCover)); }
+            choices.Add((Resource.String.playlist_cover_image, () => Appearance.Pick(this, PickCoverRequest)));
+            if (Playlists.HasCover(this, playlist))
+            {
+                choices.Add((Resource.String.playlist_cover_remove, () => { Playlists.SetCoverSong(this, playlist, 0); RefreshHeader(); }));
+            }
+            new Google.Android.Material.Dialog.MaterialAlertDialogBuilder(this)
+                .SetTitle(Resource.String.playlist_cover)
+                .SetItems(choices.Select(c => GetString(c.Label)).ToArray(), (s, e) => choices[e.Which].Run())
+                .Show();
+        }
+
+        void PickSongCover()
+        {
+            var labels = songs.Select(s => s.Title + " · " + s.Artist).ToArray();
+            int current = songs.FindIndex(s => s.Id == playlist.CoverSongId);
+            new Google.Android.Material.Dialog.MaterialAlertDialogBuilder(this)
+                .SetTitle(Resource.String.playlist_cover_song)
+                .SetSingleChoiceItems(labels, current, (s, e) =>
+                {
+                    (s as IDialogInterface)?.Dismiss();
+                    Playlists.SetCoverSong(this, playlist, songs[e.Which].Id);
+                    RefreshHeader();
+                })
+                .Show();
+        }
+
+        protected override void OnActivityResult(int requestCode, Result resultCode, Intent data)
+        {
+            base.OnActivityResult(requestCode, resultCode, data);
+            if (requestCode != PickCoverRequest || resultCode != Result.Ok || data?.Data == null || playlist == null) { return; }
+            var uri = data.Data;
+            var context = ApplicationContext;
+            string path = Playlists.CoverPath(context, playlist);
+            Task.Run(() =>
+            {
+                bool saved = Appearance.Import(context, uri, path);
+                RunOnUiThread(() =>
+                {
+                    if (saved) { Playlists.UsePickedCover(context, playlist); }
+                    else { Toast.MakeText(context, Resource.String.appearance_image_failed, ToastLength.Long).Show(); }
+                    if (!IsDestroyed) { RefreshHeader(); }
+                });
+            });
         }
 
         class Reorder : ItemTouchHelper.SimpleCallback
