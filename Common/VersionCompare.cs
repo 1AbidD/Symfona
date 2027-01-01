@@ -1,3 +1,5 @@
+// Copyright (c) 2027 Symfona contributors
+// Modified: can use the Rust core
 using System;
 
 namespace Common

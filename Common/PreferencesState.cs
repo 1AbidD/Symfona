@@ -1,3 +1,5 @@
+// Copyright (c) 2027 Symfona contributors
+// Modified: Downloads sort setting
 using Common.Messages;
 using Seeker;
 using Seeker.Helpers;

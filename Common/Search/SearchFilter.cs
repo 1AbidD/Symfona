@@ -1,3 +1,5 @@
+// Copyright (c) 2027 Symfona contributors
+// Modified: can use the Rust core
 using Seeker.Extensions.SearchResponseExtensions;
 using Soulseek;
 using System;

@@ -1,5 +1,7 @@
 /*
  * Copyright (c) 2026 Arsen
+ * Copyright (c) 2027 Symfona contributors
+ * Modified: the app is now Symfona
  *
  * This file is part of MusicBay
  *
@@ -37,7 +39,7 @@ namespace Seeker.Player
     /// A capsule of frosted glass over a live view: blur and saturation on Android 12+, plus a lens at the rim on Android 13+.
     /// Older phones get a nearly opaque capsule, since they cannot blur a live view.
     /// </summary>
-    [Register("app.musicbay.GlassLayout")]
+    [Register("app.symfona.GlassLayout")]
     public class GlassLayout : FrameLayout, ViewTreeObserver.IOnPreDrawListener
     {
         const float BlurDp = 12f;
@@ -391,7 +393,7 @@ half4 main(float2 xy) {
     }
 
     /// <summary>The tabs inside the glass capsule, with a highlight that slides to the selected one.</summary>
-    [Register("app.musicbay.GlassTabBar")]
+    [Register("app.symfona.GlassTabBar")]
     public class GlassTabBar : FrameLayout
     {
         const int BrowsePage = 3; // Browse and streaming mode have no tab of their own and sit under Search

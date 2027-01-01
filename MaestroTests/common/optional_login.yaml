@@ -1,4 +1,4 @@
-appId: app.musicbay
+appId: app.symfona
 ---
 - tapOn:
     id: etUsername

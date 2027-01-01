@@ -1,4 +1,6 @@
-﻿using Seeker;
+﻿// Copyright (c) 2027 Symfona contributors
+// Modified: can use the Rust core
+using Seeker;
 using Soulseek;
 using System;
 using System.Collections.Generic;

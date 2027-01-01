@@ -1,6 +1,6 @@
 # MusicBay: notes for AI agents
 
-Android music player plus Soulseek client, in C# on .NET 10 (`net10.0-android36.0`, min SDK 23) with XML views and Material 3. A fork of Seeker, rebranded, package `app.musicbay`. There are no ViewModels or DI: state lives in statics such as `SeekerState`, and C# namespaces still say `Seeker`.
+Android music player plus Soulseek client, in C# on .NET 10 (`net10.0-android36.0`, min SDK 23) with XML views and Material 3. A fork of Seeker, rebranded, package `app.symfona`. There are no ViewModels or DI: state lives in statics such as `SeekerState`, and C# namespaces still say `Seeker`.
 
 Follow [CONTRIBUTING.md](CONTRIBUTING.md) for branches, PRs, and licensing. Never add AI attribution to commits or PRs. Never change the version, create tags, or publish releases.
 
@@ -32,7 +32,7 @@ Everything MusicBay added is in `Seeker/Player/`. The rest is mostly Seeker's So
 | `SongListActivity.cs`, `PlaylistActivity.cs` | Album or artist page, playlist page |
 | `NowPlayingActivity.cs`, `MiniPlayer.cs`, `SoundActivity.cs` | Player screen, mini player, output and EQ screen |
 | `AppUpdater.cs` | Update prompt |
-| `StreamDownloads.cs` | Downloads streamed songs: TagLibSharp writes the tags and cover, MediaStore saves them to `Music/MusicBay/<Artist> - <Album>/` so each album is one folder |
+| `StreamDownloads.cs` | Downloads streamed songs: TagLibSharp writes the tags and cover, MediaStore saves them to `Music/Symfona/<Artist> - <Album>/` so each album is one folder |
 | `Walkthrough.cs` | First-run tour, only on a fresh install (first install time equals last update time) |
 | `StreamFragment.cs` | Streaming mode (picked in the Search source chooser, no tab): YouTube Music search. Pages come from `Common/YtMusic.cs`; `PlayerService.OpenStream` finds the audio with YoutubeExplode |
 
@@ -46,7 +46,7 @@ The Account panel, the Soulseek login and the Home screen host are in `Seeker/Lo
 - **Blur needs Android 12, the lens effect Android 13.** Older phones get a nearly opaque capsule, so keep that fallback.
 - **The toolbar is hidden on Home, Library and streaming mode** (`OnPagerPageSelected` in `MainActivity`). Top-bar actions for those screens belong in the Account panel, through `HandleAccountAction`.
 - **Only the `*_Modern` themes are in use.** Theme choice was removed: users pick light, dark, or system. Colors come from `mb_*` tokens in `Resources/values/colors.xml`: neutrals plus one accent. The theme attribute `mainPurple` is that accent, despite the name. Test both themes.
-- **The Soulseek client ID in `Seeker/SeekerApplication.cs` must stay unique to MusicBay,** as `LICENSE` requires. Do not set it back to Seeker's.
+- **The Soulseek client ID in `Seeker/SeekerApplication.cs` must stay unique to Symfona,** as `LICENSE` requires. Do not set it back to Seeker's or MusicBay's.
 - **An album is one music folder,** not a tag value.
 - **Bit-perfect is limited to USB DACs on Android 14+ and files up to 16-bit.** It refuses anything else rather than claiming it. Do not widen this without testing on a real DAC.
 - **Streamed songs are `Song`s with `StreamId` set and a negative `Id`.** They never reach MediaStore code: no recents, no playlists, no bit-perfect. `YtMusic` sends a desktop User-Agent on purpose: Android's default gets a layout without durations.

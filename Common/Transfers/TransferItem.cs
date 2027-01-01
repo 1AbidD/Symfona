@@ -1,4 +1,6 @@
-﻿using Seeker.Transfers;
+﻿// Copyright (c) 2027 Symfona contributors
+// Modified: sorting support
+using Seeker.Transfers;
 using Soulseek;
 using System;
 using System.Linq;

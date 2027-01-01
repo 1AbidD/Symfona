@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (c) 2027 Symfona contributors -->
 <!-- User-chosen look (Seeker/Player/Appearance.cs). Accent colours here are for light mode, values-night has the dark ones.
      UnitTestCommon/AccentContrastTests checks every swatch against both themes' pages. -->
 <resources>

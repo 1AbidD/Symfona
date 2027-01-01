@@ -1,3 +1,5 @@
+// Copyright (c) 2027 Symfona contributors
+// Modified: appearance settings
 using AndroidX.AppCompat.App;
 using Common;
 using Seeker.Helpers;

@@ -13,7 +13,7 @@ namespace Seeker.Settings.Rows
 {
     public sealed class AboutBottomSheet : BottomSheetDialogFragment
     {
-        private const string SourceUrl = "https://github.com/1AbidD/MusicBay-in-Rust";
+        private const string SourceUrl = "https://github.com/1AbidD/Symfona";
 
         private readonly struct AboutLink
         {

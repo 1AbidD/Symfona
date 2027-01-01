@@ -1,3 +1,5 @@
+# Copyright (c) 2027 Symfona contributors
+# Modified: builds and names Symfona releases
 # Builds universal + per-ABI IzzySoft APKs and stages them in .\release-apks\
 # for upload to the GitHub Release.
 #
@@ -24,7 +26,7 @@ if ([string]::IsNullOrWhiteSpace($Version)) {
     throw "Version is required."
 }
 
-$pkg     = "app.musicbay"
+$pkg     = "app.symfona"
 $csproj  = "./Seeker/Seeker.csproj"
 $config  = "Release IzzySoft"
 $tfm     = (dotnet msbuild $csproj -getProperty:TargetFramework -v:q).Trim()

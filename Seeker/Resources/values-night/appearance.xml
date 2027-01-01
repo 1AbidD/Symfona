@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (c) 2027 Symfona contributors -->
 <!-- Dark-mode swatches for values/appearance.xml; the inverse is the light one, for the light snackbar. -->
 <resources>
     <color name="mb_accent_blue">#0A84FF</color>

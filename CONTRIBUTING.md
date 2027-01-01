@@ -73,7 +73,7 @@ dotnet build Seeker/Seeker.csproj -c "Debug Mock" -f net10.0-android36.0 -p:Andr
 dotnet build Seeker/Seeker.csproj -c "Debug Mock" -f net10.0-android36.0 -p:AndroidKeyStore=false -p:EmbedAssembliesIntoApk=true -t:SignAndroidPackage
 ```
 
-Hasilnya ada di `Seeker/bin/Debug Mock/net10.0-android36.0/app.musicbay-Signed.apk`. Kalau MusicBay rilis sudah terpasang, uninstall dulu karena kuncinya berbeda.
+Hasilnya ada di `Seeker/bin/Debug Mock/net10.0-android36.0/app.symfona-Signed.apk`. Kalau MusicBay rilis sudah terpasang, uninstall dulu karena kuncinya berbeda.
 
 Jalankan unit test yang sama dengan CI:
 

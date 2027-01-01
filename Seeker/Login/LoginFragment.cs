@@ -2,6 +2,8 @@
  * Copyright 2021 Seeker
  * Copyright (c) 2026 Arsen
  * Modified: Home shows the music section above the Soulseek account section
+ * Copyright (c) 2027 Symfona contributors
+ * Modified: applies the chosen accent color
  *
  * This file is part of Seeker
  *

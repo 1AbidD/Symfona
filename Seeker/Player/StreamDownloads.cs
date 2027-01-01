@@ -40,7 +40,7 @@ using System.Threading.Tasks;
 namespace Seeker.Player
 {
     /// <summary>
-    /// Saves streamed songs as tagged audio files in Music/MusicBay/&lt;Artist&gt; - &lt;Album&gt;, one folder per album,
+    /// Saves streamed songs as tagged audio files in Music/Symfona/&lt;Artist&gt; - &lt;Album&gt;, one folder per album,
     /// so the library shows them as albums. One song at a time, with progress in a notification.
     /// </summary>
     internal static class StreamDownloads
@@ -49,7 +49,7 @@ namespace Seeker.Player
         const int NotificationId = 113;
         const string PrefsName = "musicbay_stream";
         const string WarnedKey = "download_warned";
-        const string Root = "MusicBay";
+        const string Root = "Symfona";
 
         static readonly object gate = new object();
         static readonly Queue<Song> queue = new Queue<Song>();

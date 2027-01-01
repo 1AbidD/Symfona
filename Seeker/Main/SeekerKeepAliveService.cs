@@ -1,5 +1,7 @@
 // Copyright (c) 2026 Arsen
 // Modified: renamed the service for the MusicBay package
+// Copyright (c) 2027 Symfona contributors
+// Modified: the app is now Symfona
 
 using Android.App;
 using Android.Content;
@@ -19,7 +21,7 @@ using System.Text;
 namespace Seeker
 {
     //Services are natural singletons. There will be 0 or 1 instance of your service at any given time.
-    [Service(Name = "app.musicbay.SeekerKeepAliveService", ForegroundServiceType = Android.Content.PM.ForegroundService.TypeDataSync | Android.Content.PM.ForegroundService.TypeSpecialUse)]
+    [Service(Name = "app.symfona.SeekerKeepAliveService", ForegroundServiceType = Android.Content.PM.ForegroundService.TypeDataSync | Android.Content.PM.ForegroundService.TypeSpecialUse)]
     [MetaData(Constants.AndroidForegroundSpecialUseMetadata, Value = Constants.AndroidForegroundSpecialUseDescription)]
     public class SeekerKeepAliveService : Service
     {

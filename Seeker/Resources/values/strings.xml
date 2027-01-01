@@ -1,5 +1,6 @@
+<!-- Copyright (c) 2027 Symfona contributors. Modified: the app is now Symfona -->
 <resources>
-    <string name="app_name">MusicBay</string>
+    <string name="app_name">Symfona</string>
     <string name="com.google.firebase.crashlytics.mapping_file_id">1.0</string>
 
     <string name="home_tab">Home</string>
@@ -32,9 +33,9 @@
     <string name="wishlist_search">Wishlist search</string>
 
     <string name="no_account">Don\'t have an account?  Simply enter a unique username and one will be created for you.</string>
-    <string name="keep_alive_service_subtitle">Allows MusicBay respond to search requests (share), receive chat messages, and run wishlist searches while in background</string> 
+    <string name="keep_alive_service_subtitle">Allows Symfona respond to search requests (share), receive chat messages, and run wishlist searches while in background</string> 
 		
-    <string name="privileges_more_info">Privileges help support the Soulseek Network and the central server this app depends on.\n\nThey also let you skip ahead of non-privileged users in download queues.\n\nNote: donations do not go to the creator of this unofficial Android client (MusicBay, based on Seeker by jackBonadies). I do not currently accept donations.</string>
+    <string name="privileges_more_info">Privileges help support the Soulseek Network and the central server this app depends on.\n\nThey also let you skip ahead of non-privileged users in download queues.\n\nNote: donations do not go to the creator of this unofficial Android client (Symfona, based on Seeker by jackBonadies). I do not currently accept donations.</string>
 
     <string name="no_messages">No messages</string>
     <string name="no_messages_subtitle">Messages from users will appear here</string>
@@ -130,7 +131,7 @@
     <string name="search_here">Search here</string>
 
     <string name="seeker_needs_dl_dir">Choose download location</string>
-    <string name="seeker_needs_dl_dir_content">Select a folder where MusicBay will save downloaded files</string>
+    <string name="seeker_needs_dl_dir_content">Select a folder where Symfona will save downloaded files</string>
     <string name="seeker_needs_dl_dir_error">A download folder is required to save files</string>
     <string name="seeker_needs_dl_dir_choose_settings">Please set a download directory in Settings.</string>
     <string name="seeker_cannot_access_files">Cannot access filesystem.  You must select a download directory, either in the login page or in settings.</string>
@@ -224,7 +225,7 @@
     <string name="restore_default_settings">Restore default settings</string>
     <string name="restore_default_settings_body">This will reset all settings to their defaults. This can\'t be undone.</string>
     <string name="restore_defaults_subtitle">Resets every setting to factory state</string>
-    <string name="force_filesystem_subtitle">Android\'s standard folder permissions don\'t always persist. If MusicBay keeps re-prompting for Download or Shared Folder access, this will grant persisted full-storage access via system settings.\n\nThe Play Store version cannot request this permission — requires F-droid (IzzyOnDroid) or GitHub release version.</string>
+    <string name="force_filesystem_subtitle">Android\'s standard folder permissions don\'t always persist. If Symfona keeps re-prompting for Download or Shared Folder access, this will grant persisted full-storage access via system settings.\n\nThe Play Store version cannot request this permission — requires F-droid (IzzyOnDroid) or GitHub release version.</string>
     <string name="get_fdroid_build">Get F-Droid (IzzyOnDroid) build</string>
     <string name="get_github_build">Get GitHub release build</string>
 
@@ -237,7 +238,7 @@
     <string name="success_set_pic">Successfully set picture</string>
     <string name="error_no_file_manager_image">ERROR - No file manager installed that is capable of choosing an image. Please install one.</string>
     <string name="error_no_file_manager_dir">ERROR - No file manager installed that is capable of choosing a directory. Please install one.</string>
-    <string name="error_no_file_manager_dir_manage_storage">ERROR - No file manager installed that is capable of choosing a directory. Please install one. If your device does not implement OPEN_DOCUMENT_TREE intent, please install MusicBay from Fdroid (IzzyOnDroid Repo) which has the Manage External Storage permission.</string>
+    <string name="error_no_file_manager_dir_manage_storage">ERROR - No file manager installed that is capable of choosing a directory. Please install one. If your device does not implement OPEN_DOCUMENT_TREE intent, please install Symfona from Fdroid (IzzyOnDroid Repo) which has the Manage External Storage permission.</string>
     <string name="error_image_doesnt_exist">Image does not exist</string>
     <string name="error_image_too_large">Image is too large. Please choose a smaller image. ( &lt; 5MB).</string>
 
@@ -558,8 +559,8 @@
     <!--Notification-->
     <string name="download_in_progress">Downloads in progress</string>
     <string name="transfers_in_progress">Transfers in progress...</string>
-    <string name="seeker_running">MusicBay is running</string>
-    <string name="seeker_running_content">MusicBay is currently running in background</string>
+    <string name="seeker_running">Symfona is running</string>
+    <string name="seeker_running_content">Symfona is currently running in background</string>
 
     <!--Privileges-->
     <string name="yes">Yes</string>
@@ -637,7 +638,8 @@
     <string name="current_folder_only">Current folder only</string>
     <string name="must_be_logged_in_to_give_privileges">Must be logged in to give privileges</string>
 
-    <string name="about_body">MusicBay is a free and open source music player and Soulseek client for Android, based on Seeker by jackBonadies (GPL-3.0). This is a modified version of Seeker and of the Soulseek.NET library. It is not an official release of either, and is not maintained by, endorsed by, or affiliated with those projects or their authors. It will never have ads or paid features.</string>
+    <string name="about_body">Symfona is a free and open source music player and Soulseek client for Android. It will never have ads or paid features.</string>
+    <string name="about_notice">Symfona is a modified version of MusicBay by ssenwako, which is based on Seeker by jackBonadies, and it uses a modified version of the Soulseek.NET library. It is not the original of any of them, and is not maintained by, endorsed by, or affiliated with those projects or their authors. Licensed under GPL-3.0.</string>
     <string name="about_link_source_title">Source code</string>
     <string name="about_link_translate_title">Help translate</string>
     <string name="must_be_logged_in_to_get_dir_contents">Must be logged in to get directory contents</string>
@@ -906,7 +908,7 @@
     <string name="deleted_selected_message_histories">Deleted {0} conversation(s)</string>
 
     <string name="ExportClientData">Export client data</string>
-    <string name="successfully_exported">Successfully exported MusicBay client data.</string>
+    <string name="successfully_exported">Successfully exported Symfona client data.</string>
 
     <string name="ForceFilesystemPermission">Force filesystem permissions</string>
     <string name="permission_already_successfully_granted">Permission has already been successfully granted</string>
@@ -925,7 +927,7 @@
 
     <string name="failed_to_change_password">Failed to change password</string>
     <string name="password_successfully_updated">Password successfully updated</string>
-    <string name="error_dialog_content">MusicBay has encountered an issue.  \n\nPlease consider sending a report to the developer.  \n\nAny information about the steps / conditions leading up to the issue is much appreciated.</string>
+    <string name="error_dialog_content">Symfona has encountered an issue.  \n\nPlease consider sending a report to the developer.  \n\nAny information about the steps / conditions leading up to the issue is much appreciated.</string>
 
     <string name="folder_request_user_returned_empty_response">User returned an empty response for this folder</string>
 	
@@ -1007,7 +1009,7 @@
     <string name="walk_next">Next</string>
     <string name="walk_done">Got it</string>
     <string name="walk_step">%1$d of %2$d</string>
-    <string name="walk_welcome_title">Welcome to MusicBay</string>
+    <string name="walk_welcome_title">Welcome to Symfona</string>
     <string name="walk_welcome">A music player for the songs on your phone, with Soulseek to find and download more. Here’s a quick tour.</string>
     <string name="walk_home">Your recently played songs, albums and playlists, one tap away.</string>
     <string name="walk_search">Find and download music on the Soulseek network. Tap Search again to switch to YouTube Music.</string>
@@ -1022,7 +1024,7 @@
     <string name="source_current">Selected</string>
     <string name="stream_back">Back to Soulseek search</string>
     <string name="stream_mode_title">Streaming mode</string>
-    <string name="stream_mode_message">Streaming mode plays music from YouTube Music instead of searching the Soulseek network. Search for a song, album or artist and it plays right away in MusicBay’s player, with no ads and with your equalizer. Nothing is downloaded.\n\nIt is an extra, not part of Soulseek. It does not use YouTube’s official app, so it can stop working when YouTube changes.\n\nTo go back to Soulseek, tap Search again and pick Soulseek network, or tap the back arrow.</string>
+    <string name="stream_mode_message">Streaming mode plays music from YouTube Music instead of searching the Soulseek network. Search for a song, album or artist and it plays right away in Symfona’s player, with no ads and with your equalizer. Nothing is downloaded.\n\nIt is an extra, not part of Soulseek. It does not use YouTube’s official app, so it can stop working when YouTube changes.\n\nTo go back to Soulseek, tap Search again and pick Soulseek network, or tap the back arrow.</string>
     <string name="stream_search_hint">Search YouTube Music</string>
     <string name="stream_intro">Search for a song or album to stream it from YouTube Music. Songs you play show up here.</string>
     <string name="stream_all">All</string>
@@ -1032,26 +1034,26 @@
     <string name="stream_download">Download</string>
     <string name="stream_download_all">Download all</string>
     <string name="stream_download_title">Download from YouTube Music</string>
-    <string name="stream_download_message">Only download music you have the right to keep, such as your own uploads or freely licensed tracks. Downloading other music breaks YouTube’s terms and may break copyright law where you live.\n\nFiles are saved in Music/MusicBay, one folder per album, and show up in your Library. Quality is AAC at about 128 kbps; for higher quality, use Soulseek.</string>
+    <string name="stream_download_message">Only download music you have the right to keep, such as your own uploads or freely licensed tracks. Downloading other music breaks YouTube’s terms and may break copyright law where you live.\n\nFiles are saved in Music/Symfona, one folder per album, and show up in your Library. Quality is AAC at about 128 kbps; for higher quality, use Soulseek.</string>
     <string name="stream_download_channel">YouTube Music downloads</string>
     <string name="stream_download_progress">%1$d of %2$d: %3$s</string>
     <string name="stream_downloading_now">Downloading %1$d of %2$d · %3$s</string>
-    <string name="stream_download_done">%1$d saved to Music/MusicBay</string>
+    <string name="stream_download_done">%1$d saved to Music/Symfona</string>
     <string name="stream_download_done_failed">%1$d saved, %2$d failed</string>
     <string name="stream_download_permission">Allow storage access, then tap Download again.</string>
     <string name="stream_searching">Searching…</string>
     <string name="stream_search_failed">Couldn’t reach YouTube Music. Check your connection and try again.</string>
-    <string name="stream_blocked">YouTube is refusing to play songs in MusicBay right now. Try again later.</string>
+    <string name="stream_blocked">YouTube is refusing to play songs in Symfona right now. Try again later.</string>
     <string name="stream_failed">Couldn’t play %1$s</string>
     <string name="stream_account">YouTube Music account</string>
     <string name="stream_signin_title">Use a spare Google account</string>
-    <string name="stream_signin_message">Sign in with a spare Gmail account made for this, not your main one.\n\nWhy:\n• Google does not allow other apps to use YouTube Music this way, so it may flag or suspend the account. On your main account that would also lock you out of Gmail, Photos, Drive and anything you bought.\n• Signing in gives MusicBay the account’s session. It stays on this phone, encrypted, and is only sent to YouTube, but with a spare account your personal email and files are never at stake.\n\nYour password goes to Google only. Sign out removes the session.</string>
+    <string name="stream_signin_message">Sign in with a spare Gmail account made for this, not your main one.\n\nWhy:\n• Google does not allow other apps to use YouTube Music this way, so it may flag or suspend the account. On your main account that would also lock you out of Gmail, Photos, Drive and anything you bought.\n• Signing in gives Symfona the account’s session. It stays on this phone, encrypted, and is only sent to YouTube, but with a spare account your personal email and files are never at stake.\n\nYour password goes to Google only. Sign out removes the session.</string>
     <string name="stream_signin_continue">Continue</string>
     <string name="stream_signed_in">Signed in to YouTube Music</string>
     <string name="stream_signed_in_message">You are signed in. Signing out removes the session from this phone.</string>
     <string name="stream_sign_out">Sign out</string>
     <string name="library_empty">No music found on this device</string>
-    <string name="library_no_permission">MusicBay needs access to your music to show your library</string>
+    <string name="library_no_permission">Symfona needs access to your music to show your library</string>
     <string name="library_grant">Allow access</string>
     <string name="unknown_artist">Unknown artist</string>
     <string name="player_channel_name">Playback</string>
@@ -1157,7 +1159,7 @@
     <string name="queue_added_next">Plays next</string>
     <string name="queue_added">Added to queue</string>
     <string name="covers_title">Use cover images from your folders?</string>
-    <string name="covers_message">MusicBay can use an image like cover.jpg in an album folder as its cover. Android calls this access to photos. It only looks for covers.</string>
+    <string name="covers_message">Symfona can use an image like cover.jpg in an album folder as its cover. Android calls this access to photos. It only looks for covers.</string>
     <string name="home_all">All</string>
     <string name="home_signin">Sign in to Soulseek to search and download</string>
     <string name="account_title">Account</string>
@@ -1169,6 +1171,6 @@
     <string name="update_downloading">Downloading update</string>
     <string name="update_failed">Could not download the update. Check your connection and try again.</string>
     <string name="update_check">Check for updates</string>
-    <string name="update_up_to_date">MusicBay is up to date</string>
+    <string name="update_up_to_date">Symfona is up to date</string>
     <string name="update_check_failed">Could not check for updates</string>
 </resources>

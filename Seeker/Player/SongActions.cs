@@ -1,5 +1,7 @@
 /*
  * Copyright (c) 2026 Arsen
+ * Copyright (c) 2027 Symfona contributors
+ * Modified: playback speed and deleting a song
  *
  * This file is part of MusicBay
  *

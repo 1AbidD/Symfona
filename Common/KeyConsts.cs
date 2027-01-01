@@ -1,3 +1,5 @@
+// Copyright (c) 2027 Symfona contributors
+// Modified: key for the Downloads sort
 namespace Common
 {
     public class KeyConsts

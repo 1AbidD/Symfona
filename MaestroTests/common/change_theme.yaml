@@ -1,4 +1,4 @@
-appId: app.musicbay
+appId: app.symfona
 env:
   IS_NIGHT: 'true'
   THEME_INDEX: '0'

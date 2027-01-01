@@ -31,7 +31,7 @@ namespace Seeker.Settings.Rows
             view.FindViewById<Button>(Resource.Id.get_github_build).Click += (s, e) =>
             {
                 Dismiss();
-                CommonHelpers.ViewUri(Android.Net.Uri.Parse("https://github.com/1AbidD/MusicBay-in-Rust/releases"), this.Context);
+                CommonHelpers.ViewUri(Android.Net.Uri.Parse("https://github.com/1AbidD/Symfona/releases"), this.Context);
             };
 
             return view;

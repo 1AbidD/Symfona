@@ -71,10 +71,10 @@ namespace Seeker.Player
     /// <summary>Queue + state shared between the UI and PlayerService. The service is the only writer of IsPlaying.</summary>
     public static class Playback
     {
-        public const string ActionPlay = "app.musicbay.player.PLAY";
-        public const string ActionToggle = "app.musicbay.player.TOGGLE";
-        public const string ActionNext = "app.musicbay.player.NEXT";
-        public const string ActionPrevious = "app.musicbay.player.PREVIOUS";
+        public const string ActionPlay = "app.symfona.player.PLAY";
+        public const string ActionToggle = "app.symfona.player.TOGGLE";
+        public const string ActionNext = "app.symfona.player.NEXT";
+        public const string ActionPrevious = "app.symfona.player.PREVIOUS";
 
         public enum RepeatMode { Off, All, One }
 
@@ -154,7 +154,7 @@ namespace Seeker.Player
         }
     }
 
-    [Service(Name = "app.musicbay.PlayerService", Exported = false, ForegroundServiceType = Android.Content.PM.ForegroundService.TypeMediaPlayback)]
+    [Service(Name = "app.symfona.PlayerService", Exported = false, ForegroundServiceType = Android.Content.PM.ForegroundService.TypeMediaPlayback)]
     public class PlayerService : Service, AudioManager.IOnAudioFocusChangeListener
     {
         const int NotifId = 112;
@@ -184,7 +184,7 @@ namespace Seeker.Player
             CommonHelpers.CreateNotificationChannel(this, ChannelId, GetString(Resource.String.player_channel_name));
             noisyReceiver = new NoisyReceiver();
             RegisterReceiver(noisyReceiver, new IntentFilter(AudioManager.ActionAudioBecomingNoisy));
-            session = new MediaSession(this, "MusicBay");
+            session = new MediaSession(this, "Symfona");
             session.SetCallback(new SessionCallback());
             session.Active = true;
         }

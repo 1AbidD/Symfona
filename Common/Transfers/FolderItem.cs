@@ -1,4 +1,6 @@
-﻿using Soulseek;
+﻿// Copyright (c) 2027 Symfona contributors
+// Modified: sorting support
+using Soulseek;
 using System;
 using System.Collections.Generic;
 using System.Linq;

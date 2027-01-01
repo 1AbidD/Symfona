@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="Seeker/Resources/mipmap-xxxhdpi/ic_launcher_round.png" width="112" alt="MusicBay icon">
+<img src="Seeker/Resources/mipmap-xxxhdpi/ic_launcher_round.png" width="112" alt="Symfona icon">
 
-<h1>MusicBay in Rust</h1>
+<h1>Symfona</h1>
 
 <p><strong>A music player and Soulseek client for Android, with your own themes and a Soulseek client being rewritten in Rust.</strong></p>
 
@@ -31,7 +31,7 @@
 <hr>
 
 <p>
-  MusicBay brings your local music library and Soulseek discovery together in one app, with a clean, iOS-style design
+  Symfona brings your local music library and Soulseek discovery together in one app, with a clean, iOS-style design
   in light and dark. It has no ads, no account requirement for local playback, and no paid features. An optional
   streaming mode uses YouTube Music through the same player.
 </p>
@@ -43,7 +43,7 @@
 
 <blockquote>
   <p>
-    <strong>Project status:</strong> experimental. Get the APK from this fork's <a href="https://github.com/1AbidD/MusicBay-in-Rust/releases">Releases</a>, for 64-bit Android phones,
+    <strong>Project status:</strong> experimental. Get the APK from this fork's <a href="https://github.com/1AbidD/Symfona/releases">Releases</a>, for 64-bit Android phones,
     or <a href="#build-from-source">build it yourself</a> if there is none yet. The <a href="https://github.com/ssenwako/MusicBay">original MusicBay</a> does not have the changes below.
   </p>
 </blockquote>
@@ -207,15 +207,15 @@
   </tr>
   <tr>
     <td><strong>Listen</strong></td>
-    <td>Search YouTube Music for songs and albums, open album and artist pages, and play through MusicBay's own player: no ads, with the equalizer, and with the screen off.</td>
+    <td>Search YouTube Music for songs and albums, open album and artist pages, and play through Symfona's own player: no ads, with the equalizer, and with the screen off.</td>
   </tr>
   <tr>
     <td><strong>Limits</strong></td>
-    <td>YouTube sometimes asks for proof that you are not a bot and then refuses to play songs in MusicBay. Search keeps working, and the app tells you when this happens. It is YouTube's decision, so playback is not guaranteed.</td>
+    <td>YouTube sometimes asks for proof that you are not a bot and then refuses to play songs in Symfona. Search keeps working, and the app tells you when this happens. It is YouTube's decision, so playback is not guaranteed.</td>
   </tr>
   <tr>
     <td><strong>Download</strong></td>
-    <td>Save a song or an album to <code>Music/MusicBay</code>, only for music you have the right to keep. Downloading other music breaks YouTube's terms and may break the law where you live.</td>
+    <td>Save a song or an album to <code>Music/Symfona</code>, only for music you have the right to keep. Downloading other music breaks YouTube's terms and may break the law where you live.</td>
   </tr>
   <tr>
     <td><strong>Start screen</strong></td>
@@ -251,7 +251,7 @@
 <h2 id="rust">Rust</h2>
 
 <p>
-  The goal is to move MusicBay's logic to Rust one piece at a time and keep the Android screens in C#. The first piece is
+  The goal is to move the app's logic to Rust one piece at a time and keep the Android screens in C#. The first piece is
   the Soulseek client, in <a href="rust/musicbay-core"><code>rust/musicbay-core</code></a>.
 </p>
 
@@ -292,15 +292,15 @@
 
 <h3>Get the code</h3>
 
-<pre><code>git clone https://github.com/1AbidD/MusicBay-in-Rust.git
-cd MusicBay-in-Rust
+<pre><code>git clone https://github.com/1AbidD/Symfona.git
+cd Symfona
 dotnet workload restore Seeker/Seeker.csproj</code></pre>
 
 <h3>Build the app</h3>
 
 <p>This builds a small APK for 64-bit phones, with the C# Soulseek client:</p>
 
-<pre><code>dotnet build Seeker/Seeker.csproj -c Release -f net10.0-android36.0 -t:SignAndroidPackage -p:AndroidKeyStore=false -p:MusicBayAbis=android-arm64</code></pre>
+<pre><code>dotnet build Seeker/Seeker.csproj -c Release -f net10.0-android36.0 -t:SignAndroidPackage -p:AndroidKeyStore=false -p:SymfonaAbis=android-arm64</code></pre>
 
 <h3>Build it with the Rust client</h3>
 
@@ -312,14 +312,15 @@ cargo install cargo-ndk
 
 <p>Then build the app with one more option:</p>
 
-<pre><code>dotnet build Seeker/Seeker.csproj -c Release -f net10.0-android36.0 -t:SignAndroidPackage -p:AndroidKeyStore=false -p:MusicBayAbis=android-arm64 -p:UseRustClient=true</code></pre>
+<pre><code>dotnet build Seeker/Seeker.csproj -c Release -f net10.0-android36.0 -t:SignAndroidPackage -p:AndroidKeyStore=false -p:SymfonaAbis=android-arm64 -p:UseRustClient=true</code></pre>
 
 <h3>Install it</h3>
 
 <p>
-  The APK is written to <code>Seeker/bin/Release/net10.0-android36.0/app.musicbay-Signed.apk</code>. It is signed with a
-  debug key, so use it for testing only. If the original MusicBay is on your phone, uninstall it first: both use the same
-  app ID. Uninstalling removes your playlists and settings, but not your music files.
+  The APK is written to <code>Seeker/bin/Release/net10.0-android36.0/app.symfona-Signed.apk</code>. It is signed with a
+  debug key, so use it for testing only. Symfona has its own app ID, so it can sit next to the original
+  MusicBay on your phone. If you installed a Symfona release, uninstall it first: your own build has a different key.
+  Uninstalling removes your playlists and settings, but not your music files.
 </p>
 
 <p>
@@ -351,7 +352,7 @@ cargo install cargo-ndk
   </li>
   <li>
     <a href="https://github.com/jackBonadies/SeekerAndroid">Seeker</a> by Jack Bonadies, the Soulseek client for Android
-    that MusicBay is based on. MusicBay is not an official Seeker release.
+    that MusicBay is based on. Symfona is not an official Seeker release.
   </li>
   <li>
     A modified version of the <a href="https://github.com/jpdillingham/Soulseek.NET">Soulseek.NET</a> library, used for
@@ -386,18 +387,18 @@ cargo install cargo-ndk
 </p>
 
 <p>
-  MusicBay is a modified version of Seeker. It is not maintained by, endorsed by, or affiliated with the Seeker project or
+  Symfona is also a modified version of Seeker. It is not maintained by, endorsed by, or affiliated with the Seeker project or
   its author. You are responsible for following the law and the rules of the Soulseek network when you use it.
 </p>
 
 <p>
-  MusicBay is not affiliated with, endorsed by, or connected to YouTube or Google. Streaming from YouTube Music does not
+  Symfona is not affiliated with, endorsed by, or connected to YouTube or Google. Streaming from YouTube Music does not
   go through YouTube's official app, so it can stop working whenever YouTube changes its service.
 </p>
 
 <h2 id="license">License</h2>
 
 <p>
-  MusicBay is licensed under the <a href="LICENSE">GNU General Public License v3.0 only</a> (<code>GPL-3.0-only</code>),
+  Symfona is licensed under the <a href="LICENSE">GNU General Public License v3.0 only</a> (<code>GPL-3.0-only</code>),
   with Additional Terms pursuant to Section 7 of the GPLv3.
 </p>

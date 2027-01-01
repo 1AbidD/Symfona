@@ -1,4 +1,6 @@
-﻿using Android.App;
+﻿// Copyright (c) 2027 Symfona contributors
+// Modified: applies the chosen accent color
+using Android.App;
 using Android.Content;
 using Android.Content.Res;
 using Android.Graphics;

@@ -1,5 +1,7 @@
 ﻿/*
  * Copyright 2021 Seeker
+ * Copyright (c) 2027 Symfona contributors
+ * Modified: receives picked appearance images
  *
  * This file is part of Seeker
  *

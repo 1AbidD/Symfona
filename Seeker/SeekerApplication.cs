@@ -354,12 +354,12 @@ namespace Seeker
                         maximumConcurrentSearches: 5,
                         serverConnectionOptions: ServerConnectionOptionsWithKeepAlive,
                         userInfoResolver: UserInfoResponder.HandleRequest);
-                // LICENSE Additional Terms 5: each client needs its own identifier (7319); 128 belongs to Seeker
+                // LICENSE Additional Terms 5: each client needs its own identifier (8241907); 128 is Seeker, 7319 is MusicBay, 760 to 7699999 is slskd
 #if RUST_CLIENT
                 // the network client in rust/musicbay-core (ADR-017, ADR-034), with the keepalive ConfigureTcpKeepAlive sets
-                SeekerState.SoulseekClient = new Common.Native.RustSoulseekClient(7319, soulseekOptions, (15, 5, 4, ServerUserTimeoutMs));
+                SeekerState.SoulseekClient = new Common.Native.RustSoulseekClient(8241907, soulseekOptions, (15, 5, 4, ServerUserTimeoutMs));
 #else
-                SeekerState.SoulseekClient = new SoulseekClient(7319, soulseekOptions);
+                SeekerState.SoulseekClient = new SoulseekClient(8241907, soulseekOptions);
 #endif
             #endif
             NetworkStateService.RegisterDefaultNetworkCallback(this);

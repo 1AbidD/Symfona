@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<app.musicbay.GlassLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- Copyright (c) 2027 Symfona contributors. Modified: the app is now Symfona -->
+<app.symfona.GlassLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/mini_player"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -97,4 +98,4 @@
             android:progressBackgroundTint="?attr/navItemUnselectedColor"
             android:progressTint="?attr/cellTextColor" />
     </LinearLayout>
-</app.musicbay.GlassLayout>
+</app.symfona.GlassLayout>

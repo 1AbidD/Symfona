@@ -1,5 +1,6 @@
+<!-- Copyright (c) 2027 Symfona contributors. Modified: the app is now Symfona -->
 <resources>
-    <string name="app_name">MusicBay</string>
+    <string name="app_name">Symfona</string>
     <string name="action_settings">Settings</string>
     <string name="com.google.firebase.crashlytics.mapping_file_id">1.0</string>
 </resources>

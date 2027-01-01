@@ -1,3 +1,5 @@
+# Copyright (c) 2027 Symfona contributors
+# Modified: builds and names Symfona releases
 <#
 .SYNOPSIS
     Startup benchmark: cold-starts MainActivity N times and reports TotalTime statistics.
@@ -19,7 +21,7 @@ param(
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
-$pkg = 'app.musicbay'
+$pkg = 'app.symfona'
 $act = "$pkg/crc646350f44cde9e1cf7.MainActivity"
 
 # Animation scales inflate TotalTime. Pin them off.

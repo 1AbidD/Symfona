@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- An S made of three record grooves -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-    <path android:fillColor="#FFFFFF" android:pathData="M26.5,37.5a3.5,3.5 0 0 1 7,0V72H26.5Z M38.5,49.5a3.5,3.5 0 0 1 7,0V72H38.5Z M50.5,57.5a3.5,3.5 0 0 1 7,0V72H50.5Z M62.5,49.5a3.5,3.5 0 0 1 7,0V72H62.5Z M74.5,37.5a3.5,3.5 0 0 1 7,0V72H74.5Z M54,34.5a5.5,5.5 0 1 1 0,11a5.5,5.5 0 1 1 0,-11Z" />
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="3.8" android:strokeLineCap="round" android:pathData="M59.31,41.58A5.5,5.5 0 1 0 54,48.50A16.5,16.5 0 1 1 38.06,69.27 M64.63,40.15A11,11 0 1 0 54,54.00A11,11 0 1 1 43.37,67.85 M69.94,38.73A16.5,16.5 0 1 0 54,59.50A5.5,5.5 0 1 1 48.69,66.42" />
 </vector>

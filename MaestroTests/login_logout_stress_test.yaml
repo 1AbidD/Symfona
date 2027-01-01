@@ -1,4 +1,4 @@
-appId: app.musicbay
+appId: app.symfona
 ---
 - launchApp
 - runFlow: ./common/optional_set_download_dir.yaml

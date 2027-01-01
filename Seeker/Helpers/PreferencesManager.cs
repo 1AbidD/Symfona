@@ -1,3 +1,5 @@
+// Copyright (c) 2027 Symfona contributors
+// Modified: saves the Downloads sort
 using Android.Content;
 using Common;
 using Common.Messages;

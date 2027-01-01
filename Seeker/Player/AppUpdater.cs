@@ -43,7 +43,7 @@ namespace Seeker.Player
         const string LatestReleaseUrl = "http://localhost:8765/update.json";
 #else
         // a release file, not GitHub's API: the API allows only 60 requests an hour per IP, and many phones on a mobile network share one IP
-        const string LatestReleaseUrl = "https://github.com/1AbidD/MusicBay-in-Rust/releases/latest/download/update.json";
+        const string LatestReleaseUrl = "https://github.com/1AbidD/Symfona/releases/latest/download/update.json";
 #endif
         const string PrefsName = "musicbay_player";
         const string SkippedVersionKey = "update_skipped_version";
@@ -61,7 +61,7 @@ namespace Seeker.Player
         static HttpClient CreateClient()
         {
             var client = new HttpClient { Timeout = Timeout.InfiniteTimeSpan }; // a phone can take minutes over the APK; requests set their own limit
-            client.DefaultRequestHeaders.UserAgent.ParseAdd("MusicBay"); // GitHub rejects requests without one
+            client.DefaultRequestHeaders.UserAgent.ParseAdd("Symfona"); // GitHub rejects requests without one
             return client;
         }
 
@@ -176,7 +176,7 @@ namespace Seeker.Player
             // only the newest APK is kept, so updates do not pile up in storage
             if (Directory.Exists(folder)) { Directory.Delete(folder, true); }
             Directory.CreateDirectory(folder);
-            string target = Path.Combine(folder, "MusicBay.apk");
+            string target = Path.Combine(folder, "Symfona.apk");
             string partial = target + ".part";
 
             using var response = await http.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, cancel);

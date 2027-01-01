@@ -1,3 +1,5 @@
+// Copyright (c) 2027 Symfona contributors
+// Modified: tests for the region fallback and repeated cookies
 using System.IO;
 using System.Linq;
 using System.Net;

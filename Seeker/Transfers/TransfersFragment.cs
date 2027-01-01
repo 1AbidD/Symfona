@@ -1,4 +1,6 @@
 ﻿// Part of Seeker; modified for MusicBay. Copyright (c) 2026 Arsen. Modified: shows YouTube Music download progress at the top.
+// Copyright (c) 2027 Symfona contributors
+// Modified: sort menu
 using Android.Content;
 using Seeker.Browse;
 using Seeker.Services;
