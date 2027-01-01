@@ -1,4 +1,4 @@
-# Panduan Kontribusi MusicBay
+# Panduan Kontribusi Symfona
 
 Semua perubahan masuk lewat pull request (PR) ke `master`. Pemilik repo yang me-review, me-merge, dan merilis.
 
@@ -12,9 +12,9 @@ Butuh [.NET SDK](global.json) 10.0.401 dengan workload Android, Android SDK API 
 2. Clone fork-mu dan sambungkan ke repo utama:
 
 ```bash
-git clone https://github.com/USERNAME-KAMU/MusicBay.git
-cd MusicBay
-git remote add upstream https://github.com/ssenwako/MusicBay.git
+git clone https://github.com/USERNAME-KAMU/Symfona.git
+cd Symfona
+git remote add upstream https://github.com/1AbidD/Symfona.git
 dotnet workload restore Seeker/Seeker.csproj
 ```
 
@@ -73,7 +73,7 @@ dotnet build Seeker/Seeker.csproj -c "Debug Mock" -f net10.0-android36.0 -p:Andr
 dotnet build Seeker/Seeker.csproj -c "Debug Mock" -f net10.0-android36.0 -p:AndroidKeyStore=false -p:EmbedAssembliesIntoApk=true -t:SignAndroidPackage
 ```
 
-Hasilnya ada di `Seeker/bin/Debug Mock/net10.0-android36.0/app.symfona-Signed.apk`. Kalau MusicBay rilis sudah terpasang, uninstall dulu karena kuncinya berbeda.
+Hasilnya ada di `Seeker/bin/Debug Mock/net10.0-android36.0/app.symfona-Signed.apk`. Kalau Symfona rilis sudah terpasang, uninstall dulu karena kuncinya berbeda.
 
 Jalankan unit test yang sama dengan CI:
 

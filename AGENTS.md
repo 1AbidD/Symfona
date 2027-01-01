@@ -1,4 +1,4 @@
-# MusicBay: notes for AI agents
+# Symfona: notes for AI agents
 
 Android music player plus Soulseek client, in C# on .NET 10 (`net10.0-android36.0`, min SDK 23) with XML views and Material 3. A fork of Seeker, rebranded, package `app.symfona`. There are no ViewModels or DI: state lives in statics such as `SeekerState`, and C# namespaces still say `Seeker`.
 
@@ -12,7 +12,7 @@ Search before reading. Skip these unless the task is about them:
 - `UnitTestCommon/TestData/`, `fastlane/`, `apx/`
 - `Seeker/Main/MainActivity.cs`, `Seeker/Resources/layout/login_viewflipper.xml`: large, read only the part you need
 
-The "Publishing" section of `DEVELOPMENT.md` and `Misc/package-release.ps1` are inherited from Seeker and not how MusicBay releases.
+The "Publishing" section of `DEVELOPMENT.md` and `Misc/package-release.ps1` are inherited from Seeker and not how Symfona releases.
 
 ## Where things are
 
