@@ -585,7 +585,8 @@ namespace Seeker.Player
                 Item(Resource.String.messages, Resource.Id.messages_action),
                 Item(Resource.String.chatrooms, Resource.Id.chatroom_action),
                 Item(Resource.String.target_user_list, Resource.Id.user_list_action),
-                (activity.GetString(Resource.String.browse_tab), () => Visit(PageBrowse)));
+                (activity.GetString(Resource.String.browse_tab), () => Visit(PageBrowse)),
+                (activity.GetString(Resource.String.update_check), () => AppUpdater.CheckNow(activity)));
         }
 
         void SignIn()
