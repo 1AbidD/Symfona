@@ -4,18 +4,21 @@
 
 <h1>Symfona</h1>
 
-<p><strong>A music player and Soulseek client for Android, with your own themes and a Soulseek client being rewritten in Rust.</strong></p>
+<p><strong>A music player and Soulseek client for Android, with 20 animated themes drawn in Rust.</strong></p>
 
 <p>An unofficial fork of <a href="https://github.com/ssenwako/MusicBay">MusicBay</a> by ssenwako.</p>
 
 <p>
+  <a href="https://github.com/1AbidD/Symfona/releases/latest"><img src="https://img.shields.io/github/v/release/1AbidD/Symfona?label=release&color=D50B47" alt="Latest release"></a>
   <img src="https://img.shields.io/badge/platform-Android%206.0%2B-3DDC84?logo=android&logoColor=white" alt="Android 6.0 or newer">
   <img src="https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet&logoColor=white" alt=".NET 10">
-  <img src="https://img.shields.io/badge/Rust-Soulseek%20client-B7410E?logo=rust&logoColor=white" alt="Rust Soulseek client">
+  <img src="https://img.shields.io/badge/Rust-themes%20and%20Soulseek%20client-B7410E?logo=rust&logoColor=white" alt="Themes and Soulseek client in Rust">
   <img src="https://img.shields.io/badge/license-GPL--3.0--only-blue" alt="License: GPL-3.0-only">
 </p>
 
 <p>
+  <a href="#download">Download</a> &nbsp;&middot;&nbsp;
+  <a href="#themes">Themes</a> &nbsp;&middot;&nbsp;
   <a href="#whats-new">What's new</a> &nbsp;&middot;&nbsp;
   <a href="#screenshots">Screenshots</a> &nbsp;&middot;&nbsp;
   <a href="#features">Features</a> &nbsp;&middot;&nbsp;
@@ -26,27 +29,121 @@
   <a href="#license">License</a>
 </p>
 
+<img src="docs/screenshots/themes/banner.webp" alt="Six of the 20 themes: Kolam Koi, Alur, Pasar Malam, Kawung, Huruf Raksasa and Satu Jempol" width="100%">
+
 </div>
 
 <hr>
 
 <p>
-  Symfona brings your local music library and Soulseek discovery together in one app, with a clean, iOS-style design
-  in light and dark. It has no ads, no account requirement for local playback, and no paid features. An optional
-  streaming mode uses YouTube Music through the same player.
+  Symfona plays the music on your phone, and finds more of it on the Soulseek network. It has no ads and no paid
+  features, and playing your own music needs no account. An optional streaming mode plays YouTube Music through the same
+  player.
 </p>
 
 <p>
-  This fork starts from MusicBay 0.1.7. It adds ways to make the app your own, and moves the Soulseek client from C# to
-  Rust, along with 20 optional themes. The classic screens, the music player and streaming are still C#.
+  This fork starts from MusicBay 0.1.7. It adds 20 themes, more ways to make the app your own, and a Soulseek client
+  moved from C# to Rust. The project is experimental, so expect rough edges.
 </p>
 
-<blockquote>
-  <p>
-    <strong>Project status:</strong> experimental. Get the APK from this fork's <a href="https://github.com/1AbidD/Symfona/releases">Releases</a>, for 64-bit Android phones,
-    or <a href="#build-from-source">build it yourself</a> if there is none yet. The <a href="https://github.com/ssenwako/MusicBay">original MusicBay</a> does not have the changes below.
-  </p>
-</blockquote>
+<h2 id="download">Download</h2>
+
+<ol>
+  <li>On your phone, open the <a href="https://github.com/1AbidD/Symfona/releases/latest">latest release</a> and download the <code>Symfona-&hellip;.apk</code> file, about 22 MB.</li>
+  <li>Open it. Android asks once whether your browser may install apps.</li>
+  <li>Start Symfona and allow access to your music.</li>
+</ol>
+
+<p>
+  It needs a 64-bit phone with Android 6.0 or newer. Later versions are offered inside the app. Symfona is a separate app
+  from <a href="https://github.com/ssenwako/MusicBay">MusicBay</a>, so both can be installed.
+</p>
+
+<h2 id="themes">Themes</h2>
+
+<p>
+  Each theme is a complete look for Home, Search, Library, Downloads and the player, with its own layout, type and
+  movement. Rust draws them on the GPU and stops drawing when nothing moves, to save battery. To change theme, go to
+  Settings &rsaquo; Appearance &rsaquo; Theme. Inside a theme, the gear on Home opens the same choice.
+</p>
+
+<table>
+  <tr>
+    <td align="center" valign="top" width="25%"><img src="docs/screenshots/themes/01-alur.webp" alt="Alur theme, Home" width="200"><br><sub><strong>Alur</strong><br>Groove. The seek bar is the outermost groove of a record.</sub></td>
+    <td align="center" valign="top" width="25%"><img src="docs/screenshots/themes/02-terang-jelas.webp" alt="Terang Jelas theme, Home" width="200"><br><sub><strong>Terang Jelas</strong><br>Bright and clear. Buttons as wide as the screen that say what they do.</sub></td>
+    <td align="center" valign="top" width="25%"><img src="docs/screenshots/themes/03-bentuk-dasar.webp" alt="Bentuk Dasar theme, Home" width="200"><br><sub><strong>Bentuk Dasar</strong><br>Basic shapes. Circle, square and triangle are the buttons and covers.</sub></td>
+    <td align="center" valign="top" width="25%"><img src="docs/screenshots/themes/04-garis-waktu.webp" alt="Garis Waktu theme, Home" width="200"><br><sub><strong>Garis Waktu</strong><br>Timeline. The line under a song is as long as the song.</sub></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top"><img src="docs/screenshots/themes/05-stabilo.webp" alt="Stabilo theme, Home" width="200"><br><sub><strong>Stabilo</strong><br>Highlighter. A notebook. The title is marked as far as the song has played.</sub></td>
+    <td align="center" valign="top"><img src="docs/screenshots/themes/06-menjelang-tidur.webp" alt="Menjelang Tidur theme, Home" width="200"><br><sub><strong>Menjelang Tidur</strong><br>Before sleep. True black, and a moon that wanes with the sleep timer.</sub></td>
+    <td align="center" valign="top"><img src="docs/screenshots/themes/07-pita.webp" alt="Pita theme, Home" width="200"><br><sub><strong>Pita</strong><br>Tape. Cassettes. The left reel empties into the right one.</sub></td>
+    <td align="center" valign="top"><img src="docs/screenshots/themes/08-peti-vinyl.webp" alt="Peti Vinyl theme, Home" width="200"><br><sub><strong>Peti Vinyl</strong><br>Record crate. Thick lines, and albums as spines in a crate.</sub></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top"><img src="docs/screenshots/themes/09-sampul-depan.webp" alt="Sampul Depan theme, Home" width="200"><br><sub><strong>Sampul Depan</strong><br>Front cover. A magazine that takes its color from the cover.</sub></td>
+    <td align="center" valign="top"><img src="docs/screenshots/themes/10-balok.webp" alt="Balok theme, Home" width="200"><br><sub><strong>Balok</strong><br>Blocks. Downloads are blocks that fill up and stack.</sub></td>
+    <td align="center" valign="top"><img src="docs/screenshots/themes/11-pasar-malam.webp" alt="Pasar Malam theme, Home" width="200"><br><sub><strong>Pasar Malam</strong><br>Night market. Albums are stalls. The song is a martabak, eaten slice by slice.</sub></td>
+    <td align="center" valign="top"><img src="docs/screenshots/themes/12-jalur-lagu.webp" alt="Jalur Lagu theme, Home" width="200"><br><sub><strong>Jalur Lagu</strong><br>Song line. Albums are train lines, and songs are stations.</sub></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top"><img src="docs/screenshots/themes/13-kelir.webp" alt="Kelir theme, Home" width="200"><br><sub><strong>Kelir</strong><br>Shadow screen. A shadow puppet stage whose lamp moves with the song.</sub></td>
+    <td align="center" valign="top"><img src="docs/screenshots/themes/14-kawung.webp" alt="Kawung theme, Home" width="200"><br><sub><strong>Kawung</strong><br>A batik motif. Every song weaves its own batik, dyed while it plays.</sub></td>
+    <td align="center" valign="top"><img src="docs/screenshots/themes/15-peta-bintang.webp" alt="Peta Bintang theme, Home" width="200"><br><sub><strong>Peta Bintang</strong><br>Star map. Albums are constellations. A song draws one as it plays.</sub></td>
+    <td align="center" valign="top"><img src="docs/screenshots/themes/16-kebun.webp" alt="Kebun theme, Home" width="200"><br><sub><strong>Kebun</strong><br>Garden. Albums are plants. A song opens a flower petal by petal.</sub></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top"><img src="docs/screenshots/themes/17-struk.webp" alt="Struk theme, Home" width="200"><br><sub><strong>Struk</strong><br>Receipt. The queue is a till receipt, and its barcode is the song.</sub></td>
+    <td align="center" valign="top"><img src="docs/screenshots/themes/18-kolam-koi.webp" alt="Kolam Koi theme, Home" width="200"><br><sub><strong>Kolam Koi</strong><br>Koi pond. Albums are koi. One swims a full circle for every song.</sub></td>
+    <td align="center" valign="top"><img src="docs/screenshots/themes/19-huruf-raksasa.webp" alt="Huruf Raksasa theme, Home" width="200"><br><sub><strong>Huruf Raksasa</strong><br>Giant letters. The title fills with color as the song plays.</sub></td>
+    <td align="center" valign="top"><img src="docs/screenshots/themes/20-satu-jempol.webp" alt="Satu Jempol theme, Home" width="200"><br><sub><strong>Satu Jempol</strong><br>One thumb. Everything to press is within reach of one thumb.</sub></td>
+  </tr>
+</table>
+
+<details>
+<summary><strong>The player in all 20 themes</strong></summary>
+
+<br>
+
+<table>
+  <tr>
+    <td align="center" valign="top" width="25%"><img src="docs/screenshots/themes/01-alur-player.webp" alt="Alur theme, player" width="200"><br><sub><strong>Alur</strong></sub></td>
+    <td align="center" valign="top" width="25%"><img src="docs/screenshots/themes/02-terang-jelas-player.webp" alt="Terang Jelas theme, player" width="200"><br><sub><strong>Terang Jelas</strong></sub></td>
+    <td align="center" valign="top" width="25%"><img src="docs/screenshots/themes/03-bentuk-dasar-player.webp" alt="Bentuk Dasar theme, player" width="200"><br><sub><strong>Bentuk Dasar</strong></sub></td>
+    <td align="center" valign="top" width="25%"><img src="docs/screenshots/themes/04-garis-waktu-player.webp" alt="Garis Waktu theme, player" width="200"><br><sub><strong>Garis Waktu</strong></sub></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top"><img src="docs/screenshots/themes/05-stabilo-player.webp" alt="Stabilo theme, player" width="200"><br><sub><strong>Stabilo</strong></sub></td>
+    <td align="center" valign="top"><img src="docs/screenshots/themes/06-menjelang-tidur-player.webp" alt="Menjelang Tidur theme, player" width="200"><br><sub><strong>Menjelang Tidur</strong></sub></td>
+    <td align="center" valign="top"><img src="docs/screenshots/themes/07-pita-player.webp" alt="Pita theme, player" width="200"><br><sub><strong>Pita</strong></sub></td>
+    <td align="center" valign="top"><img src="docs/screenshots/themes/08-peti-vinyl-player.webp" alt="Peti Vinyl theme, player" width="200"><br><sub><strong>Peti Vinyl</strong></sub></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top"><img src="docs/screenshots/themes/09-sampul-depan-player.webp" alt="Sampul Depan theme, player" width="200"><br><sub><strong>Sampul Depan</strong></sub></td>
+    <td align="center" valign="top"><img src="docs/screenshots/themes/10-balok-player.webp" alt="Balok theme, player" width="200"><br><sub><strong>Balok</strong></sub></td>
+    <td align="center" valign="top"><img src="docs/screenshots/themes/11-pasar-malam-player.webp" alt="Pasar Malam theme, player" width="200"><br><sub><strong>Pasar Malam</strong></sub></td>
+    <td align="center" valign="top"><img src="docs/screenshots/themes/12-jalur-lagu-player.webp" alt="Jalur Lagu theme, player" width="200"><br><sub><strong>Jalur Lagu</strong></sub></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top"><img src="docs/screenshots/themes/13-kelir-player.webp" alt="Kelir theme, player" width="200"><br><sub><strong>Kelir</strong></sub></td>
+    <td align="center" valign="top"><img src="docs/screenshots/themes/14-kawung-player.webp" alt="Kawung theme, player" width="200"><br><sub><strong>Kawung</strong></sub></td>
+    <td align="center" valign="top"><img src="docs/screenshots/themes/15-peta-bintang-player.webp" alt="Peta Bintang theme, player" width="200"><br><sub><strong>Peta Bintang</strong></sub></td>
+    <td align="center" valign="top"><img src="docs/screenshots/themes/16-kebun-player.webp" alt="Kebun theme, player" width="200"><br><sub><strong>Kebun</strong></sub></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top"><img src="docs/screenshots/themes/17-struk-player.webp" alt="Struk theme, player" width="200"><br><sub><strong>Struk</strong></sub></td>
+    <td align="center" valign="top"><img src="docs/screenshots/themes/18-kolam-koi-player.webp" alt="Kolam Koi theme, player" width="200"><br><sub><strong>Kolam Koi</strong></sub></td>
+    <td align="center" valign="top"><img src="docs/screenshots/themes/19-huruf-raksasa-player.webp" alt="Huruf Raksasa theme, player" width="200"><br><sub><strong>Huruf Raksasa</strong></sub></td>
+    <td align="center" valign="top"><img src="docs/screenshots/themes/20-satu-jempol-player.webp" alt="Satu Jempol theme, player" width="200"><br><sub><strong>Satu Jempol</strong></sub></td>
+  </tr>
+</table>
+
+</details>
+
+<p>
+  Prefer something calmer? <em>Classic</em> is the original look, in light and dark. It is the one you start with, and the
+  one in the <a href="#screenshots">screenshots</a> below.
+</p>
 
 <h2 id="whats-new">What's new in this fork</h2>
 
@@ -57,19 +154,27 @@
   </tr>
   <tr>
     <td><strong>20 themes</strong></td>
-    <td>Complete looks for home, search, library, downloads and the player, each with its own layout, type and movement. They are drawn by Rust. Pick one under Settings &rsaquo; Appearance &rsaquo; Theme; <em>Klasik</em> is the look below.</td>
+    <td>Complete looks for the whole app, drawn by Rust. See <a href="#themes">Themes</a>.</td>
   </tr>
   <tr>
     <td><strong>Queues and playlists to keep</strong></td>
-    <td>Download a whole YouTube Music queue or someone's playlist, and it becomes a playlist in your Library. Songs can be copied from one playlist to another.</td>
+    <td>Download a whole YouTube Music queue or someone's playlist, and it becomes a playlist in your Library. Only for music you have the right to keep.</td>
+  </tr>
+  <tr>
+    <td><strong>Copy between playlists</strong></td>
+    <td>Copy songs from one playlist to another. Songs that are already there are skipped.</td>
+  </tr>
+  <tr>
+    <td><strong>Sleep timer</strong></td>
+    <td>Stop after a number of minutes or at the end of the album. It is in the &#8942; menu of the player, in the themes that have one there, and always on screen in <em>Menjelang Tidur</em>.</td>
   </tr>
   <tr>
     <td><strong>Your own look</strong></td>
-    <td>Put your own picture behind Home and the player, choose how much it is dimmed and blurred, and pick one of eight accent colors. Find it under Settings &rsaquo; Appearance; Reset appearance brings the original look back.</td>
+    <td>For the classic look: put your own picture behind Home and the player, choose how much it is dimmed and blurred, and pick one of eight accent colors. Find it under Settings &rsaquo; Appearance; Reset appearance brings the original look back.</td>
   </tr>
   <tr>
     <td><strong>Spinning disc</strong></td>
-    <td>Show the song as a vinyl record that turns while it plays, with the album cover or your own picture as the label.</td>
+    <td>Also for the classic look: show the song as a vinyl record that turns while it plays, with the album cover or your own picture as the label.</td>
   </tr>
   <tr>
     <td><strong>Playlist covers</strong></td>
@@ -101,46 +206,53 @@
   </tr>
   <tr>
     <td><strong>Soulseek client in Rust</strong></td>
-    <td>An optional replacement for the C# client. See <a href="#rust">Rust</a>.</td>
+    <td>Replaces the C# client in the releases of this fork. See <a href="#rust">Rust</a>.</td>
   </tr>
 </table>
 
 <h2 id="screenshots">Screenshots</h2>
 
-<h3>New in this fork</h3>
+<h3>Choosing a look</h3>
 
 <table>
   <tr>
-    <td align="center" width="33%"><img src="docs/screenshots/custom-theme.png" alt="Home screen over a custom background picture" width="240"><br><sub>Your own background</sub></td>
-    <td align="center" width="33%"><img src="docs/screenshots/spinning-disc.png" alt="Player showing the song as a vinyl record" width="240"><br><sub>Spinning disc</sub></td>
-    <td align="center" width="33%"><img src="docs/screenshots/appearance.png" alt="Appearance settings: accent color, background image, dim and blur, player artwork" width="240"><br><sub>Appearance</sub></td>
+    <td align="center" width="33%"><img src="docs/screenshots/theme-picker.png" alt="Theme picker with live previews" width="240"><br><sub>Theme picker, with live previews</sub></td>
+    <td align="center" width="33%"><img src="docs/screenshots/theme-menu.png" alt="Menu that opens from the gear in a theme" width="240"><br><sub>The gear in every theme</sub></td>
+    <td align="center" width="33%"><img src="docs/screenshots/appearance.png" alt="Appearance settings: theme, accent color, background image, dim and blur, player artwork" width="240"><br><sub>Appearance settings</sub></td>
   </tr>
   <tr>
+    <td align="center"><img src="docs/screenshots/custom-theme.png" alt="Classic Home over a custom background picture" width="240"><br><sub>Your own background</sub></td>
+    <td align="center"><img src="docs/screenshots/spinning-disc.png" alt="Player showing the song as a vinyl record" width="240"><br><sub>Spinning disc</sub></td>
     <td align="center"><img src="docs/screenshots/playlist-cover.png" alt="Playlist page with a chosen cover" width="240"><br><sub>Playlist cover</sub></td>
+  </tr>
+</table>
+
+<h3>The classic look</h3>
+
+<table>
+  <tr>
+    <td align="center" width="33%"><img src="docs/screenshots/home.png" alt="Home in light mode" width="240"><br><sub>Home</sub></td>
+    <td align="center" width="33%"><img src="docs/screenshots/songs.png" alt="Library showing songs A to Z" width="240"><br><sub>Songs</sub></td>
+    <td align="center" width="33%"><img src="docs/screenshots/now-playing.png" alt="Now Playing in light mode" width="240"><br><sub>Now Playing</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/home-dark.png" alt="Home in dark mode" width="240"><br><sub>Home, dark</sub></td>
+    <td align="center"><img src="docs/screenshots/albums.png" alt="Library showing albums in dark mode" width="240"><br><sub>Albums, dark</sub></td>
+    <td align="center"><img src="docs/screenshots/album.png" alt="Album page in dark mode" width="240"><br><sub>Album, dark</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/sound.png" alt="Sound screen with the equalizer on" width="240"><br><sub>Equalizer</sub></td>
     <td align="center"><img src="docs/screenshots/library-sort.png" alt="Library sort choices: name or date added" width="240"><br><sub>Library sort</sub></td>
     <td align="center"><img src="docs/screenshots/playback-speed.png" alt="Speed choices for a song, from 0.5 to 2 times" width="240"><br><sub>Playback speed</sub></td>
   </tr>
-</table>
-
-<h3>The rest of the app</h3>
-
-<table>
   <tr>
-    <td align="center" width="33%"><img src="docs/screenshots/home.png" alt="Home screen" width="240"><br><sub>Home</sub></td>
-    <td align="center" width="33%"><img src="docs/screenshots/albums.png" alt="Library showing albums with folder covers" width="240"><br><sub>Albums</sub></td>
-    <td align="center" width="33%"><img src="docs/screenshots/album.png" alt="Album detail page" width="240"><br><sub>Album</sub></td>
-  </tr>
-  <tr>
-    <td align="center"><img src="docs/screenshots/songs.png" alt="Library showing songs A to Z" width="240"><br><sub>Songs</sub></td>
-    <td align="center"><img src="docs/screenshots/now-playing.png" alt="Now Playing screen" width="240"><br><sub>Now Playing</sub></td>
-    <td align="center"><img src="docs/screenshots/sound.png" alt="Sound screen with the equalizer" width="240"><br><sub>Sound</sub></td>
-  </tr>
-  <tr>
+    <td align="center"><img src="docs/screenshots/search-source.png" alt="Choice between the Soulseek network and YouTube Music" width="240"><br><sub>Where to search</sub></td>
     <td align="center"><img src="docs/screenshots/streaming-mode.png" alt="Dialog explaining streaming mode" width="240"><br><sub>Streaming mode</sub></td>
-    <td align="center"><img src="docs/screenshots/spare-account.png" alt="Warning to use a spare Google account before signing in" width="240"><br><sub>Spare-account warning</sub></td>
-    <td align="center"><img src="docs/screenshots/tour.png" alt="First-run tour highlighting the Search tab" width="240"><br><sub>First-run tour</sub></td>
+    <td align="center"><img src="docs/screenshots/tour.png" alt="First-run tour highlighting the Home tab" width="240"><br><sub>First-run tour</sub></td>
   </tr>
 </table>
+
+<p><sub>The songs, artists and covers in these pictures are made up.</sub></p>
 
 <h2 id="features">Features</h2>
 
@@ -165,7 +277,7 @@
   </tr>
   <tr>
     <td><strong>Playlists and queue</strong></td>
-    <td>Create, rename, reorder, and delete playlists, and give them covers. Add a song or a whole album, or use Play next and Add to queue.</td>
+    <td>Create, rename, reorder, and delete playlists, give them covers, and copy songs between them. Add a song or a whole album, or use Play next and Add to queue.</td>
   </tr>
   <tr>
     <td><strong>Now Playing</strong></td>
@@ -223,7 +335,7 @@
   </tr>
   <tr>
     <td><strong>Download</strong></td>
-    <td>Save a song or an album to <code>Music/Symfona</code>, only for music you have the right to keep. Downloading other music breaks YouTube's terms and may break the law where you live.</td>
+    <td>Save a song, an album, a queue or a whole playlist to <code>Music/Symfona</code>, only for music you have the right to keep. Downloading other music breaks YouTube's terms and may break the law where you live.</td>
   </tr>
   <tr>
     <td><strong>Start screen</strong></td>
@@ -252,15 +364,15 @@
   </tr>
   <tr>
     <td><strong>Design</strong></td>
-    <td>Light and dark themes, translucent glass bars, eight accent colors, and your own background picture.</td>
+    <td><a href="#themes">20 themes</a>, or the classic look in light and dark with translucent glass bars, eight accent colors, and your own background picture.</td>
   </tr>
 </table>
 
 <h2 id="rust">Rust</h2>
 
 <p>
-  The goal is to move the app's logic to Rust one piece at a time and keep the Android screens in C#. The first piece is
-  the Soulseek client, in <a href="rust/musicbay-core"><code>rust/musicbay-core</code></a>.
+  Two parts of the app are in Rust: the themes you see, and the Soulseek client. C# does the rest. GitHub's language bar
+  shows mostly C# because it also counts the Soulseek.NET library and the code this app is based on.
 </p>
 
 <table>
@@ -270,11 +382,11 @@
   </tr>
   <tr>
     <td><strong>Soulseek client</strong></td>
-    <td>In Rust: login, search, browsing, downloads, uploads and the distributed network. This fork's releases use it. When you build the app yourself it is off unless you add <code>-p:UseRustClient=true</code>.</td>
+    <td>In Rust, in <a href="rust/musicbay-core"><code>rust/musicbay-core</code></a>: login, search, browsing, downloads, uploads and the distributed network. This fork's releases use it. When you build the app yourself it is off unless you add <code>-p:UseRustClient=true</code>.</td>
   </tr>
   <tr>
     <td><strong>Themes</strong></td>
-    <td>In Rust, in <a href="rust/symfona-ui"><code>rust/symfona-ui</code></a>: layout, animation and drawing with OpenGL. Building the app needs <code>rust/build-android.ps1</code> to have run first.</td>
+    <td>In Rust, in <a href="rust/symfona-ui"><code>rust/symfona-ui</code></a>: layout, animation and drawing with OpenGL ES, on a thread of its own. Building the app needs <code>rust/build-android.ps1</code> to have run first.</td>
   </tr>
   <tr>
     <td><strong>How it is checked</strong></td>
@@ -377,6 +489,10 @@ cargo install cargo-ndk
   <li>
     <a href="https://github.com/Tyrrrz/YoutubeExplode">YoutubeExplode</a> by Oleksii Holub (LGPL-3.0), used to find the
     audio streams for songs from YouTube Music.
+  </li>
+  <li>
+    <a href="https://github.com/femtovg/femtovg">femtovg</a> (MIT or Apache-2.0), used to draw the themes, and the open fonts
+    they use, all under the SIL Open Font License. The app lists them under About.
   </li>
   <li>
     <a href="https://github.com/mono/taglib-sharp">TagLib#</a> (LGPL-2.1), used to write titles, artists, albums and covers
