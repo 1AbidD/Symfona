@@ -66,7 +66,7 @@ impl Theme for T {
             let breath = if u.calm { 0. } else { (u.t() * 1.3).sin() * 0.5 + (u.t() * 3.1).sin() * 0.2 };
             u.rect(0., -400., W, 401., hex(0xE8973B));
             glow(u, 180., stage * 0.3, stage * (0.95 + 0.02 * breath), W, stage, [(0., 0xFFE9BC), (0.45, 0xF7B04A), (0.999, 0x8A3B12), (1., 0x8A3B12)]);
-            u.fit(180., t + 48., 36., a.say("Lakon malam ini", "Tonight's plays"), H, hex(K), 320., A::M);
+            u.fit(180., t + 48., 36., a.say("Lakon malam ini", "Tonight's plays"), H, hex(K), 232., A::M);
             let wide = 250.;
             let key = id("stage", 0);
             let n = tops.len().min(20);

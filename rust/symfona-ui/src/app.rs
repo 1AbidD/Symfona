@@ -321,8 +321,14 @@ impl App {
     fn tab_page(&mut self, u: &mut Ui, th: &'static dyn Theme, tab: usize) {
         th.back(u, self, tab);
         match tab {
-            0 if self.loaded && self.lib.songs.is_empty() && self.now.song.is_none() => self.nothing(u, th),
-            0 => th.home(u, self),
+            0 => {
+                if self.loaded && self.lib.songs.is_empty() && self.now.song.is_none() { self.nothing(u, th) } else { th.home(u, self) }
+                let (y, c) = th.gear(self, u);
+                let y = u.top + y - u.offset(id("home", 0));
+                if u.tap(id("gear", 0), W - 56., y - 24., 48., 48., self.say("Setelan", "Settings")) { self.emit("settings") }
+                let p = u.press(id("gear", 0));
+                icon(u, Ic::Gear, W - 32., y, 25. - 3. * p, c, th.look().stroke);
+            }
             1 => self.searching(u, th),
             2 => self.library(u, th),
             _ => self.downloads(u, th),

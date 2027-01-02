@@ -77,6 +77,7 @@ impl Theme for T {
             v => mark(u, v, 10., 0., hex(K), hex(K), 2.6),
         });
     }
+    fn gear(&self, _: &App, _: &mut Ui) -> (f32, C) { (34., hex(P)) }
     fn home(&self, u: &mut Ui, a: &mut App) {
         let (foot, tops) = (a.foot(u), a.tops.clone());
         u.scroll(id("home", 0), 0., 0., W, u.h, |u| {

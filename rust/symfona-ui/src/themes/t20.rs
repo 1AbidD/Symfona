@@ -30,9 +30,9 @@ impl Theme for T {
         let top = &tops[sel];
         let e = u.spring_as(id("pick", sel), 0., 1., 0.34, 1.);
         u.fade(e, |u| {
-            u.para(24., t + 50. + 8. * (1. - e), 29., 21., 1.08, &top.title, H, l.ink, 312., 2, A::L);
-            let two = u.width(21., &top.title, H) > 312. || u.width(29., &top.title, H) > 312.;
-            let y = t + if two && u.width(21., &top.title, H) > 312. { 104. } else { 76. };
+            u.para(24., t + 50. + 8. * (1. - e), 29., 21., 1.08, &top.title, H, l.ink, 272., 2, A::L);
+            let two = u.width(21., &top.title, H) > 272. || u.width(29., &top.title, H) > 272.;
+            let y = t + if two && u.width(21., &top.title, H) > 272. { 104. } else { 76. };
             u.fit(24., y, 16., &format!("{}, {}", top.artist, a.count(top.n)), X, l.soft, 312., A::L);
         });
         let size = (h - u.bot - t - 500.).clamp(140., 236.);
@@ -100,6 +100,7 @@ impl Theme for T {
         u.circ(W, cy, 92., hex(P));
         u.rect(W - 92., cy, 92., u.bot, hex(P));
         ctl(u, a, Act::Love, W - 38., cy - 40., 34., k, 2.4);
+        if u.bot > 30. { u.rect(0., cy, W, u.bot, k) } // the phone's three buttons get a plain strip
     }
     fn mini(&self, _: &mut Ui, _: &mut App, _: f32) {}
     /// No bar: the song's name on the left, the wheel's hub on the right.
@@ -136,6 +137,7 @@ impl Theme for T {
         u.circ(W, cy, 90. - 4. * p, hex(O));
         u.rect(W - 90. + 4. * p, cy, 90., u.bot, hex(O));
         a.play_icon(u, W - 36., cy - 38., 40. - 4. * p, k);
+        if u.bot > 30. { u.rect(0., cy, W, u.bot, k) }
     }
     fn as_dyn(&self) -> &dyn Theme { self }
 }

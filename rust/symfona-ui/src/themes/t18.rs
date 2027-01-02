@@ -88,7 +88,7 @@ impl Theme for T {
         let time = if u.calm { 0. } else { u.t() };
         u.scroll(id("home", 0), 0., 0., W, u.h, |u| {
             let t = u.top;
-            u.fit(20., t + 52., 29., a.say("Siapa yang lapar?", "Who is hungry?"), H, hex(0xFFFFFF), 320., A::L);
+            u.fit(20., t + 52., 29., a.say("Siapa yang lapar?", "Who is hungry?"), H, hex(0xFFFFFF), 272., A::L);
             let mut y = t + 76.;
             for (r, row) in tops.chunks(2).enumerate().take(18) {
                 if u.vis(y - 20., 260.) {

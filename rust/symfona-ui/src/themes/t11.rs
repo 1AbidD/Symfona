@@ -67,13 +67,14 @@ impl Theme for T {
             inside(u, 236., 15., 104., 46., &word, None, B, 16., if r.side == Side::Get { hex(K) } else { hex(P) }, 2.);
         });
     }
+    fn gear(&self, _: &App, _: &mut Ui) -> (f32, C) { (75., hex(P)) }
     fn home(&self, u: &mut Ui, a: &mut App) {
         let (foot, tops) = (a.foot(u), a.tops.clone());
         u.scroll(id("home", 0), 0., 0., W, u.h, |u| {
             let t = u.top;
             lamps(u, t + 8., 9);
             u.flow(false);
-            u.fit(20., t + 86., 32., a.say("Mau ke lapak mana?", "Which stall first?"), H, hex(P), 320., A::L);
+            u.fit(20., t + 86., 32., a.say("Mau ke lapak mana?", "Which stall first?"), H, hex(P), 272., A::L);
             let mut y = t + 112.;
             for (r, row) in tops.chunks(2).enumerate().take(20) {
                 if u.vis(y, 200.) { for (i, t) in row.iter().enumerate() {
@@ -106,6 +107,7 @@ impl Theme for T {
         let counter = b - 262.;
         u.rect(0., t + 150., W, counter - t - 150., hex(0xF9E3B4));
         awning(u, 0., 0., W, 6, hex(0xF2472E), t + 56.);
+        u.rect(0., 0., W, t, hex(N)); // the phone's clock cannot be read on stripes
         let p2 = hex(K);
         u.circ(32., t + 30., 21., hex(Y));
         u.circ(328., t + 30., 21., hex(Y));

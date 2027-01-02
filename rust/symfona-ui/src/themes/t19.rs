@@ -17,6 +17,11 @@ const INK: [(u32, u32, u32); 4] = [(O, V, 0xFF8F74), (P, V, 0xFFDDF0), (L, V, 0x
 /// Cuts a title into a few short lines, and long words between two consonants.
 fn stack(s: &str, most: usize) -> Vec<String> {
     let vowel = |c: char| "AEIOUY".contains(c);
+    let all: Vec<char> = s.trim().chars().collect();
+    if all.len() > 7 && all.iter().any(|&c| cjk(c)) {
+        let n = all.len().div_ceil(7).min(most + 2);
+        return all.chunks(all.len().div_ceil(n)).map(|c| c.iter().collect::<String>().trim().to_uppercase()).collect();
+    }
     let mut parts: Vec<String> = vec![];
     for w in s.to_uppercase().split_whitespace() {
         let c: Vec<char> = w.chars().collect();
@@ -36,6 +41,8 @@ fn stack(s: &str, most: usize) -> Vec<String> {
     }
     parts
 }
+/// Room for what hangs below the last line.
+fn hang(lines: &[String]) -> f32 { if lines.last().is_some_and(|l| l.chars().any(|c| "()[],;QJ".contains(c) || cjk(c))) { 12. } else { 0. } }
 /// A poster line: `w` wide and up to `h` tall, never pulled out of shape too far.
 fn poster(u: &mut Ui, x: f32, y: f32, w: f32, h: f32, s: &str, c: C) {
     let one = u.width(1., s, H);
@@ -96,8 +103,8 @@ impl Theme for T {
                 let (bg, ink) = [(V, P), (O, V), (P, V), (L, V)][i % 4];
                 let lines = stack(&al_.title, if i == 0 { 2 } else { 1 });
                 let (lines, each) = if i == 0 { (lines, 78.) } else { (vec![al_.title.to_uppercase()], 72. - 9. * (i % 3) as f32) };
-                let pad = if i == 0 { t + 10. } else { 14. };
-                let h = pad + lines.len() as f32 * (each + 10.) + 34.;
+                let pad = if i == 0 { t + 52. } else { 14. };
+                let h = pad + lines.len() as f32 * (each + 10.) + 34. + hang(&lines);
                 if u.vis(y, h) {
                     let p = album_tap(u, a, &al_.key, &al_.title, 0., y, W, h);
                     u.rect(0., y, W, h + 1., hex(bg));
@@ -121,9 +128,10 @@ impl Theme for T {
         a.scrub(u, 0., top, W, low - top, |_, y| (low - y) / (low - top));
         let (p, e) = (a.part_u(u), a.fresh(u));
         let lines = stack(&s.title, 4);
-        let each = (low - top) / lines.len() as f32;
+        let down = hang(&lines);
+        let each = (low - down - top) / lines.len() as f32;
         let tall = (each - 12.).min(250.);
-        let draw = |u: &mut Ui, c: C| for (i, x) in lines.iter().enumerate() { let base = low - (lines.len() - 1 - i) as f32 * (tall + 12.) - 2.; poster(u, 10., base, 340., tall * lerp(0.2, 1., smooth(e * 1.5 - i as f32 * 0.12)), x, c) };
+        let draw = |u: &mut Ui, c: C| for (i, x) in lines.iter().enumerate() { let base = low - down - (lines.len() - 1 - i) as f32 * (tall + 12.) - 2.; poster(u, 10., base, 340., tall * lerp(0.2, 1., smooth(e * 1.5 - i as f32 * 0.12)), x, c) };
         draw(u, pale);
         let y = low - (low - top) * p;
         u.clip(0., y, W, low - y + 20., 0., |u| draw(u, ink));

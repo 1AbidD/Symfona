@@ -67,7 +67,7 @@ impl Theme for T {
         u.scroll(id("home", 0), 0., 0., W, u.h, |u| {
             let t = u.top;
             let clock = if a.env.clock.is_empty() { String::new() } else { format!(" {} {}", a.say("jam", "at"), a.env.clock) };
-            u.fit(20., t + 50., 30., &format!("{}{clock}", a.say("Langit", "The sky")), H, l.ink, 320., A::L);
+            u.fit(20., t + 50., 30., &format!("{}{clock}", a.say("Langit", "The sky")), H, l.ink, 272., A::L);
             // pages of sky, four constellations on each
             let mut y = t + 66.;
             let now = a.now.song.as_ref().map(|s| s.album.clone());

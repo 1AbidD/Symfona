@@ -4,7 +4,7 @@
 use crate::ui::*;
 
 #[derive(Clone, Copy, PartialEq, Debug)]
-pub enum Ic { Home, Search, Lib, Down, Shuffle, Repeat, Heart, HeartOn, Check, X, List, Moon, User, Chevron, Plus, Back, Dots, Play, Next, Prev, Right }
+pub enum Ic { Home, Search, Lib, Down, Shuffle, Repeat, Heart, HeartOn, Check, X, List, Moon, User, Chevron, Plus, Back, Dots, Play, Next, Prev, Right, Gear }
 
 /// Centred on a point; `t` is the line width at 24.
 pub fn icon(u: &mut Ui, n: Ic, x: f32, y: f32, s: f32, c: C, t: f32) {
@@ -23,6 +23,7 @@ pub fn icon(u: &mut Ui, n: Ic, x: f32, y: f32, s: f32, c: C, t: f32) {
         Ic::Moon => ("M20 14A8 8 0 1 1 10 4a7 7 0 0 0 10 10z", false),
         Ic::User => ("M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 21a8 8 0 0 1 16 0", false),
         Ic::Chevron => ("M6 9l6 6 6-6", false),
+        Ic::Gear => ("M12 5.2a6.8 6.8 0 1 0 0 13.6 6.8 6.8 0 0 0 0-13.6zM12 9.4a2.6 2.6 0 1 0 0 5.2 2.6 2.6 0 0 0 0-5.2zM12 2v3.2M12 18.8v3.2M2 12h3.2M18.8 12h3.2M4.9 4.9l2.3 2.3M16.8 16.8l2.3 2.3M19.1 4.9l-2.3 2.3M7.2 16.8l-2.3 2.3", false),
         Ic::Right => ("M9 6l6 6-6 6", false),
         Ic::Plus => ("M12 5v14M5 12h14", false),
         Ic::Back => ("M20 12H5M11 5l-7 7 7 7", false),

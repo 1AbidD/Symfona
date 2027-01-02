@@ -82,7 +82,7 @@ impl Theme for T {
         let (l, foot, tops) = (self.look(), a.foot(u), a.tops.clone());
         u.scroll(id("home", 0), 0., 0., W, u.h, |u| {
             let t = u.top;
-            u.fit(20., t + 52., 30., a.say("Ada yang mekar hari ini", "Something is in bloom"), H, l.ink, 320., A::L);
+            u.fit(20., t + 52., 30., a.say("Ada yang mekar hari ini", "Something is in bloom"), H, l.ink, 272., A::L);
             let mut y = t + 84.;
             let most = tops.iter().map(|t| t.plays).max().unwrap_or(0).max(1) as f32;
             for (r, row) in tops.chunks(2).enumerate().take(18) {

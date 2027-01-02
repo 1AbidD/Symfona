@@ -43,6 +43,11 @@ pub trait Theme: Sync {
     fn top(&self, _a: &App, _u: &mut Ui) -> C { self.look().bg }
     fn player_top(&self, a: &App, u: &mut Ui) -> C { self.top(a, u) }
     fn home(&self, u: &mut Ui, a: &mut App);
+    /// Where the way to the settings sits on the home screen, below the status bar, and its colour.
+    fn gear(&self, a: &App, u: &mut Ui) -> (f32, C) {
+        let (ink, dark) = (self.look().ink, lum(self.top(a, u)) < 0.3);
+        (34., if dark == (lum(ink) < 0.3) { hex(if dark { 0xFFFFFF } else { 0x141414 }) } else { ink })
+    }
     fn player(&self, u: &mut Ui, a: &mut App);
     /// The home screen already shows what is playing, so it needs no bar for it.
     fn home_has_now(&self) -> bool { false }

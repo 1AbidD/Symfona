@@ -61,7 +61,7 @@ impl Theme for T {
         let (l, foot, tops) = (self.look(), a.foot(u), a.tops.clone());
         u.scroll(id("home", 0), 0., 0., W, u.h, |u| {
             let t = u.top;
-            u.fit(20., t + 48., 30., a.say("Mau naik jalur apa?", "Which line today?"), f(Face::Over, 800), l.ink, 320., A::L);
+            u.fit(20., t + 48., 30., a.say("Mau naik jalur apa?", "Which line today?"), f(Face::Over, 800), l.ink, 272., A::L);
             // every album is a line; each crosses over to the next at an interchange
             let (mut y, n) = (t + 84., tops.len().min(24));
             for (i, t) in tops.iter().enumerate().take(24) {

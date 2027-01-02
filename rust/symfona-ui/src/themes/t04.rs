@@ -61,7 +61,7 @@ impl Theme for T {
         u.scroll(id("home", 0), 0., 0., W, u.h, |u| {
             let t = u.top;
             let n = a.lib.songs.len();
-            u.fit(20., t + 56., 46., &format!("{},", a.count(n)), B, l.ink, 320., A::L);
+            u.fit(20., t + 56., 46., &format!("{},", a.count(n)), B, l.ink, 272., A::L);
             u.clock(20., t + 101., 46., &mmss(a.total_ms), B, l.ink, A::L);
             let mut y = t + 122.;
             for t in tops.iter().take(12) {

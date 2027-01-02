@@ -59,7 +59,7 @@ impl Theme for T {
             let p = u.press(id("hero", 0));
             u.rect(0., -400., W, 400. + t + h1, hex(Y));
             let n = a.count(a.lib.songs.len());
-            u.fit(20., t + 52., 40., &n, B, ink, 320., A::L);
+            u.fit(20., t + 52., 40., &n, B, ink, 272., A::L);
             u.fit(20., t + 94., 40., a.say("di HP", "on this phone"), B, ink, 320., A::L);
             // the phone's songs as a stack of blocks
             for (i, x) in tops.iter().take(7).enumerate() {

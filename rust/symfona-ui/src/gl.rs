@@ -11,7 +11,8 @@ use std::num::NonZeroU32;
 
 type Res<T> = Result<T, Box<dyn std::error::Error>>;
 
-pub struct Gl { display: Display, config: Config, context: Option<PossiblyCurrentContext>, surface: Option<Surface<WindowSurface>> }
+pub struct Gl { display: Display, config: Config, context: Option<PossiblyCurrentContext>, surface: Option<Surface<WindowSurface>>, read: Option<ReadPixels> }
+type ReadPixels = unsafe extern "system" fn(i32, i32, i32, i32, u32, u32, *mut std::ffi::c_void);
 
 fn size(w: u32, h: u32) -> (NonZeroU32, NonZeroU32) { (NonZeroU32::new(w).unwrap_or(NonZeroU32::MIN), NonZeroU32::new(h).unwrap_or(NonZeroU32::MIN)) }
 
@@ -31,11 +32,14 @@ impl Gl {
         let api = if cfg!(target_os = "android") { ContextAttributesBuilder::new().with_context_api(ContextApi::Gles(Some(Version::new(2, 0)))) } else { ContextAttributesBuilder::new().with_profile(GlProfile::Compatibility) };
         // SAFETY: as above
         let context = unsafe { display.create_context(&config, &api.build(Some(wh)))? };
-        let mut gl = Gl { display, config, context: Some(context.treat_as_possibly_current()), surface: None };
+        let mut gl = Gl { display, config, context: Some(context.treat_as_possibly_current()), surface: None, read: None };
         // SAFETY: as above
         unsafe { gl.set_surface(wh, w, h)? };
         // SAFETY: the context is current, so its functions can be loaded
         let renderer = unsafe { OpenGl::new_from_function_cstr(|s| gl.display.get_proc_address(s))? };
+        let read = gl.display.get_proc_address(c"glReadPixels");
+        // SAFETY: that is the signature of glReadPixels; a missing function is a null pointer, which is None
+        gl.read = unsafe { std::mem::transmute::<*const std::ffi::c_void, Option<ReadPixels>>(read) };
         Ok((gl, Canvas::new(renderer)?))
     }
     /// # Safety
@@ -59,5 +63,12 @@ impl Gl {
         self.surface = None;
     }
     pub fn resize(&self, w: u32, h: u32) { if let (Some(s), Some(c)) = (&self.surface, &self.context) { let (w, h) = size(w, h); s.resize(c, w, h) } }
+    /// A pixel of the finished frame, counted from the bottom left. Makes the GPU finish first, so not for every frame.
+    pub fn pixel(&self, x: i32, y: i32) -> [u8; 4] {
+        let mut p = [0u8; 4];
+        // SAFETY: the context is current on this thread and one RGBA pixel fits the buffer
+        if let Some(read) = self.read { unsafe { read(x, y, 1, 1, 0x1908, 0x1401, p.as_mut_ptr().cast()) } }
+        p
+    }
     pub fn swap(&self) -> bool { matches!((&self.surface, &self.context), (Some(s), Some(c)) if s.swap_buffers(c).is_ok()) }
 }

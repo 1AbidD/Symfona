@@ -40,7 +40,7 @@ impl Theme for T {
     fn get_words(&self) -> [(&'static str, &'static str); 2] { [("Celup", "Dye"), ("Selesai", "Done")] }
     fn look(&self) -> Look { Look { r: 4., nav_h: 56., line: hex(0xC9B48C), head: 36., mini: [hex(R), hex(P)], ..look(L, N, 0x5B4630, R, P, 0xE9DABB, H, B, X) } }
     fn pal(&self) -> [C; 4] { [hex(R), hex(N), hex(P), hex(G)] }
-    fn player_top(&self, a: &App, _: &mut Ui) -> C { a.now.song.as_ref().map_or(hex(R), |s| hex(DYE[(seed(&s.title) >> 5) as usize % 5][0])) }
+    fn player_top(&self, _: &App, _: &mut Ui) -> C { hex(N) }
     fn blank(&self, u: &mut Ui, x: f32, y: f32, s: f32, sd: u64) { cloth(u, x, y, s, s, sd, if s < 60. { s / 2. } else { s / 4. }, true) }
     fn field(&self, u: &mut Ui, a: &mut App, y: f32, value: &str, hint: &str) -> (f32, u8) {
         let l = self.look();
@@ -76,7 +76,7 @@ impl Theme for T {
         let (l, foot, tops) = (self.look(), a.foot(u), a.tops.clone());
         u.scroll(id("home", 0), 0., 0., W, u.h, |u| {
             let t = u.top;
-            u.fit(20., t + 50., 34., a.say("Kain minggu ini", "This week's cloth"), H, l.ink, 320., A::L);
+            u.fit(20., t + 50., 34., a.say("Kain minggu ini", "This week's cloth"), H, l.ink, 272., A::L);
             let mut y = t + 82.;
             for (r, row) in tops.chunks(2).enumerate().take(18) {
                 if u.vis(y - 10., 264.) {
@@ -113,6 +113,7 @@ impl Theme for T {
         // dye soaks outward from the middle of the next motif
         let (x, y, g) = (part as f32 * cell, whole as f32 * cell, cell * smooth(done.fract()));
         u.clip(x + (cell - g) / 2., y + (cell - g) / 2., g, g, g / 2., |u| cloth(u, x, y, cell, cell, sd, cell, true));
+        u.rect(0., 0., W, t, hex(N)); // the phone's clock cannot be read on a pattern
         for (act, x) in [(Act::Close, 32.), (Act::Love, 284.), (Act::Queue, 328.)] { u.circ(x, t + 28., 20., hex(N)); ctl(u, a, act, x, t + 28., 23., hex(P), 2.) }
         u.rect(0., low - 2., W, u.h - low + 2., hex(N));
         let e = a.fresh(u);

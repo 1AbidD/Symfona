@@ -34,7 +34,7 @@ impl Theme for T {
         u.scroll(id("home", 0), 0., 0., W, u.h, |u| {
             let t = u.top;
             let (l1, l2) = if a.now.song.is_some() { (a.say("Lanjut dari", "Pick up"), a.say("yang tadi?", "where you left?")) } else { (a.say("Mau dengar", "What will"), a.say("apa hari ini?", "it be today?")) };
-            u.fit(20., t + 46., 36., l1, B, l.ink, 320., A::L);
+            u.fit(20., t + 46., 36., l1, B, l.ink, 272., A::L);
             u.fit(20., t + 84., 36., l2, B, l.ink, 320., A::L);
             let y = t + 106.;
             let p = { if u.tap(id("hero", 0), 20., y, 320., 216., a.say("Lanjut mendengarkan", "Keep listening")) { a.act(Act::Resume) } u.press(id("hero", 0)) };

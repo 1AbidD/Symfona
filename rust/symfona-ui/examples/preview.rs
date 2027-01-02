@@ -32,12 +32,16 @@ fn library() -> Library {
 fn found(t: &str, sub: &str, state: u8, part: f32, mb: f32, ms: i64) -> Found { Found { key: t.into(), title: t.into(), sub: sub.into(), right: String::new(), state, part, art: 0, mb, ms } }
 
 fn set(s: &mut Stage, screen: &str) {
-    let lib = library();
+    let mut lib = library();
+    // the home screen leads with the album played most
+    if screen == "home-long" { lib.albums[4].plays = 99 }
+    if screen == "home-jp" { lib.albums[5].plays = 99; lib.albums[5].title = "TVアニメ「時々ボソッとロシア語でデレる隣のアーリャさん」".into() }
     let q: Vec<Song> = lib.songs[0..6].to_vec();
     let long = screen.ends_with("-long");
     let i = if long { 0 } else { 2 };
     let mut q = q;
     if long { q[0] = lib.songs[13].clone() }
+    if screen == "player-jp" { q[2].title = "時々ボソッとロシア語でデレる隣のアーリャさん".into() }
     if screen.starts_with("queue") { for s in &mut q { s.stream = true } }
     s.take(Msg::Now(Now { song: Some(q[i].clone()), playing: true, pos: q[i].ms * 366 / 1000, ms: q[i].ms, loved: true, index: i as i32, queue: q, timer: 660_000, timer_all: 1_800_000, note: "FLAC, 44,1 kHz".into(), ..Now::default() }));
     s.take(Msg::Library(lib));
@@ -47,7 +51,7 @@ fn set(s: &mut Stage, screen: &str) {
     s.take(Msg::Typing("kota senja".into()));
     let a = &mut s.app;
     (a.pages, a.open, a.tab, a.lib_tab) = (vec![], false, 0, 0);
-    match screen.trim_end_matches("-long") {
+    match screen.trim_end_matches("-long").trim_end_matches("-jp") {
         "player" => a.open = true, "search" => a.tab = 1, "library" => a.tab = 2, "songs" => (a.tab, a.lib_tab) = (2, 1), "lists" => (a.tab, a.lib_tab) = (2, 2), "loads" => a.tab = 3,
         "album" => a.pages.push(Page::Album("Night Bus".into())), "queue" => a.pages.push(Page::Queue), "themes" => a.pages.push(Page::Themes), "playlist" => a.pages.push(Page::List(2)), _ => {}
     }
@@ -63,7 +67,7 @@ impl ApplicationHandler for P {
         // SAFETY: the window outlives everything below
         let (gl, cv) = unsafe { Gl::new(win.display_handle().expect("display").as_raw(), win.window_handle().expect("handle").as_raw(), w, h) }.expect("gl");
         let mut s = Stage::new(cv);
-        s.resize(w, h, (72., 32.));
+        s.resize(w, h, (72., std::env::var("BOT").ok().and_then(|b| b.parse().ok()).unwrap_or(32.)));
         s.app.env.indonesian = true;
         s.app.env.clock = "21:40".into();
         for k in [2i64, 3] { for big in [false, true] {

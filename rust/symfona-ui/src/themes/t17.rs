@@ -78,7 +78,7 @@ impl Theme for T {
         let (foot, tops) = (a.foot(u), a.tops.clone());
         u.scroll(id("home", 0), 0., 0., W, u.h, |u| {
             let t = u.top;
-            u.fit(20., t + 46., 26., a.say("Struk tersimpan", "Saved receipts"), B, hex(0xFFFFFF), 320., A::L);
+            u.fit(20., t + 46., 26., a.say("Struk tersimpan", "Saved receipts"), B, hex(0xFFFFFF), 272., A::L);
             let y = t + 64.;
             // pay and go
             if let Some(s) = a.song().cloned() {

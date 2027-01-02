@@ -61,7 +61,7 @@ impl Theme for T {
         let (l, foot, tops) = (self.look(), a.foot(u), a.tops.clone());
         u.scroll(id("home", 0), 0., 0., W, u.h, |u| {
             let t = u.top;
-            u.fit(20., t + 46., 34., a.say("Mau dengar apa?", "What to play?"), B, l.ink, 320., A::L);
+            u.fit(20., t + 46., 34., a.say("Mau dengar apa?", "What to play?"), B, l.ink, 272., A::L);
             let name = a.song().map(|s| format!("{} {}", a.say("Lanjut", "Resume"), s.title)).unwrap_or_default();
             bar(u, a, Act::Resume, 20., t + 72., 320., 84., 22., &name, Some(Y), N);
             let mix = format!("{} {}", a.say("Acak", "Shuffle"), a.count(a.lib.songs.len()));

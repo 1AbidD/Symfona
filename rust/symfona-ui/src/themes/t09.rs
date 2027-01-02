@@ -56,6 +56,7 @@ impl Theme for T {
         }
         u.rect(20., 79., 320., 1., l.line);
     }
+    fn gear(&self, a: &App, u: &mut Ui) -> (f32, C) { (34., a.tops.first().map(|h| (h.art, h.seed)).map_or(self.look().ink, |(art, s)| pair(u, art, s).1)) }
     fn home(&self, u: &mut Ui, a: &mut App) {
         let (l, foot, tops) = (self.look(), a.foot(u), a.tops.clone());
         let Some(h) = tops.first().cloned() else { return };
@@ -72,7 +73,7 @@ impl Theme for T {
                 u.art_circ(h.art, cx, cy, r, |u| { u.circ(cx, cy, r, ink); for k in [0.82, 0.62, 0.42] { u.ring(cx, cy, r * k, 5., bg) } });
                 u.at(0., t + off * 0.12, 1., |u| u.path("M0 396V318q90 -60 180 -18t180 -36v140z", mix(bg, hex(0), 0.3)));
             });
-            u.para(20., t + 68., 64., 38., 0.94, &h.title, H, ink, 320., 3, A::L);
+            u.para(20., t + 68., 64., 30., 1.02, &h.title, H, ink, 272., 3, A::L);
             let on = if lum(bg) > 0.3 { hex(0xFFFFFF) } else { ink };
             u.fit(20., tall - 42., 16., &h.artist, X, on, 250., A::L);
             u.fit(20., tall - 19., 16., &format!("{}, {}", a.count(h.n), mmss(h.ms)), X, on, 250., A::L);
@@ -118,7 +119,7 @@ impl Theme for T {
         let room = low - t - 50.;
         let r = (room * 0.3).clamp(84., 128.);
         // a long title sits whole under the picture, a short one runs through it
-        let first = low - 14. - (lines.len() as f32 - 1.) * size * 0.96 - size * 0.8;
+        let first = low - 14. - (lines.len() as f32 - 1.) * size * 1.04 - size * 0.8;
         let cy = if size > 0. && lines.len() > 1 { (t + 50. + room * 0.5).min(first - r - 10.) } else { t + 50. + room * 0.5 };
         let art = |u: &mut Ui| {
             let r = r * lerp(0.86, 1., e);
@@ -134,8 +135,8 @@ impl Theme for T {
             u.fade(e, |u| u.text(348. + 20. * (1. - e), cy + r + s2 * 0.34, s2, &lines[1], H, ink, A::R));
         } else {
             art(u);
-            let y = low - 14. - (lines.len() as f32 - 1.) * size * 0.96;
-            u.fade(e, |u| for (i, x) in lines.iter().enumerate() { u.fit(20., y + size * 0.96 * i as f32, size, x, H, ink, 322., A::L); });
+            let y = low - 14. - (lines.len() as f32 - 1.) * size * 1.04;
+            u.fade(e, |u| for (i, x) in lines.iter().enumerate() { u.fit(20., y + size * 1.04 * i as f32, size, x, H, ink, 322., A::L); });
         }
         u.fit(20., low + 32., 18., &s.artist, B, ink, 190., A::L);
         let note = a.now.note.clone();

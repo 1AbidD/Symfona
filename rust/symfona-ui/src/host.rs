@@ -3,7 +3,7 @@
 
 //! The C interface for the Android app. Calls only leave something in the inbox; the render thread does the work.
 
-use crate::{Stage, app::Msg, gl::Gl, ui::Touch};
+use crate::{Stage, app::Msg, gl::Gl, ui::{Touch, lum}};
 use raw_window_handle::{AndroidDisplayHandle, AndroidNdkWindowHandle, RawDisplayHandle, RawWindowHandle};
 use std::{collections::VecDeque, ffi::c_void, ptr::NonNull, sync::{Condvar, LazyLock, Mutex, MutexGuard}, time::{Duration, Instant}};
 
@@ -21,6 +21,7 @@ fn say(s: String) { OUT.0.lock().unwrap_or_else(|e| e.into_inner()).push_back(s)
 fn run() {
     let (born, mut stage, mut gl) = (Instant::now(), None::<Stage>, None::<Gl>);
     let (mut have, mut last, mut told, mut wait, mut unseen) = (None::<Window>, 0f64, 0f64, 0f32, false);
+    let (mut view, mut settle, mut dark) = (None, None::<f64>, None::<bool>);
     loop {
         let mut b = inbox();
         // sleep until something arrives or the next frame is due
@@ -57,6 +58,7 @@ fn run() {
         }
         let (Some(s), Some(g), Some(w)) = (&mut stage, &gl, have) else { continue };
         for m in msgs { s.take(m) }
+        if !art.is_empty() { view = None } // a cover may colour the screen
         for (k, big, aw, ah, px) in art { s.st.put_art(&mut s.cv, (k, big), aw, ah, &px) }
 
         let now = born.elapsed().as_secs_f64();
@@ -66,6 +68,16 @@ fn run() {
         let dt = if wait > 0.1 { tick } else if (raw - n * tick).abs() < 0.35 * tick { n * tick } else { raw }.min(0.05);
         wait = s.frame(&touches, now, dt);
         last = now;
+        // the phone's own buttons must stand out from what is drawn behind them: looked at once after each change of screen
+        let a = &s.app;
+        let seen = Some((a.env.theme, a.tab, a.open, a.pages.len(), a.now.song.as_ref().map(|s| s.id)));
+        if seen != view || unseen { view = seen; settle = Some(now + 0.6) }
+        if settle.is_some_and(|t| now >= t) {
+            settle = None;
+            let light = |x: u32| { let p = g.pixel((w.w * x / 4) as i32, (w.bot / 2.) as i32); lum(femtovg::Color::rgb(p[0], p[1], p[2])) };
+            let is = Some((light(1) + light(2) + light(3)) / 3. < 0.3);
+            if is != dark { dark = is; say(format!("nav\t{}", u8::from(is == Some(true)))) }
+        } else if settle.is_some() { wait = wait.min(0.2) }
         for e in s.app.out.drain(..) { say(e) }
         if !g.swap() { s.app.out.push("lost".into()) } else if std::mem::take(&mut unseen) { say("shown".into()) }
         // a still screen at once, a moving one now and then

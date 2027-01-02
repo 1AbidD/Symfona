@@ -68,7 +68,7 @@ impl Theme for T {
         let (l, foot, tops) = (self.look(), a.foot(u), a.tops.clone());
         u.scroll(id("home", 0), 0., 0., W, u.h, |u| {
             let t = u.top;
-            u.fit(20., t + 48., 40., a.say("Catatan putar,", "Listening notes,"), B, l.ink, 320., A::L);
+            u.fit(20., t + 48., 40., a.say("Catatan putar,", "Listening notes,"), B, l.ink, 272., A::L);
             let day = if a.env.day.is_empty() { a.say("hari ini", "today").to_owned() } else { a.env.day.clone() };
             u.fit(20., t + 90., 40., &day, B, l.ink, 320., A::L);
             let mut y = t + 128.;
@@ -171,7 +171,8 @@ impl Theme for T {
 /// Running text where `[...]` is highlighted. Returns where it ends.
 fn marked(u: &mut Ui, x: f32, y: f32, size: f32, lead: f32, text: &str, max: f32) -> f32 {
     let (space, mut cx, mut cy, mut on) = (u.width(size, "a b", X) - u.width(size, "ab", X), x, y, false);
-    for word in text.split_whitespace() {
+    for (glue, word) in words(text) {
+        if glue.is_empty() && cx > x { cx -= space }
         let (starts, ends) = (word.starts_with('['), word.contains(']'));
         on |= starts;
         let w: String = word.chars().filter(|c| !matches!(c, '[' | ']')).collect();

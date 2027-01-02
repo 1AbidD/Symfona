@@ -255,6 +255,28 @@ fn tones(px: &[RGBA8]) -> [C; 2] {
 }
 pub fn lum(c: C) -> f32 { 0.2126 * c.r * c.r + 0.7152 * c.g * c.g + 0.0722 * c.b * c.b }
 
+/// Chinese and Japanese characters: lines may end after any of them.
+pub fn cjk(c: char) -> bool { matches!(c, '\u{2E80}'..='\u{9FFF}' | '\u{F900}'..='\u{FAFF}' | '\u{FF00}'..='\u{FFEF}') }
+/// The parts a line can be broken between, each with what stands before it when it is not.
+pub fn words(s: &str) -> Vec<(&'static str, String)> {
+    let mut out: Vec<(&'static str, String)> = vec![];
+    for (i, w) in s.split_whitespace().enumerate() {
+        let (mut glue, mut part, mut before) = (if i > 0 { " " } else { "" }, String::new(), None::<char>);
+        for c in w.chars() {
+            // an opening bracket stays with what follows, closing marks and long vowels with what came before
+            let stays = matches!(c, '」' | '』' | '】' | '）' | '》' | '〉' | '、' | '。' | '！' | '？' | 'ー' | '々' | '・' | '：' | '～' | 'ッ' | 'ャ' | 'ュ' | 'ョ' | 'っ' | 'ゃ' | 'ゅ' | 'ょ' | ')' | ']' | '!' | '?');
+            if before.is_some_and(|b| (cjk(b) || cjk(c)) && !matches!(b, '「' | '『' | '【' | '（' | '《' | '〈' | '(' | '[')) && !stays {
+                out.push((glue, std::mem::take(&mut part)));
+                glue = "";
+            }
+            part.push(c);
+            before = Some(c);
+        }
+        out.push((glue, part));
+    }
+    out
+}
+
 /// Height of a capital in the display face, as a part of its size.
 pub const CAP: f32 = 0.8;
 impl<'a> Ui<'a> {
@@ -558,12 +580,12 @@ impl<'a> Ui<'a> {
         let mut size = size;
         loop {
             let mut out: Vec<String> = vec![];
-            for word in s.split_whitespace() {
+            for (glue, word) in words(s) {
                 if let Some(last) = out.last_mut() {
-                    let t = format!("{last} {word}");
+                    let t = format!("{last}{glue}{word}");
                     if self.width(size, &t, font) <= max { *last = t; continue }
                 }
-                out.push(word.to_owned());
+                out.push(word);
             }
             if out.is_empty() { out.push(String::new()) }
             let wide = out.iter().any(|l| self.width(size, l, font) > max);
@@ -724,6 +746,12 @@ pub fn parse(d: &str) -> Path {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn japanese_breaks_without_spaces() {
+        let w = |s| words(s).into_iter().map(|(g, w)| format!("{g}{w}")).collect::<Vec<_>>().join("|");
+        assert_eq!(w("Night Bus"), "Night| Bus");
+        assert_eq!(w("TVアニメ「時々」 OP"), "TV|ア|ニ|メ|「時々」| OP");
+    }
     #[test]
     fn svg_paths() {
         use femtovg::Verb;

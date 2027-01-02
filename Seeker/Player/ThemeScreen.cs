@@ -70,7 +70,7 @@ namespace Seeker.Player
         const int PageHome = 0, PageTransfers = 2, PageBrowse = 3, PageLibrary = 4;
 
         static ThemeScreen current;
-        static bool lightIcons;
+        static bool lightIcons, lightButtons;
         /// <summary>How to read each cover Rust may ask for.</summary>
         static readonly Dictionary<long, Func<Context, int, Bitmap>> arts = new Dictionary<long, Func<Context, int, Bitmap>>();
         static readonly SemaphoreSlim artGate = new SemaphoreSlim(3);
@@ -85,6 +85,7 @@ namespace Seeker.Player
         FrameLayout root;
         SurfaceView surface;
         View cover, anchor;
+        Android.Graphics.Drawables.Drawable plain;
         EditText entry;
         LibraryObserver observer;
         bool started, visiting, settingText, keyboardSeen;
@@ -131,6 +132,7 @@ namespace Seeker.Player
             // the themes are drawn for a phone held upright; a tablet has room either way
             if (activity.Resources.Configuration.SmallestScreenWidthDp < 600) { activity.RequestedOrientation = ScreenOrientation.Portrait; }
             StatusIcons(lightIcons);
+            NavigationBar(lightButtons);
             back.Enabled = true;
             if (started) { Resume(); }
         }
@@ -182,6 +184,7 @@ namespace Seeker.Player
             root.Visibility = ViewStates.Gone;
             classic.Visibility = ViewStates.Visible;
             StatusIcons(!LightTheme());
+            NavigationBar(!LightTheme(), true);
         }
 
         bool LightTheme() => (activity.Resources.Configuration.UiMode & Android.Content.Res.UiMode.NightMask) != Android.Content.Res.UiMode.NightYes;
@@ -238,6 +241,16 @@ namespace Seeker.Player
         void StatusIcons(bool light)
         {
             WindowCompat.GetInsetsController(activity.Window, activity.Window.DecorView).AppearanceLightStatusBars = !light;
+        }
+
+        /// <summary>The theme shows behind the phone's own buttons, without the grey strip Android puts there.</summary>
+        void NavigationBar(bool light, bool strip = false)
+        {
+            if (OperatingSystem.IsAndroidVersionAtLeast(29)) { activity.Window.NavigationBarContrastEnforced = strip; }
+            // since Android 15 a light window background forces dark buttons, whatever is asked for below
+            plain ??= activity.Window.DecorView.Background;
+            activity.Window.SetBackgroundDrawable(strip || !light ? plain : new Android.Graphics.Drawables.ColorDrawable(Color.Black));
+            WindowCompat.GetInsetsController(activity.Window, activity.Window.DecorView).AppearanceLightNavigationBars = !light;
         }
 
         // ---- the activity's life ----
@@ -466,6 +479,10 @@ namespace Seeker.Player
                     lightIcons = e[1] == "1";
                     if (Covers) { StatusIcons(lightIcons); }
                     activity.GetSharedPreferences(PrefsName, FileCreationMode.Private).Edit().PutInt(ColorKey, unchecked((int)(0xFF000000 | Convert.ToUInt32(e[2], 16)))).Apply();
+                    break;
+                case "nav":
+                    lightButtons = e[1] == "1";
+                    if (Covers) { NavigationBar(lightButtons); }
                     break;
                 case "shown": cover.Visibility = ViewStates.Gone; break;
                 case "exit": activity.MoveTaskToBack(true); break;

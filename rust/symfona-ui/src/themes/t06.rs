@@ -59,7 +59,7 @@ impl Theme for T {
         let (l, foot, tops) = (self.look(), a.foot(u), a.tops.clone());
         u.scroll(id("home", 0), 0., 0., W, u.h, |u| {
             let t = u.top;
-            u.para(20., t + 46., 32., 26., 1.15, a.say("Tidur sambil dengar apa?", "What to fall asleep to?"), B, l.ink, 320., 2, A::L);
+            u.para(20., t + 46., 32., 26., 1.15, a.say("Tidur sambil dengar apa?", "What to fall asleep to?"), B, l.ink, 272., 2, A::L);
             let y = t + 106.;
             let hit = u.tap(id("hero", 0), 20., y, 320., 150., a.say("Lanjut mendengarkan", "Keep listening"));
             if hit { a.act(Act::Resume) }
