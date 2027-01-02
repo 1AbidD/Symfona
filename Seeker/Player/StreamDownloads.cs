@@ -219,6 +219,7 @@ namespace Seeker.Player
                 catch (Exception ex)
                 {
                     failed++;
+                    StreamAudio.Forget(song.StreamId);
                     Logger.Debug("stream download failed for " + song.Title + ": " + ex.Message);
                     int why = PlayerService.StreamsDown(ex);
                     if (why != 0)
@@ -262,8 +263,7 @@ namespace Seeker.Player
         {
             string folder = Clean(string.Join(" - ", new[] { song.Artist, song.Album }.Where(p => !string.IsNullOrWhiteSpace(p))));
             if (folder.Length == 0) { folder = "YouTube Music"; }
-            var manifest = await PlayerService.Youtube.Videos.Streams.GetManifestAsync(song.StreamId);
-            var audio = PlayerService.BestAudio(manifest);
+            var audio = await StreamAudio.Find(song.StreamId);
             bool mp4 = audio.Container == YoutubeExplode.Videos.Streams.Container.Mp4;
             string name = Clean(song.Title) + (mp4 ? ".m4a" : ".webm");
             long existing = Find(context, folder, name);
@@ -272,7 +272,7 @@ namespace Seeker.Player
             string temp = Path.Combine(context.CacheDir.AbsolutePath, Guid.NewGuid().ToString("N") + (mp4 ? ".m4a" : ".webm"));
             try
             {
-                await PlayerService.Youtube.Videos.Streams.DownloadAsync(audio, temp, new Arrived());
+                await StreamAudio.Youtube.Videos.Streams.DownloadAsync(audio, temp, new Arrived());
                 if (mp4) { await Tag(temp, song); } // the library reads title, artist, album and cover from these tags
                 return await Publish(context, temp, folder, name, mp4 ? "audio/mp4" : "audio/webm");
             }

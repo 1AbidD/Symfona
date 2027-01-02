@@ -1,5 +1,7 @@
 /*
  * Copyright (c) 2026 Arsen
+ * Copyright (c) 2027 Symfona contributors
+ * Modified: a tile can have a menu, by holding it
  *
  * This file is part of MusicBay
  *
@@ -76,6 +78,10 @@ namespace Seeker.Player
             {
                 holder.More.Visibility = onMore == null ? ViewStates.Gone : ViewStates.Visible;
                 holder.More.Click += (s, e) => { if (holder.BindingAdapterPosition >= 0) { onMore(holder.More, holder.BindingAdapterPosition); } };
+            }
+            else if (onMore != null)
+            {
+                row.LongClick += (s, e) => { if (holder.BindingAdapterPosition >= 0) { onMore(row, holder.BindingAdapterPosition); } };
             }
             return holder;
         }

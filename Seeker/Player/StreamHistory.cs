@@ -1,5 +1,7 @@
 /*
  * Copyright (c) 2026 Arsen
+ * Copyright (c) 2027 Symfona contributors
+ * Modified: songs and albums can be removed, one or all
  *
  * This file is part of MusicBay
  *
@@ -19,6 +21,7 @@
 
 using Android.Content;
 using Common;
+using Google.Android.Material.Dialog;
 using Seeker.Helpers;
 using System;
 using System.Collections.Generic;
@@ -65,6 +68,29 @@ namespace Seeker.Player
             var albums = Albums(context).Where(a => a.BrowseId != album.BrowseId).Prepend(album).Take(MaxItems);
             Write(context, AlbumsKey, albums.Select(a => new JsonObject { ["id"] = a.BrowseId, ["title"] = a.Title, ["artist"] = a.Artist, ["art"] = a.ThumbUrl }));
         }
+
+        public static void Remove(Context context, Song song)
+        {
+            Write(context, SongsKey, Read(context, SongsKey).Where(n => (string)n["id"] != song.StreamId).Select(n => (JsonObject)n.DeepClone()));
+        }
+
+        public static void RemoveAlbum(Context context, YtItem album)
+        {
+            Write(context, AlbumsKey, Read(context, AlbumsKey).Where(n => (string)n["id"] != album.BrowseId).Select(n => (JsonObject)n.DeepClone()));
+        }
+
+        /// <summary>Asks first, then forgets every song and album.</summary>
+        public static void ConfirmClear(Context context, Action cleared) =>
+            new MaterialAlertDialogBuilder(context)
+                .SetTitle(Resource.String.stream_history_clear)
+                .SetMessage(Resource.String.stream_history_clear_message)
+                .SetPositiveButton(Resource.String.stream_history_clear_confirm, (s, e) =>
+                {
+                    context.GetSharedPreferences(PrefsName, FileCreationMode.Private).Edit().Remove(SongsKey).Remove(AlbumsKey).Apply();
+                    cleared();
+                })
+                .SetNegativeButton(Android.Resource.String.Cancel, (s, e) => { })
+                .Show();
 
         // JsonNode rather than serializing objects: the trimmed release build has no reflection-based serialization
         static IEnumerable<JsonNode> Read(Context context, string key)

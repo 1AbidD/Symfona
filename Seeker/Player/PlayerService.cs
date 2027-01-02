@@ -3,7 +3,7 @@
  * Copyright (c) 2026 MusicBay contributors
  * Modified: songs carry the date they were added, for sorting the library; a stream the player rejects says so instead of skipping silently; a refusal by YouTube or a lost connection stops the queue
  * Copyright (c) 2027 Symfona contributors
- * Modified: the sleep timer can stop at the end of the album; a jump within a song is announced
+ * Modified: the sleep timer can stop at the end of the album; a jump within a song is announced; streams start faster and the next one is found ahead
  *
  * This file is part of MusicBay
  *
@@ -165,6 +165,7 @@ namespace Seeker.Player
         public static PlayerService Instance;
 
         MediaPlayer player;
+        StreamAudio.Source stream; // what the player reads from when the song is streamed
         bool prepared;
         bool pausedByFocusLoss;
         int resumeAtMs;
@@ -244,7 +245,7 @@ namespace Seeker.Player
             if (song.StreamId == null) { MediaLibrary.AddRecent(this, song.Id); } else { StreamHistory.Add(this, song); }
             LoadSessionArt(song);
 
-            player?.Release();
+            ReleasePlayer();
             prepared = false;
             player = new MediaPlayer();
             var attributes = new AudioAttributes.Builder()
@@ -259,15 +260,15 @@ namespace Seeker.Player
                 if (resumeAtMs > 0) { player.SeekTo(resumeAtMs); resumeAtMs = 0; }
                 if (RequestFocus()) { StartPlayer(); Playback.IsPlaying = true; }
                 Refresh();
+                FindNext();
             };
-            player.Completion += (s, e) => { if (SleepTimer.EndsWith(song)) { Stop(); } else if (Playback.Repeat == Playback.RepeatMode.One) { StartCurrent(); } else { Advance(1); } };
+            player.Completion += (s, e) => { if (stream?.Failed == true) { StreamLost(song); } else if (SleepTimer.EndsWith(song)) { Stop(); } else if (Playback.Repeat == Playback.RepeatMode.One) { StartCurrent(); } else { Advance(1); } };
             // an unplayable file must not stall the queue
             player.Error += (s, e) =>
             {
                 e.Handled = true;
                 Logger.Debug("player failed on " + song.Title + ": " + e.What + " " + e.Extra);
-                if (song.StreamId != null) { Toast.MakeText(this, GetString(Resource.String.stream_failed, song.Title), ToastLength.Short).Show(); }
-                Advance(1, skipUnplayable: true);
+                if (song.StreamId != null) { StreamLost(song); } else { Advance(1, skipUnplayable: true); }
             };
             if (song.StreamId != null)
             {
@@ -289,19 +290,10 @@ namespace Seeker.Player
             Refresh();
         }
 
-        internal static readonly YoutubeExplode.YoutubeClient Youtube = new YoutubeExplode.YoutubeClient(new System.Net.Http.HttpClient(new System.Net.Http.SocketsHttpHandler()));
-
-        // AAC in MP4 plays on every Android version; opus in WebM only when no MP4 stream is offered
-        internal static YoutubeExplode.Videos.Streams.IStreamInfo BestAudio(YoutubeExplode.Videos.Streams.StreamManifest manifest) =>
-            manifest.GetAudioOnlyStreams()
-                .OrderByDescending(s => s.Container == YoutubeExplode.Videos.Streams.Container.Mp4)
-                .ThenByDescending(s => s.Bitrate.BitsPerSecond)
-                .First();
-
         /// <summary>The message for a failure every other song would meet too, or 0 when only this song is at fault. Going on would just send YouTube more requests.</summary>
         internal static int StreamsDown(Exception ex) =>
             // the library has no exception of its own for YouTube's "Sign in to confirm you're not a bot"
-            ex is YoutubeExplode.Exceptions.RequestLimitExceededException || ex.Message.Contains("not a bot") ? Resource.String.stream_blocked
+            ex is StreamRefusedException || ex is YoutubeExplode.Exceptions.RequestLimitExceededException || ex.Message.Contains("not a bot") ? Resource.String.stream_blocked
             : ex is System.Net.Http.HttpRequestException ? Resource.String.stream_search_failed
             : 0;
 
@@ -309,14 +301,13 @@ namespace Seeker.Player
         {
             try
             {
-                // off the main thread: Android's HTTP handler connects on the calling thread
                 var watch = System.Diagnostics.Stopwatch.StartNew();
-                var manifest = await Task.Run(async () => await Youtube.Videos.Streams.GetManifestAsync(song.StreamId));
-                Logger.Debug("stream manifest in " + watch.ElapsedMilliseconds + " ms");
-                var audio = BestAudio(manifest);
+                var audio = await StreamAudio.Find(song.StreamId);
+                Logger.Debug("stream found in " + watch.ElapsedMilliseconds + " ms");
                 if (player != target) { return; } // skipped to another song meanwhile
                 song.StreamFormat = (audio.Container == YoutubeExplode.Videos.Streams.Container.Mp4 ? "AAC" : "Opus") + " · " + (int)audio.Bitrate.KiloBitsPerSecond + " kbps";
-                target.SetDataSource(audio.Url);
+                stream = new StreamAudio.Source(audio);
+                target.SetDataSource(stream);
                 target.PrepareAsync();
             }
             catch (Exception ex)
@@ -330,9 +321,30 @@ namespace Seeker.Player
                     Stop(); // the song stays current, so Play tries it again
                     return;
                 }
-                Toast.MakeText(this, GetString(Resource.String.stream_failed, song.Title), ToastLength.Short).Show();
-                Advance(1, skipUnplayable: true);
+                StreamLost(song);
             }
+        }
+
+        void StreamLost(Song song)
+        {
+            StreamAudio.Forget(song.StreamId);
+            Toast.MakeText(this, GetString(Resource.String.stream_failed, song.Title), ToastLength.Short).Show();
+            Advance(1, skipUnplayable: true);
+        }
+
+        // asks YouTube where the next song is while this one plays, so it follows without a gap
+        void FindNext()
+        {
+            int next = ShuffleOrder.Step(Playback.Index, 1, Playback.Queue.Count, Playback.Repeat == Playback.RepeatMode.All);
+            if (next >= 0 && Playback.Queue[next].StreamId is string id) { _ = StreamAudio.Find(id); }
+        }
+
+        void ReleasePlayer()
+        {
+            stream?.Stop();
+            stream = null;
+            player?.Release();
+            player = null;
         }
 
         void StartPlayer()
@@ -540,8 +552,7 @@ namespace Seeker.Player
             UnregisterReceiver(noisyReceiver);
             session.Release();
             Eq.Release();
-            player?.Release();
-            player = null;
+            ReleasePlayer();
             Instance = null;
             Playback.IsPlaying = false;
             Playback.RaiseChanged();

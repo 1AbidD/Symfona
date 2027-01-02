@@ -48,6 +48,21 @@ namespace UnitTestCommon
         }
 
         [Test]
+        public void SearchVideosAreSongs()
+        {
+            var videos = YtMusic.ParseSearch(Data("search_videos"), YtKind.Video);
+            Assert.That(videos, Has.Count.EqualTo(3));
+            var first = videos[0];
+            Assert.That(first.Kind, Is.EqualTo(YtKind.Video));
+            Assert.That(first.Title, Is.EqualTo("Somebody's Pleasure - Aziz hedra [Speed Up] (Lyrics)"));
+            Assert.That(first.VideoId, Is.EqualTo("XwzyYMA8YXw"));
+            Assert.That(first.Artist, Is.EqualTo("Morgan Arthur"));
+            Assert.That(first.Album, Is.Empty);
+            Assert.That(first.DurationMs, Is.EqualTo((3 * 60 + 7) * 1000));
+            Assert.That(videos.All(v => v.ThumbUrl != null), Is.True);
+        }
+
+        [Test]
         public void SearchAlbumsAndArtists()
         {
             var album = YtMusic.ParseSearch(Data("search_albums"), YtKind.Album)[0];

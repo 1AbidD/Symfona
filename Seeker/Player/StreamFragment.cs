@@ -3,7 +3,7 @@
  * Copyright (c) 2026 MusicBay contributors
  * Modified: failed requests are logged in full
  * Copyright (c) 2027 Symfona contributors
- * Modified: other people's playlists by search or pasted link; its notices are shared with the themes
+ * Modified: other people's playlists by search or pasted link; songs uploaded as videos; the history can be cleared; its notices are shared with the themes
  *
  * This file is part of MusicBay
  *
@@ -57,14 +57,14 @@ namespace Seeker.Player
         const int MinAlbumColumnDp = 160;
         const int SignInRequest = 9201;
 
-        // The first segment is "Recently played" before a search and "All" during one; Playlists are the account's before and everyone's during.
-        enum Section { First, Albums, Playlists }
+        // The first segment is "Recently played" before a search and "All" during one; Playlists are the account's before and everyone's during. Videos are there only during one.
+        enum Section { First, Albums, Playlists, Videos }
 
         RecyclerView list;
         TextView message, count;
         Button messageAction;
         ImageButton action, clearSearch, account;
-        RadioButton firstChip;
+        RadioButton firstChip, videosChip;
         RadioGroup sections;
         EditText search;
         Section section = Section.First;
@@ -107,12 +107,14 @@ namespace Seeker.Player
 
             list.AddItemDecoration(new InsetDivider(Context));
             firstChip = view.FindViewById<RadioButton>(Resource.Id.library_chip_songs);
-            view.FindViewById(Resource.Id.library_chip_artists).Visibility = ViewStates.Gone;
+            videosChip = view.FindViewById<RadioButton>(Resource.Id.library_chip_artists); // the layout is the library's
+            videosChip.SetText(Resource.String.stream_videos);
             sections = view.FindViewById<RadioGroup>(Resource.Id.library_sections);
             sections.CheckedChange += (s, e) =>
             {
                 var picked = e.CheckedId == Resource.Id.library_chip_albums ? Section.Albums
                     : e.CheckedId == Resource.Id.library_chip_playlists ? Section.Playlists
+                    : e.CheckedId == Resource.Id.library_chip_artists ? Section.Videos
                     : Section.First;
                 if (picked == section) { return; }
                 section = picked;
@@ -212,6 +214,8 @@ namespace Seeker.Player
         void UpdateSections()
         {
             firstChip.SetText(Searching ? Resource.String.stream_all : Resource.String.home_recently_played);
+            videosChip.Visibility = Searching ? ViewStates.Visible : ViewStates.Gone;
+            if (!Searching && section == Section.Videos) { firstChip.Checked = true; }
         }
 
         void SubmitSearch()
@@ -260,7 +264,7 @@ namespace Seeker.Player
             long current = Playback.Current?.Id ?? -1;
             if (current == highlightedSongId) { return; }
             highlightedSongId = current;
-            if (section == Section.First) { list.GetAdapter()?.NotifyDataSetChanged(); }
+            if (section == Section.First || section == Section.Videos) { list.GetAdapter()?.NotifyDataSetChanged(); }
         }
 
         void HideKeyboard()
@@ -297,6 +301,11 @@ namespace Seeker.Player
                     var albums = await YtMusic.SearchAsync(query, YtKind.Album, token);
                     if (!token.IsCancellationRequested && IsAdded) { ShowCards(albums, GetString(Resource.String.library_no_results, query)); }
                 }
+                else if (loading == Section.Videos)
+                {
+                    var videos = await YtMusic.SearchAsync(query, YtKind.Video, token);
+                    if (!token.IsCancellationRequested && IsAdded) { ShowAll(query, videos, new List<YtItem>()); }
+                }
                 else
                 {
                     // both at once: songs and albums are separate searches on YouTube Music
@@ -318,11 +327,27 @@ namespace Seeker.Player
         void ShowRecent()
         {
             var recent = songs = StreamHistory.All(Context);
-            if (recent.Count == 0) { Show(GetString(Resource.String.stream_intro)); return; }
+            void Clear() => StreamHistory.ConfirmClear(Context, () => { if (IsAdded && !Searching) { Load(); } });
+            if (recent.Count == 0)
+            {
+                bool albums = StreamHistory.Albums(Context).Count > 0;
+                Show(GetString(Resource.String.stream_intro), albums ? GetString(Resource.String.stream_history_clear) : null, Clear);
+                return;
+            }
             int edge = (int)(12 * Resources.DisplayMetrics.Density); // as Home's tiles
             list.SetPadding(edge, 0, edge, list.PaddingBottom);
-            list.SetLayoutManager(new GridLayoutManager(Context, 2));
-            list.SetAdapter(new SongAdapter(recent, position => Playback.Play(Context, recent, position), null, Resource.Layout.card_quick));
+            var grid = new GridLayoutManager(Context, 2);
+            grid.SetSpanSizeLookup(new LastRowWide(recent.Count));
+            list.SetLayoutManager(grid);
+            list.SetAdapter(new ConcatAdapter(
+                new SongAdapter(recent, position => Playback.Play(Context, recent, position), null, Resource.Layout.card_quick, (tile, position) =>
+                    SongActions.ShowMenu(Context, tile, recent[position], null, (GetString(Resource.String.stream_history_remove), () => { StreamHistory.Remove(Context, recent[position]); Load(); }))),
+                new SingleViewAdapter(Resource.Layout.row_text_button, v =>
+                {
+                    var button = v.FindViewById<Button>(Resource.Id.row_button);
+                    button.SetText(Resource.String.stream_history_clear);
+                    if (!button.HasOnClickListeners) { button.Click += (s, e) => Clear(); }
+                })));
             ShowList(GetString(Resource.String.home_recently_played), true);
         }
 
@@ -344,7 +369,7 @@ namespace Seeker.Player
             }
             if (visible.Count > 0)
             {
-                parts.Add(new SingleViewAdapter(Resource.Layout.row_section_title, v => ((TextView)v).SetText(Resource.String.library_songs)));
+                parts.Add(new SingleViewAdapter(Resource.Layout.row_section_title, v => ((TextView)v).SetText(section == Section.Videos ? Resource.String.stream_videos : Resource.String.library_songs)));
                 parts.Add(new SongAdapter(visible, position => Playback.Play(Context, visible, position), position => visible[position].Id == Playback.Current?.Id,
                     Resource.Layout.row_song, (anchor, position) => SongActions.ShowMenu(Context, anchor, visible[position])));
             }
@@ -405,6 +430,14 @@ namespace Seeker.Player
             if (songs.Count == 0) { return; }
             Playback.Shuffle = true;
             Playback.Play(Context, songs, new Random().Next(songs.Count));
+        }
+
+        // the button under the two columns of tiles
+        class LastRowWide : GridLayoutManager.SpanSizeLookup
+        {
+            readonly int tiles;
+            public LastRowWide(int tiles) { this.tiles = tiles; }
+            public override int GetSpanSize(int position) => position < tiles ? 1 : 2;
         }
 
         /// <summary>One view from a layout, for section titles and the album row inside a <see cref="ConcatAdapter"/>.</summary>

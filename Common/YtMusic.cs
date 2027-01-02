@@ -3,7 +3,7 @@
  * Copyright (c) 2026 MusicBay contributors
  * Modified: a region YouTube Music refuses falls back to US; repeated cookie names are accepted
  * Copyright (c) 2027 Symfona contributors
- * Modified: playlist search, links and titles
+ * Modified: playlist search, links and titles; songs uploaded as videos
  *
  * This file is part of MusicBay
  *
@@ -36,7 +36,8 @@ using System.Threading.Tasks;
 
 namespace Common
 {
-    public enum YtKind { Song, Album, Artist, Playlist }
+    /// <summary>A video is a song uploaded as one, such as a fan's sped-up version. Only its sound is used.</summary>
+    public enum YtKind { Song, Album, Artist, Playlist, Video }
 
     public class YtItem
     {
@@ -60,6 +61,7 @@ namespace Common
         static readonly Dictionary<YtKind, string> SearchFilters = new Dictionary<YtKind, string>
         {
             { YtKind.Song, "EgWKAQIIAWoMEA4QChADEAQQCRAF" },
+            { YtKind.Video, "EgWKAQIQAWoMEA4QChADEAQQCRAF" },
             { YtKind.Album, "EgWKAQIYAWoMEA4QChADEAQQCRAF" },
             { YtKind.Artist, "EgWKAQIgAWoMEA4QChADEAQQCRAF" },
             { YtKind.Playlist, "EgeKAQQoAEABagwQDhAKEAMQBBAJEAU=" }, // made by listeners; YouTube's own are a separate filter
@@ -246,7 +248,7 @@ namespace Common
             }).Where(Playable).ToList();
         }
 
-        static bool Playable(YtItem item) => item.Kind == YtKind.Song ? item.VideoId != null : item.BrowseId != null;
+        static bool Playable(YtItem item) => item.Kind == YtKind.Song || item.Kind == YtKind.Video ? item.VideoId != null : item.BrowseId != null;
 
         static YtItem ParseItem(JsonElement item, YtKind kind)
         {
@@ -267,7 +269,8 @@ namespace Common
             switch (kind)
             {
                 case YtKind.Song:
-                    result.Artist = parts.FirstOrDefault() ?? "";
+                case YtKind.Video:
+                    result.Artist = parts.FirstOrDefault()?.Trim() ?? "";
                     result.Album = AlbumRun(columns) ?? "";
                     string? duration = item.TryGetProperty("fixedColumns", out var fixedColumns)
                         ? fixedColumns.EnumerateArray().Select(c => Get(c, "musicResponsiveListItemFixedColumnRenderer", "text")).Select(t => t is JsonElement e ? Runs(e) : "").FirstOrDefault()

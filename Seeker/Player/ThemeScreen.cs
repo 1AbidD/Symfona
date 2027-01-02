@@ -544,7 +544,7 @@ namespace Seeker.Player
             popup.Show();
         }
 
-        public void SongMenu(Song song) => SongActions.ShowMenu(activity, anchor, song);
+        public void SongMenu(Song song, params (string Text, Action Run)[] more) => SongActions.ShowMenu(activity, anchor, song, null, more);
 
         void PlayerMenu(Song song)
         {

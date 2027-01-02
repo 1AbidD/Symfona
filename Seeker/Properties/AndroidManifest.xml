@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Copyright (c) 2027 Symfona contributors. Modified: the app is now Symfona -->
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" android:versionCode="11" android:versionName="0.1.10" package="app.symfona" android:installLocation="auto">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" android:versionCode="13" android:versionName="0.1.12" package="app.symfona" android:installLocation="auto">
 	<queries>
 		<package android:name="app.musicbay" />
 	</queries>

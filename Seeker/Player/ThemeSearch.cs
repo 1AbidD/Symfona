@@ -395,7 +395,17 @@ namespace Seeker.Player
             var mine = running = new CancellationTokenSource();
             var songs = StreamHistory.All(activity);
             var albums = StreamHistory.Albums(activity).Take(MaxAlbums);
-            rows = SongRows(songs, 0).Concat(albums.Select((a, i) => PageRow("a" + i, a))).ToList();
+            void Reload() { if (query == "") { Submit(""); } }
+            (string, Action) Remove(Action run) => (Text(Resource.String.stream_history_remove), () => { run(); Reload(); });
+            rows = SongRows(songs, 0);
+            foreach (var (row, song) in rows.Zip(songs)) { row.More = () => screen.SongMenu(song, Remove(() => StreamHistory.Remove(activity, song))); }
+            rows.AddRange(albums.Select((a, i) =>
+            {
+                var row = PageRow("a" + i, a);
+                row.More = () => screen.Menu(Remove(() => StreamHistory.RemoveAlbum(activity, a)));
+                return row;
+            }));
+            if (rows.Count > 0) { rows.Add(new ThemeRow { Key = "clear", Title = Text(Resource.String.stream_history_clear), State = RowState.Page, Open = () => StreamHistory.ConfirmClear(activity, Reload) }); }
             status = rows.Count == 0 ? 0 : 2;
             if (!YtAccount.SignedIn) { return; }
             try
@@ -416,13 +426,17 @@ namespace Seeker.Player
             try
             {
                 var songs = YtMusic.SearchAsync(query, YtKind.Song, mine.Token);
+                var videos = YtMusic.SearchAsync(query, YtKind.Video, mine.Token);
                 var lists = YtMusic.SearchAsync(query, YtKind.Playlist, mine.Token);
                 var albums = YtMusic.SearchAsync(query, YtKind.Album, mine.Token);
-                await System.Threading.Tasks.Task.WhenAll(songs, lists, albums);
+                await System.Threading.Tasks.Task.WhenAll(songs, videos, lists, albums);
                 if (running != mine) { return; }
                 rows = SongRows(songs.Result.Select(Song.FromStream).ToList(), 0);
-                rows.InsertRange(Math.Min(FirstSongs, rows.Count), lists.Result.Take(MaxPlaylists).Select((p, i) => PageRow("p" + i, p))
+                var clips = SongRows(videos.Result.Select(Song.FromStream).ToList(), rows.Count, "Video");
+                rows.InsertRange(Math.Min(FirstSongs, rows.Count), clips.Take(FirstSongs)
+                    .Concat(lists.Result.Take(MaxPlaylists).Select((p, i) => PageRow("p" + i, p)))
                     .Concat(albums.Result.Take(MaxAlbums).Select((a, i) => PageRow("a" + i, a))));
+                rows.AddRange(clips.Skip(FirstSongs));
                 status = 2;
             }
             catch (Exception ex)
@@ -434,12 +448,12 @@ namespace Seeker.Player
             Refresh(TabSearch);
         }
 
-        List<ThemeRow> SongRows(List<Song> songs, int from)
+        List<ThemeRow> SongRows(List<Song> songs, int from, string kind = null)
         {
             screen.Know(songs);
             return songs.Select((song, i) => new ThemeRow
             {
-                Key = "s" + (from + i), Title = song.Title, Sub = Join(song.Artist, song.Album), Ms = song.DurationMs, Art = ThemeScreen.SongArt(song),
+                Key = "s" + (from + i), Title = song.Title, Sub = Join(kind, song.Artist, song.Album), Ms = song.DurationMs, Art = ThemeScreen.SongArt(song),
                 Open = () => Playback.Play(activity, songs, i),
                 Get = () => StreamDownloads.Start(activity, new[] { song }),
                 More = () => screen.SongMenu(song),

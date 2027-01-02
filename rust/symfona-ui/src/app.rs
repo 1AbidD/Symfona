@@ -399,7 +399,7 @@ impl App {
         if hit == 2 { self.typing.clear(); self.emit("clear") }
         let names = ["Soulseek", "YouTube", self.say("Di HP", "On phone")];
         let (y, pick) = th.chips(u, self, y, "src", &names, self.search.source as usize);
-        if let Some(i) = pick { self.search.source = i as u8; self.search.items.clear(); self.emit(format!("source\t{i}")); u.st.rewind(id("found", 0)) }
+        if let Some(i) = pick.filter(|i| *i != self.search.source as usize) { self.search.source = i as u8; self.search.items.clear(); self.emit(format!("source\t{i}")); u.st.rewind(id("found", 0)) }
         let (top, mut foot) = (y, self.foot(u));
         if self.search.source == 2 {
             let q = self.typing.trim().to_lowercase();

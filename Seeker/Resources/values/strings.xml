@@ -1028,6 +1028,11 @@
     <string name="stream_search_hint">Search YouTube Music</string>
     <string name="stream_intro">Search for a song or album to stream it from YouTube Music. Songs you play show up here.</string>
     <string name="stream_all">All</string>
+    <string name="stream_videos">Videos</string>
+    <string name="stream_history_remove">Remove from history</string>
+    <string name="stream_history_clear">Clear YouTube history</string>
+    <string name="stream_history_clear_message">This removes the songs you played and the albums you opened from this list. Downloaded songs and playlists stay.</string>
+    <string name="stream_history_clear_confirm">Clear</string>
     <string name="stream_albums_empty">Albums you open in streaming mode show up here.</string>
     <string name="stream_playlists_signin">Sign in to see your YouTube Music playlists and Liked Music.</string>
     <string name="stream_sign_in">Sign in</string>

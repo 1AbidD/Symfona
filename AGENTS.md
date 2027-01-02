@@ -35,7 +35,8 @@ Everything MusicBay added is in `Seeker/Player/`. The rest is mostly Seeker's So
 | `StreamDownloads.cs` | Downloads streamed songs: TagLibSharp writes the tags and cover, MediaStore saves them to `Music/Symfona/<Artist> - <Album>/` so each album is one folder |
 | `Walkthrough.cs` | First-run tour, only on a fresh install (first install time equals last update time) |
 | `ThemeEngine.cs`, `ThemeScreen.cs`, `ThemeSearch.cs` | The 20 themes: the calls into `rust/symfona-ui`, the screen over `MainActivity` that feeds it, its search and downloads |
-| `StreamFragment.cs` | Streaming mode (picked in the Search source chooser, no tab): YouTube Music search. Pages come from `Common/YtMusic.cs`; `PlayerService.OpenStream` finds the audio with YoutubeExplode |
+| `StreamFragment.cs` | Streaming mode (picked in the Search source chooser, no tab): YouTube Music search. Pages come from `Common/YtMusic.cs`; `StreamAudio` finds the audio with YoutubeExplode |
+| `StreamAudio.cs` | Where a song's sound is (remembered, next song found ahead) and the `MediaDataSource` the player reads it through, in pieces (`Common/RangeReader.cs`). Never give `MediaPlayer` the address itself: YouTube sends a whole-file request only at playing speed, so songs start seconds late |
 
 The Account panel, the Soulseek login and the Home screen host are in `Seeker/Login/LoginFragment.cs`, with `HomeMusicSection` filling the music part.
 
