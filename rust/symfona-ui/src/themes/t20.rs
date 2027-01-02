@@ -30,9 +30,7 @@ impl Theme for T {
         let top = &tops[sel];
         let e = u.spring_as(id("pick", sel), 0., 1., 0.34, 1.);
         u.fade(e, |u| {
-            u.para(24., t + 50. + 8. * (1. - e), 29., 21., 1.08, &top.title, H, l.ink, 272., 2, A::L);
-            let two = u.width(21., &top.title, H) > 272. || u.width(29., &top.title, H) > 272.;
-            let y = t + if two && u.width(21., &top.title, H) > 272. { 104. } else { 76. };
+            let y = u.para(24., t + 50. + 8. * (1. - e), 29., 21., 1.08, &top.title, H, l.ink, 272., 2, A::L) - 2.;
             u.fit(24., y, 16., &format!("{}, {}", top.artist, a.count(top.n)), X, l.soft, 312., A::L);
         });
         let size = (h - u.bot - t - 500.).clamp(140., 236.);
