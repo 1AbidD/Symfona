@@ -38,7 +38,7 @@
 
 <p>
   This fork starts from MusicBay 0.1.7. It adds ways to make the app your own, and moves the Soulseek client from C# to
-  Rust. The screens, the music player and streaming are still C#.
+  Rust, along with 20 optional themes. The classic screens, the music player and streaming are still C#.
 </p>
 
 <blockquote>
@@ -56,7 +56,15 @@
     <th align="left">What it does</th>
   </tr>
   <tr>
-    <td><strong>Your own theme</strong></td>
+    <td><strong>20 themes</strong></td>
+    <td>Complete looks for home, search, library, downloads and the player, each with its own layout, type and movement. They are drawn by Rust. Pick one under Settings &rsaquo; Appearance &rsaquo; Theme; <em>Klasik</em> is the look below.</td>
+  </tr>
+  <tr>
+    <td><strong>Queues and playlists to keep</strong></td>
+    <td>Download a whole YouTube Music queue or someone's playlist, and it becomes a playlist in your Library. Songs can be copied from one playlist to another.</td>
+  </tr>
+  <tr>
+    <td><strong>Your own look</strong></td>
     <td>Put your own picture behind Home and the player, choose how much it is dimmed and blurred, and pick one of eight accent colors. Find it under Settings &rsaquo; Appearance; Reset appearance brings the original look back.</td>
   </tr>
   <tr>
@@ -265,12 +273,16 @@
     <td>In Rust: login, search, browsing, downloads, uploads and the distributed network. This fork's releases use it. When you build the app yourself it is off unless you add <code>-p:UseRustClient=true</code>.</td>
   </tr>
   <tr>
+    <td><strong>Themes</strong></td>
+    <td>In Rust, in <a href="rust/symfona-ui"><code>rust/symfona-ui</code></a>: layout, animation and drawing with OpenGL. Building the app needs <code>rust/build-android.ps1</code> to have run first.</td>
+  </tr>
+  <tr>
     <td><strong>How it is checked</strong></td>
     <td>The original C# was recorded first, and the Rust code has to give the same results: 5,913 recorded cases and 68 network scenarios, all passing with <code>cargo test</code>. A full test against the real Soulseek server has not been done yet.</td>
   </tr>
   <tr>
     <td><strong>Still in C#</strong></td>
-    <td>The screens, the music player, YouTube Music streaming, messages and rooms on screen, and settings.</td>
+    <td>The classic screens, the music player, YouTube Music streaming, messages and rooms on screen, and settings.</td>
   </tr>
 </table>
 
@@ -287,7 +299,7 @@
   <li><a href="https://dotnet.microsoft.com/download/dotnet/10.0">.NET SDK</a> 10.0.401 or a later 10.0.4xx patch, with the Android workload</li>
   <li>Android SDK with API level 36</li>
   <li>JDK 17 or newer</li>
-  <li>Only for the Rust client: <a href="https://rustup.rs">Rust</a>, the Android NDK, and <a href="https://github.com/bbqsrc/cargo-ndk">cargo-ndk</a></li>
+  <li>For the themes and the Rust client: <a href="https://rustup.rs">Rust</a>, the Android NDK, and <a href="https://github.com/bbqsrc/cargo-ndk">cargo-ndk</a></li>
 </ul>
 
 <h3>Get the code</h3>
@@ -298,21 +310,21 @@ dotnet workload restore Seeker/Seeker.csproj</code></pre>
 
 <h3>Build the app</h3>
 
-<p>This builds a small APK for 64-bit phones, with the C# Soulseek client:</p>
-
-<pre><code>dotnet build Seeker/Seeker.csproj -c Release -f net10.0-android36.0 -t:SignAndroidPackage -p:AndroidKeyStore=false -p:SymfonaAbis=android-arm64</code></pre>
-
-<h3>Build it with the Rust client</h3>
-
-<p>Build the Rust library first, in PowerShell:</p>
+<p>Build the Rust libraries first, in PowerShell:</p>
 
 <pre><code>rustup target add aarch64-linux-android armv7-linux-androideabi x86_64-linux-android i686-linux-android
 cargo install cargo-ndk
 ./rust/build-android.ps1</code></pre>
 
-<p>Then build the app with one more option:</p>
+<p>Then build the app. This makes a small APK for 64-bit phones, with the C# Soulseek client:</p>
 
-<pre><code>dotnet build Seeker/Seeker.csproj -c Release -f net10.0-android36.0 -t:SignAndroidPackage -p:AndroidKeyStore=false -p:SymfonaAbis=android-arm64 -p:UseRustClient=true</code></pre>
+<pre><code>dotnet build Seeker/Seeker.csproj -c Release -f net10.0-android36.0 -t:SignAndroidPackage -p:AndroidKeyStore=false -p:MusicBayAbis=android-arm64</code></pre>
+
+<h3>Build it with the Rust client</h3>
+
+<p>Add one more option:</p>
+
+<pre><code>dotnet build Seeker/Seeker.csproj -c Release -f net10.0-android36.0 -t:SignAndroidPackage -p:AndroidKeyStore=false -p:MusicBayAbis=android-arm64 -p:UseRustClient=true</code></pre>
 
 <h3>Install it</h3>
 

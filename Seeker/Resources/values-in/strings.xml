@@ -796,4 +796,31 @@
     <string name="keywords_force_filesystem">perizinan akses penyimpanan</string>
     <string name="keywords_edit_user_info">profil bio</string>
     <string name="keywords_restore_defaults">pengaturan ulang pabrik</string>
+    <string name="queue_download">Unduh antrean</string>
+    <string name="queue_playlist_name">Antrean (%1$s)</string>
+    <plurals name="stream_download_as_playlist">
+        <item quantity="other">%1$d lagu, sekitar %2$d MB. Jadi playlist “%3$s” di Koleksi.</item>
+    </plurals>
+    <string name="stream_download_playlist_done">Playlist “%1$s”: %2$s</string>
+    <string name="playlist_copy_songs">Tambahkan lagu ke playlist lain</string>
+    <string name="playlist_copy_next">Pilih playlist</string>
+    <string name="playlist_copy_none">Kosongkan pilihan</string>
+    <string name="playlist_copy_all">Pilih semua</string>
+    <string name="theme_title">Tema</string>
+    <string name="theme_failed">HP ini tidak bisa menggambar temanya, jadi Symfona kembali ke tampilan klasik.</string>
+    <string name="theme_favorites">Favorit</string>
+    <string name="theme_love_stream">Unduh lagu ini dulu supaya bisa masuk favorit.</string>
+    <string name="theme_list_edit">Urutan, sampul, dan kecepatan</string>
+    <string name="theme_soulseek_account">Akun Soulseek</string>
+    <string name="theme_youtube_account">Akun YouTube Music</string>
+    <string name="theme_soulseek_signin">Mencari di Soulseek perlu akun. Nama dan kata sandinya kamu buat sendiri, tanpa email.</string>
+    <string name="theme_download_from">Unduh dari</string>
+    <string name="theme_folder">Folder</string>
+    <string name="theme_of">%1$d dari %2$d</string>
+    <string name="theme_load_failed">Belum selesai. Ketuk untuk coba lagi.</string>
+    <string name="theme_waiting">Menunggu giliran</string>
+    <string name="about_fonts">Lisensi font</string>
+    <string name="theme_sleep">Timer tidur</string>
+    <string name="theme_sleep_album">Sampai album habis</string>
+    <string name="theme_minutes">%1$d menit</string>
 </resources>

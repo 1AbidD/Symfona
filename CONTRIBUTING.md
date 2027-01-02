@@ -63,7 +63,7 @@ git push --force-with-lease origin fix/scroll-playlist
 
 ## Build dan uji
 
-Gunakan konfigurasi `Debug Mock`, yang memakai server Soulseek palsu, jadi tidak perlu akun. Selalu `Clean` dulu, karena build bertahap bisa menghasilkan APK yang crash saat dibuka.
+Gunakan konfigurasi `Debug Mock`, yang memakai server Soulseek palsu, jadi tidak perlu akun. Selalu `Clean` dulu, karena build bertahap bisa menghasilkan APK yang crash saat dibuka. Sebelum build pertama, dan setiap kali isi `rust/` berubah, jalankan `rust/build-android.ps1` (perlu Rust, Android NDK, dan `cargo-ndk`).
 
 ```bash
 dotnet build Seeker/Seeker.csproj -c "Debug Mock" -f net10.0-android36.0 -p:AndroidKeyStore=false -p:EmbedAssembliesIntoApk=true -t:Clean

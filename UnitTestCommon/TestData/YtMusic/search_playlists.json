@@ -1,0 +1,80 @@
+{
+ "contents": [
+  {
+   "musicResponsiveListItemRenderer": {
+    "flexColumns": [
+     {
+      "musicResponsiveListItemFlexColumnRenderer": {
+       "text": {
+        "runs": [
+         {
+          "text": "AKUSTIK LAGU INDONESIA - ALBUM AKUSTIK CAFE SANTAI 2022 - Kumpulan Musik Akustik Terbaru"
+         }
+        ]
+       },
+       "displayPriority": "MUSIC_RESPONSIVE_LIST_ITEM_COLUMN_DISPLAY_PRIORITY_HIGH"
+      }
+     },
+     {
+      "musicResponsiveListItemFlexColumnRenderer": {
+       "text": {
+        "runs": [
+         {
+          "text": "MUSIC GALAU",
+          "navigationEndpoint": {
+           "browseEndpoint": {
+            "browseId": "UC5JwqjoHLOGL_lVPVhvA9Yg",
+            "browseEndpointContextSupportedConfigs": {
+             "browseEndpointContextMusicConfig": {
+              "pageType": "MUSIC_PAGE_TYPE_USER_CHANNEL"
+             }
+            }
+           }
+          }
+         },
+         {
+          "text": " • "
+         },
+         {
+          "text": "11M views"
+         }
+        ]
+       },
+       "displayPriority": "MUSIC_RESPONSIVE_LIST_ITEM_COLUMN_DISPLAY_PRIORITY_HIGH"
+      }
+     }
+    ],
+    "navigationEndpoint": {
+     "browseEndpoint": {
+      "browseId": "VLPLTrCmDigdrpUZYWppZtQSzWHyxebDhpnG",
+      "browseEndpointContextSupportedConfigs": {
+       "browseEndpointContextMusicConfig": {
+        "pageType": "MUSIC_PAGE_TYPE_PLAYLIST"
+       }
+      }
+     }
+    },
+    "thumbnail": {
+     "musicThumbnailRenderer": {
+      "thumbnail": {
+       "thumbnails": [
+        {
+         "url": "https://i.ytimg.com/vi/2dSJKMiVdKs/hqdefault.jpg?sqp=-oaymwEWCJADEOEBIAQqCggAEOADGC0guwJIWg&rs=AMzJL3lS6NCopwr3qGjTz6KSBK4K3ZdINA",
+         "width": 400,
+         "height": 225
+        },
+        {
+         "url": "https://i.ytimg.com/vi/2dSJKMiVdKs/sddefault.jpg?sqp=-oaymwEWCIAFEOgCIAQqCggAEIAFGDwgpANIWg&rs=AMzJL3kyOGrWtp6sKXt68N1ylnLRLmDjrQ",
+         "width": 640,
+         "height": 360
+        }
+       ]
+      },
+      "thumbnailCrop": "MUSIC_THUMBNAIL_CROP_UNSPECIFIED",
+      "thumbnailScale": "MUSIC_THUMBNAIL_SCALE_ASPECT_FIT"
+     }
+    }
+   }
+  }
+ ]
+}

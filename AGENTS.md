@@ -34,6 +34,7 @@ Everything MusicBay added is in `Seeker/Player/`. The rest is mostly Seeker's So
 | `AppUpdater.cs` | Update prompt |
 | `StreamDownloads.cs` | Downloads streamed songs: TagLibSharp writes the tags and cover, MediaStore saves them to `Music/Symfona/<Artist> - <Album>/` so each album is one folder |
 | `Walkthrough.cs` | First-run tour, only on a fresh install (first install time equals last update time) |
+| `ThemeEngine.cs`, `ThemeScreen.cs`, `ThemeSearch.cs` | The 20 themes: the calls into `rust/symfona-ui`, the screen over `MainActivity` that feeds it, its search and downloads |
 | `StreamFragment.cs` | Streaming mode (picked in the Search source chooser, no tab): YouTube Music search. Pages come from `Common/YtMusic.cs`; `PlayerService.OpenStream` finds the audio with YoutubeExplode |
 
 The Account panel, the Soulseek login and the Home screen host are in `Seeker/Login/LoginFragment.cs`, with `HomeMusicSection` filling the music part.
@@ -48,6 +49,8 @@ The Account panel, the Soulseek login and the Home screen host are in `Seeker/Lo
 - **Only the `*_Modern` themes are in use.** Theme choice was removed: users pick light, dark, or system. Colors come from `mb_*` tokens in `Resources/values/colors.xml`: neutrals plus one accent. The theme attribute `mainPurple` is that accent, despite the name. Test both themes.
 - **The Soulseek client ID in `Seeker/SeekerApplication.cs` must stay unique to Symfona,** as `LICENSE` requires. Do not set it back to Seeker's or MusicBay's.
 - **An album is one music folder,** not a tag value.
+- **The themes get their data as MessagePack arrays:** the order of fields in `ThemeEngine.cs`, `ThemeScreen.cs` and `ThemeSearch.cs` must match the structs in `rust/symfona-ui/src/app.rs`. Theme 0 is the classic look, and nothing of the themes is loaded then.
+- **A theme's number is saved in preferences,** so add new ones at the end of `ThemeScreen.Names` and `themes/mod.rs`.
 - **Bit-perfect is limited to USB DACs on Android 14+ and files up to 16-bit.** It refuses anything else rather than claiming it. Do not widen this without testing on a real DAC.
 - **Streamed songs are `Song`s with `StreamId` set and a negative `Id`.** They never reach MediaStore code: no recents, no playlists, no bit-perfect. `YtMusic` sends a desktop User-Agent on purpose: Android's default gets a layout without durations.
 - **The YouTube Music sign-in cookies are account access.** `YtAccount` keeps them only encrypted with an Android keystore key and clears the WebView's copy; never log them or store them elsewhere. The spare-account warning shows before every sign-in on purpose.
@@ -56,6 +59,8 @@ The Account panel, the Soulseek login and the Home screen host are in `Seeker/Lo
 ## Build and test gotchas
 
 Commands are in `CONTRIBUTING.md`. Beyond those:
+- Run `rust/build-android.ps1` first, and again after a change in `rust/`: the app does not build without `libsymfona_ui.so`.
+- The themes can be drawn on a PC: `cargo run --release -p symfona-ui --example preview`.
 - Always `-t:Clean` first. An incremental build can crash at launch with `UnsatisfiedLinkError` in `SeekerApplication.n_onCreate`.
 - `-t:Install` installs to every connected device. Use `-t:SignAndroidPackage`, then `adb -s <serial> install -r`.
 - `Debug Mock` needs no account and accepts made-up logins. `Debug` uses the real Soulseek server.

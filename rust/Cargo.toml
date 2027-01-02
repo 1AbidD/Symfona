@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["musicbay-core"]
+members = ["musicbay-core", "symfona-ui"]
 
 [profile.release]
 lto = true

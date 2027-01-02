@@ -2,6 +2,8 @@
  * Copyright (c) 2026 Arsen
  * Copyright (c) 2026 MusicBay contributors
  * Modified: failed requests are logged in full
+ * Copyright (c) 2027 Symfona contributors
+ * Modified: other people's playlists by search or pasted link; its notices are shared with the themes
  *
  * This file is part of MusicBay
  *
@@ -55,7 +57,7 @@ namespace Seeker.Player
         const int MinAlbumColumnDp = 160;
         const int SignInRequest = 9201;
 
-        // The first segment is "Recently played" before a search and "All" during one; Playlists only exists before.
+        // The first segment is "Recently played" before a search and "All" during one; Playlists are the account's before and everyone's during.
         enum Section { First, Albums, Playlists }
 
         RecyclerView list;
@@ -64,7 +66,6 @@ namespace Seeker.Player
         ImageButton action, clearSearch, account;
         RadioButton firstChip;
         RadioGroup sections;
-        View playlistsChip;
         EditText search;
         Section section = Section.First;
         string shownQuery; // the search being shown, or null before one
@@ -90,7 +91,7 @@ namespace Seeker.Player
             account = view.FindViewById<ImageButton>(Resource.Id.library_folders);
             account.SetImageResource(Resource.Drawable.ic_person_24);
             account.ContentDescription = GetString(Resource.String.stream_account);
-            account.Click += (s, e) => { if (YtAccount.SignedIn) { ConfirmSignOut(); } else { WarnBeforeSignIn(); } };
+            account.Click += (s, e) => { if (YtAccount.SignedIn) { ConfirmSignOut(Context, () => { if (section == Section.Playlists) { Load(); } }); } else { SignIn(); } };
 
             search = view.FindViewById<EditText>(Resource.Id.library_search);
             search.Hint = GetString(Resource.String.stream_search_hint);
@@ -106,7 +107,6 @@ namespace Seeker.Player
 
             list.AddItemDecoration(new InsetDivider(Context));
             firstChip = view.FindViewById<RadioButton>(Resource.Id.library_chip_songs);
-            playlistsChip = view.FindViewById(Resource.Id.library_chip_playlists);
             view.FindViewById(Resource.Id.library_chip_artists).Visibility = ViewStates.Gone;
             sections = view.FindViewById<RadioGroup>(Resource.Id.library_sections);
             sections.CheckedChange += (s, e) =>
@@ -179,14 +179,18 @@ namespace Seeker.Player
         }
 
         /// <summary>Explains streaming mode, then switches to it.</summary>
-        public static void Enter(Android.App.Activity activity)
+        public static void Enter(Android.App.Activity activity) => Explain(activity, () => Pager(activity)?.SetCurrentItem(Page, false), () => { });
+
+        public static void Explain(Context context, Action accepted, Action refused)
         {
-            new MaterialAlertDialogBuilder(activity)
+            bool yes = false;
+            var dialog = new MaterialAlertDialogBuilder(context)
                 .SetTitle(Resource.String.stream_mode_title)
                 .SetMessage(Resource.String.stream_mode_message)
-                .SetPositiveButton(Resource.String.stream_enter, (s, e) => Pager(activity)?.SetCurrentItem(Page, false))
+                .SetPositiveButton(Resource.String.stream_enter, (s, e) => { yes = true; accepted(); })
                 .SetNegativeButton(Android.Resource.String.Cancel, (s, e) => { })
                 .Show();
+            dialog.DismissEvent += (s, e) => { if (!yes) { refused(); } };
         }
 
         static AndroidX.ViewPager2.Widget.ViewPager2 Pager(Android.App.Activity activity) => activity?.FindViewById<AndroidX.ViewPager2.Widget.ViewPager2>(Resource.Id.pager);
@@ -208,35 +212,36 @@ namespace Seeker.Player
         void UpdateSections()
         {
             firstChip.SetText(Searching ? Resource.String.stream_all : Resource.String.home_recently_played);
-            playlistsChip.Visibility = Searching ? ViewStates.Gone : ViewStates.Visible;
         }
 
         void SubmitSearch()
         {
             if (search.Text.Trim().Length == 0) { return; }
+            if (YtMusic.PlaylistFromLink(search.Text) is string shared) { Open(new YtItem { Kind = YtKind.Playlist, BrowseId = shared }); return; }
             shownQuery = search.Text.Trim();
             UpdateSections();
-            if (section == Section.Playlists) { sections.Check(Resource.Id.library_chip_songs); } // loads through CheckedChange
-            else { Load(); }
+            Load();
         }
 
         // Shown before every sign-in, not only the first: the risk is to the account, and the account can differ each time.
-        void WarnBeforeSignIn()
+        public static void WarnBeforeSignIn(Context context, Action proceed)
         {
-            new MaterialAlertDialogBuilder(Context)
+            new MaterialAlertDialogBuilder(context)
                 .SetTitle(Resource.String.stream_signin_title)
                 .SetMessage(Resource.String.stream_signin_message)
-                .SetPositiveButton(Resource.String.stream_signin_continue, (s, e) => StartActivityForResult(new Intent(Context, typeof(YtLoginActivity)), SignInRequest))
+                .SetPositiveButton(Resource.String.stream_signin_continue, (s, e) => proceed())
                 .SetNegativeButton(Android.Resource.String.Cancel, (s, e) => { })
                 .Show();
         }
 
-        void ConfirmSignOut()
+        void SignIn() => WarnBeforeSignIn(Context, () => StartActivityForResult(new Intent(Context, typeof(YtLoginActivity)), SignInRequest));
+
+        public static void ConfirmSignOut(Context context, Action signedOut)
         {
-            new MaterialAlertDialogBuilder(Context)
+            new MaterialAlertDialogBuilder(context)
                 .SetTitle(Resource.String.stream_source)
                 .SetMessage(Resource.String.stream_signed_in_message)
-                .SetPositiveButton(Resource.String.stream_sign_out, (s, e) => { YtAccount.SignOut(Context); if (section == Section.Playlists) { Load(); } })
+                .SetPositiveButton(Resource.String.stream_sign_out, (s, e) => { YtAccount.SignOut(context); signedOut(); })
                 .SetNegativeButton(Android.Resource.String.Cancel, (s, e) => { })
                 .Show();
         }
@@ -272,7 +277,7 @@ namespace Seeker.Player
             if (!Searching && section == Section.Albums) { ShowCards(StreamHistory.Albums(Context), GetString(Resource.String.stream_albums_empty)); return; }
             if (!Searching && !YtAccount.SignedIn)
             {
-                Show(GetString(Resource.String.stream_playlists_signin), GetString(Resource.String.stream_sign_in), WarnBeforeSignIn);
+                Show(GetString(Resource.String.stream_playlists_signin), GetString(Resource.String.stream_sign_in), SignIn);
                 return;
             }
 
@@ -284,8 +289,8 @@ namespace Seeker.Player
             {
                 if (loading == Section.Playlists)
                 {
-                    var playlists = await YtMusic.LibraryPlaylistsAsync(token);
-                    if (!token.IsCancellationRequested && IsAdded) { ShowCards(playlists, null); }
+                    var playlists = query == null ? await YtMusic.LibraryPlaylistsAsync(token) : await YtMusic.SearchAsync(query, YtKind.Playlist, token);
+                    if (!token.IsCancellationRequested && IsAdded) { ShowCards(playlists, query == null ? null : GetString(Resource.String.library_no_results, query)); }
                 }
                 else if (loading == Section.Albums)
                 {

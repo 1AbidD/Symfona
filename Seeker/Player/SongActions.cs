@@ -1,7 +1,7 @@
 /*
  * Copyright (c) 2026 Arsen
  * Copyright (c) 2027 Symfona contributors
- * Modified: playback speed and deleting a song
+ * Modified: playback speed and deleting a song; a playlist can be left out when adding songs; the player can add to the song menu
  *
  * This file is part of MusicBay
  *
@@ -43,9 +43,11 @@ namespace Seeker.Player
         const int MenuRemove = 4;
         const int MenuDownload = 5;
         const int MenuDelete = 6;
+        const int MenuMore = 100;
 
         /// <param name="onRemove">When set, the menu also offers removing the song from the open playlist.</param>
-        public static void ShowMenu(Context context, View anchor, Song song, Action onRemove = null)
+        /// <param name="more">Added at the end; the player puts its own choices there.</param>
+        public static void ShowMenu(Context context, View anchor, Song song, Action onRemove = null, params (string Text, Action Run)[] more)
         {
             var popup = new PopupMenu(context, anchor);
             popup.Menu.Add(0, MenuPlayNext, 0, Resource.String.queue_play_next);
@@ -55,8 +57,10 @@ namespace Seeker.Player
             if (onRemove != null) { popup.Menu.Add(0, MenuRemove, 3, Resource.String.playlist_remove_song); }
             if (song.StreamId != null && context is Android.App.Activity activity) { popup.Menu.Add(0, MenuDownload, 4, Resource.String.stream_download); }
             if (song.StreamId == null && context is AppCompatActivity) { popup.Menu.Add(0, MenuDelete, 5, Resource.String.song_delete); }
+            for (int i = 0; i < more.Length; i++) { popup.Menu.Add(0, MenuMore + i, MenuMore + i, more[i].Text); }
             popup.MenuItemClick += (s, e) =>
             {
+                if (e.Item.ItemId >= MenuMore) { more[e.Item.ItemId - MenuMore].Run(); return; }
                 switch (e.Item.ItemId)
                 {
                     case MenuPlayNext:
@@ -84,9 +88,9 @@ namespace Seeker.Player
             popup.Show();
         }
 
-        public static void AddToPlaylist(Context context, IReadOnlyCollection<Song> songs)
+        public static void AddToPlaylist(Context context, IReadOnlyCollection<Song> songs, Playlist except = null)
         {
-            var playlists = Playlists.All(context);
+            var playlists = Playlists.All(context).Where(p => p != except).ToList();
             var names = new[] { context.GetString(Resource.String.playlist_new) }.Concat(playlists.Select(p => p.Name)).ToArray();
             new MaterialAlertDialogBuilder(context)
                 .SetTitle(Resource.String.playlist_add_to)

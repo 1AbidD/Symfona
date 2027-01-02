@@ -18,6 +18,22 @@ namespace UnitTestCommon
         static string Data(string name) => File.ReadAllText(Path.Combine(TestContext.CurrentContext.TestDirectory, "TestData", "YtMusic", name + ".json"));
 
         [Test]
+        public void ParseSearch_Playlists()
+        {
+            var playlist = YtMusic.ParseSearch(Data("search_playlists"), YtKind.Playlist)[0];
+            Assert.That(playlist.Title, Does.StartWith("AKUSTIK LAGU INDONESIA"));
+            Assert.That(playlist.Artist, Does.StartWith("MUSIC GALAU"));
+            Assert.That(playlist.BrowseId, Is.EqualTo("VLPLTrCmDigdrpUZYWppZtQSzWHyxebDhpnG"));
+            Assert.That(YtMusic.IsPlaylist(playlist.BrowseId!), Is.True);
+        }
+
+        [TestCase("https://music.youtube.com/playlist?list=PLabc_12-3&si=x", "VLPLabc_12-3")]
+        [TestCase("lihat ini https://www.youtube.com/watch?v=abc&list=PLx", "VLPLx")]
+        [TestCase("https://music.youtube.com/watch?v=abc", null)]
+        [TestCase("list=lagu santai", null)]
+        public void PlaylistFromLink(string text, string? expected) => Assert.That(YtMusic.PlaylistFromLink(text), Is.EqualTo(expected));
+
+        [Test]
         public void SearchSongs()
         {
             var songs = YtMusic.ParseSearch(Data("search_songs"), YtKind.Song);

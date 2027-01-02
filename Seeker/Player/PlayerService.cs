@@ -2,6 +2,8 @@
  * Copyright (c) 2026 Arsen
  * Copyright (c) 2026 MusicBay contributors
  * Modified: songs carry the date they were added, for sorting the library; a stream the player rejects says so instead of skipping silently; a refusal by YouTube or a lost connection stops the queue
+ * Copyright (c) 2027 Symfona contributors
+ * Modified: the sleep timer can stop at the end of the album; a jump within a song is announced
  *
  * This file is part of MusicBay
  *
@@ -258,7 +260,7 @@ namespace Seeker.Player
                 if (RequestFocus()) { StartPlayer(); Playback.IsPlaying = true; }
                 Refresh();
             };
-            player.Completion += (s, e) => { if (Playback.Repeat == Playback.RepeatMode.One) { StartCurrent(); } else { Advance(1); } };
+            player.Completion += (s, e) => { if (SleepTimer.EndsWith(song)) { Stop(); } else if (Playback.Repeat == Playback.RepeatMode.One) { StartCurrent(); } else { Advance(1); } };
             // an unplayable file must not stall the queue
             player.Error += (s, e) =>
             {
@@ -387,6 +389,7 @@ namespace Seeker.Player
             {
                 player.SeekTo(ms);
                 UpdateSessionState();
+                Playback.RaiseChanged();
             }
         }
 

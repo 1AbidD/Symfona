@@ -2,6 +2,8 @@
  * Copyright (c) 2026 Arsen
  * Copyright (c) 2026 MusicBay contributors
  * Modified: failed requests are logged in full
+ * Copyright (c) 2027 Symfona contributors
+ * Modified: a YouTube playlist is downloaded as a playlist
  *
  * This file is part of MusicBay
  *
@@ -66,7 +68,10 @@ namespace Seeker.Player
             FindViewById(Resource.Id.playlist_more).Click += (s, e) =>
             {
                 if (songs.Count == 0) { return; }
-                if (Intent.GetStringExtra(ExtraStreamBrowseId) != null) { StreamDownloads.Start(this, songs); } else { SongActions.AddToPlaylist(this, songs); }
+                string browseId = Intent.GetStringExtra(ExtraStreamBrowseId);
+                if (browseId == null) { SongActions.AddToPlaylist(this, songs); }
+                else if (Common.YtMusic.IsPlaylist(browseId)) { StreamDownloads.Start(this, songs, name.Text, browseId); } // stays a playlist here too
+                else { StreamDownloads.Start(this, songs); }
             };
             FindViewById<ImageButton>(Resource.Id.playlist_more).SetImageResource(Resource.Drawable.ic_playlist_add_24);
             FindViewById(Resource.Id.playlist_more).ContentDescription = GetString(Resource.String.playlist_add_to);
@@ -114,6 +119,7 @@ namespace Seeker.Player
         {
             if (songs.Count > 0) { return; } // already loaded; coming back from Now Playing should not fetch again
             YtAccount.Load(this); // the app may have been restarted straight onto this page
+            string browseId = Intent.GetStringExtra(ExtraStreamBrowseId);
             // playlists hold phone songs only, so this page's button downloads the songs instead
             FindViewById<ImageButton>(Resource.Id.playlist_more).SetImageResource(Resource.Drawable.ic_download_white_24);
             FindViewById(Resource.Id.playlist_more).ContentDescription = GetString(Resource.String.stream_download_all);
@@ -126,11 +132,12 @@ namespace Seeker.Player
             }
             try
             {
-                var found = await Common.YtMusic.SongsAsync(Intent.GetStringExtra(ExtraStreamBrowseId));
+                var (title, found) = await Common.YtMusic.SongsAsync(browseId);
                 if (IsFinishing || IsDestroyed) { return; }
+                if (string.IsNullOrEmpty(name.Text)) { name.Text = title; } // opened from a pasted link
                 string artist = Intent.GetStringExtra(ExtraStreamArtist);
                 // album pages often leave the artist off each track; the album's artist is theirs too
-                foreach (var item in found.Where(i => i.Artist == "")) { item.Artist = artist ?? ""; }
+                if (!Common.YtMusic.IsPlaylist(browseId)) { foreach (var item in found.Where(i => i.Artist == "")) { item.Artist = artist ?? ""; } }
                 songs = found.Select(Song.FromStream).ToList();
                 string count = Resources.GetQuantityString(Resource.Plurals.song_count, songs.Count, songs.Count);
                 detail.Text = string.IsNullOrEmpty(artist) ? count : artist + " · " + count;

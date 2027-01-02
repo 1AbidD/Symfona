@@ -2,6 +2,8 @@
  * Copyright (c) 2026 Arsen
  * Copyright (c) 2026 MusicBay contributors
  * Modified: no add-to-playlist button for streamed songs, which playlists cannot hold
+ * Copyright (c) 2027 Symfona contributors
+ * Modified: the queue can be downloaded
  *
  * This file is part of MusicBay
  *
@@ -32,6 +34,7 @@ using AndroidX.Core.Graphics;
 using AndroidX.RecyclerView.Widget;
 using Google.Android.Material.BottomSheet;
 using System;
+using System.Linq;
 using System.Threading.Tasks;
 
 namespace Seeker.Player
@@ -321,6 +324,9 @@ namespace Seeker.Player
                 sheet.Dismiss();
             }, position => position == Playback.Index));
             list.ScrollToPosition(Math.Max(Playback.Index, 0));
+            var download = view.FindViewById(Resource.Id.queue_download);
+            download.Visibility = Playback.Queue.Any(s => s.StreamId != null) ? ViewStates.Visible : ViewStates.Gone;
+            download.Click += (s, e) => { sheet.Dismiss(); StreamDownloads.StartQueue(this); };
             sheet.SetContentView(view);
             sheet.Show();
         }

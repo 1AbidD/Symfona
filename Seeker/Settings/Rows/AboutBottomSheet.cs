@@ -1,7 +1,7 @@
 // Copyright (c) 2026 Arsen
 // Modified: links point to the MusicBay repository
 // Copyright (c) 2027 MusicBay contributors
-// Modified: links point to this fork
+// Modified: links point to this fork; font licenses
 
 using Android.OS;
 using Android.Views;
@@ -63,6 +63,16 @@ namespace Seeker.Settings.Rows
                 row.Click += (s, e) => CommonHelpers.ViewUri(Android.Net.Uri.Parse(url), this.Context);
                 linkContainer.AddView(row);
             }
+            var fonts = inflater.Inflate(Resource.Layout.row_about_link, linkContainer, false);
+            fonts.FindViewById<ImageView>(Resource.Id.rowIcon).SetImageResource(Resource.Drawable.information_outline);
+            fonts.FindViewById<TextView>(Resource.Id.rowTitle).SetText(Resource.String.about_fonts);
+            fonts.Click += (s, e) =>
+            {
+                using var reader = new System.IO.StreamReader(this.Context.Assets.Open("fonts-licenses.txt"));
+                new Google.Android.Material.Dialog.MaterialAlertDialogBuilder(this.Context)
+                    .SetTitle(Resource.String.about_fonts).SetMessage(reader.ReadToEnd()).SetPositiveButton(Android.Resource.String.Ok, (a, b) => { }).Show();
+            };
+            linkContainer.AddView(fonts);
 
             return view;
         }

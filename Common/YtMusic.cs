@@ -2,6 +2,8 @@
  * Copyright (c) 2026 Arsen
  * Copyright (c) 2026 MusicBay contributors
  * Modified: a region YouTube Music refuses falls back to US; repeated cookie names are accepted
+ * Copyright (c) 2027 Symfona contributors
+ * Modified: playlist search, links and titles
  *
  * This file is part of MusicBay
  *
@@ -60,6 +62,7 @@ namespace Common
             { YtKind.Song, "EgWKAQIIAWoMEA4QChADEAQQCRAF" },
             { YtKind.Album, "EgWKAQIYAWoMEA4QChADEAQQCRAF" },
             { YtKind.Artist, "EgWKAQIgAWoMEA4QChADEAQQCRAF" },
+            { YtKind.Playlist, "EgeKAQQoAEABagwQDhAKEAMQBBAJEAU=" }, // made by listeners; YouTube's own are a separate filter
         };
 
         /// <summary>Replaced in tests.</summary>
@@ -82,10 +85,20 @@ namespace Common
             return ParseSearch(json, kind);
         }
 
-        /// <summary>An album's tracks, or an artist's songs (all of them when the page links to the full list).</summary>
-        public static async Task<List<YtItem>> SongsAsync(string browseId, CancellationToken token = default)
+        public static bool IsPlaylist(string browseId) => browseId.StartsWith("VL");
+
+        /// <summary>The page id behind a shared playlist or album link, or null when the text is not one.</summary>
+        public static string? PlaylistFromLink(string text)
+        {
+            var match = Regex.Match(text, @"youtube\.com/\S*[?&]list=([\w-]+)");
+            return match.Success ? "VL" + match.Groups[1].Value : null;
+        }
+
+        /// <summary>A page's title and songs: an album's or playlist's tracks, or an artist's songs (all of them when the page links to the full list).</summary>
+        public static async Task<(string Title, List<YtItem> Songs)> SongsAsync(string browseId, CancellationToken token = default)
         {
             string json = await PostAsync("browse", new JsonObject { ["browseId"] = browseId }, token);
+            string title = ParseTitle(json);
             var songs = ParseSongs(json, out string? allSongsId);
             if (allSongsId != null)
             {
@@ -98,7 +111,7 @@ namespace Common
                 json = await PostAsync("browse", new JsonObject { ["continuation"] = next }, token);
                 songs.AddRange(ParseSongs(json, out _));
             }
-            return songs;
+            return (title, songs);
         }
 
         /// <summary>The signed-in account's playlists, with Liked Music first.</summary>
@@ -205,6 +218,13 @@ namespace Common
             return songs;
         }
 
+        public static string ParseTitle(string json)
+        {
+            using var doc = JsonDocument.Parse(json);
+            var header = Find(doc.RootElement, "musicResponsiveHeaderRenderer").FirstOrDefault();
+            return header.ValueKind == JsonValueKind.Object ? Runs(header, "title") : "";
+        }
+
         /// <summary>The token for the next page of a long playlist, or null on the last page.</summary>
         public static string? NextPage(string json)
         {
@@ -257,6 +277,9 @@ namespace Common
                 case YtKind.Album:
                     // "Album • Daft Punk • 2013": the first part is the release type
                     result.Artist = parts.Length > 1 ? parts[1] : "";
+                    break;
+                case YtKind.Playlist:
+                    result.Artist = Column(1); // who made it and how often it was played
                     break;
             }
             return result;

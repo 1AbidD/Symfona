@@ -2,6 +2,8 @@
  * Copyright (c) 2026 Arsen
  * Copyright (c) 2026 MusicBay contributors
  * Modified: playlist covers; their key is shared with Home
+ * Copyright (c) 2027 Symfona contributors
+ * Modified: covers for the themes
  *
  * This file is part of MusicBay
  *
@@ -43,9 +45,12 @@ namespace Seeker.Player
         /// <summary>An album shows its folder's cover image first: that is the picture chosen for the whole album.</summary>
         public static void LoadAlbum(ImageView view, MediaLibrary.Album album, int sizeDp)
         {
-            Load(view, "album:" + album.Folder, sizeDp,
-                (context, size) => ReadFolderCover(context, album.Folder, size) ?? ReadEmbedded(context, album.Songs[0], size), null);
+            Load(view, "album:" + album.Folder, sizeDp, (context, size) => ReadForAlbum(context, album.Folder, album.Songs[0], size), null);
         }
+
+        /// <summary>Blocking; call off the UI thread.</summary>
+        public static Bitmap ReadForAlbum(Context context, string folder, Song first, int size) =>
+            ReadFolderCover(context, folder, size) ?? ReadEmbedded(context, first, size);
 
         /// <summary>A playlist's cover: the image the user picked, else the chosen song's. False, and nothing loaded, when it has none.</summary>
         public static bool LoadPlaylist(ImageView view, Playlist playlist, int sizeDp)
@@ -55,13 +60,16 @@ namespace Seeker.Player
             string picked = Playlists.CoverPath(context, playlist);
             string key = "playlist:" + Playlists.CoverKey(context, playlist);
             long songId = playlist.CoverSongId;
-            Load(view, key, sizeDp, (appContext, size) =>
-            {
-                if (System.IO.File.Exists(picked)) { return ReadFile(picked, size); }
-                var song = MediaLibrary.Query(appContext, "_id = " + songId, null, 1, allFolders: true).FirstOrDefault();
-                return song == null ? null : ReadForSong(appContext, song, size);
-            }, null);
+            Load(view, key, sizeDp, (appContext, size) => ReadForPlaylist(appContext, picked, songId, size), null);
             return true;
+        }
+
+        /// <summary>Blocking; call off the UI thread.</summary>
+        public static Bitmap ReadForPlaylist(Context context, string picked, long songId, int size)
+        {
+            if (System.IO.File.Exists(picked)) { return ReadFile(picked, size); }
+            var song = MediaLibrary.Query(context, "_id = " + songId, null, 1, allFolders: true).FirstOrDefault();
+            return song == null ? null : ReadForSong(context, song, size);
         }
 
         static Bitmap ReadFile(string path, int size)

@@ -2,6 +2,8 @@
  * Copyright (c) 2026 Arsen
  * Copyright (c) 2026 MusicBay contributors
  * Modified: the playlist cover: a song's cover, an image the user picks, or none
+ * Copyright (c) 2027 Symfona contributors
+ * Modified: songs can be copied to another playlist
  *
  * This file is part of MusicBay
  *
@@ -41,6 +43,7 @@ namespace Seeker.Player
         const int MenuRename = 1;
         const int MenuDelete = 2;
         const int MenuSpeed = 3;
+        const int MenuCopy = 5;
         const int MenuCover = 4;
         const int PickCoverRequest = 7311;
 
@@ -114,13 +117,18 @@ namespace Seeker.Player
         void ShowMenu(View anchor)
         {
             var popup = new PopupMenu(this, anchor);
+            if (songs.Count > 0) { popup.Menu.Add(0, MenuCopy, 0, Resource.String.playlist_copy_songs); }
             popup.Menu.Add(0, MenuRename, 0, Resource.String.playlist_rename);
             popup.Menu.Add(0, MenuDelete, 1, Resource.String.playlist_delete);
             popup.Menu.Add(0, MenuSpeed, 2, GetString(Resource.String.speed_playlist) + " (" + PlaybackSpeed.Label(PlaybackSpeed.ForPlaylist(this, playlist.Id)) + ")");
             popup.Menu.Add(0, MenuCover, 3, Resource.String.playlist_cover);
             popup.MenuItemClick += (s, e) =>
             {
-                if (e.Item.ItemId == MenuCover)
+                if (e.Item.ItemId == MenuCopy)
+                {
+                    PickSongsToCopy(this, playlist, songs);
+                }
+                else if (e.Item.ItemId == MenuCover)
                 {
                     ShowCoverChoices();
                 }
@@ -139,14 +147,50 @@ namespace Seeker.Player
                 }
                 else
                 {
-                    new Google.Android.Material.Dialog.MaterialAlertDialogBuilder(this)
-                        .SetMessage(GetString(Resource.String.playlist_delete_confirm, playlist.Name))
-                        .SetPositiveButton(Resource.String.playlist_delete, (a, b) => { Playlists.Delete(this, playlist); Finish(); })
-                        .SetNegativeButton(Android.Resource.String.Cancel, (a, b) => { })
-                        .Show();
+                    ConfirmDelete(this, playlist, Finish);
                 }
             };
             popup.Show();
+        }
+
+        internal static void ConfirmDelete(Context context, Playlist playlist, Action deleted) =>
+            new Google.Android.Material.Dialog.MaterialAlertDialogBuilder(context)
+                .SetMessage(context.GetString(Resource.String.playlist_delete_confirm, playlist.Name))
+                .SetPositiveButton(Resource.String.playlist_delete, (a, b) => { Playlists.Delete(context, playlist); deleted(); })
+                .SetNegativeButton(Android.Resource.String.Cancel, (a, b) => { })
+                .Show();
+
+        // Every song starts ticked: copying the whole playlist is then two taps, and a few songs are "none" plus those.
+        internal static void PickSongsToCopy(Context context, Playlist playlist, List<Song> songs)
+        {
+            var ticked = songs.Select(s => true).ToArray();
+            var dialog = new Google.Android.Material.Dialog.MaterialAlertDialogBuilder(context)
+                .SetTitle(Resource.String.playlist_copy_songs)
+                .SetMultiChoiceItems(songs.Select(s => s.Title + " · " + s.Artist).ToArray(), ticked, (s, e) => { ticked[e.Which] = e.IsChecked; Refresh((AndroidX.AppCompat.App.AlertDialog)s); })
+                .SetPositiveButton(Resource.String.playlist_copy_next, (s, e) => SongActions.AddToPlaylist(context, songs.Where((song, i) => ticked[i]).ToList(), playlist))
+                .SetNeutralButton(Resource.String.playlist_copy_none, (s, e) => { })
+                .Show();
+            // set again after Show: a button given to the builder would close the dialog
+            dialog.GetButton((int)DialogButtonType.Neutral).SetOnClickListener(new Click(() =>
+            {
+                bool tick = !ticked.Any(t => t);
+                for (int i = 0; i < ticked.Length; i++) { ticked[i] = tick; dialog.ListView.SetItemChecked(i, tick); }
+                Refresh(dialog);
+            }));
+
+            void Refresh(AndroidX.AppCompat.App.AlertDialog shown)
+            {
+                bool any = ticked.Any(t => t);
+                shown.GetButton((int)DialogButtonType.Positive).Enabled = any;
+                shown.GetButton((int)DialogButtonType.Neutral).SetText(any ? Resource.String.playlist_copy_none : Resource.String.playlist_copy_all);
+            }
+        }
+
+        sealed class Click : Java.Lang.Object, View.IOnClickListener
+        {
+            readonly Action run;
+            public Click(Action run) { this.run = run; }
+            public void OnClick(View v) => run();
         }
 
         void ShowCoverChoices()

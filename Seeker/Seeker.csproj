@@ -156,6 +156,14 @@
   <Target Name="CheckRustCore" BeforeTargets="Build" Condition="('$(UseRustCore)' == 'true' Or '$(UseRustClient)' == 'true') And !Exists('..\rust\target\jniLibs\arm64-v8a\libmusicbay_core.so')">
     <Error Text="UseRustCore or UseRustClient is on but rust/target/jniLibs is empty. Run rust/build-android.ps1 first." />
   </Target>
+  <!-- The themes (rust/symfona-ui) -->
+  <ItemGroup>
+    <AndroidNativeLibrary Include="..\rust\target\jniLibs\*\libsymfona_ui.so" />
+    <AndroidAsset Include="..\rust\symfona-ui\fonts\LICENSES.txt" Link="Assets\fonts-licenses.txt" />
+  </ItemGroup>
+  <Target Name="CheckThemes" BeforeTargets="Build" Condition="!Exists('..\rust\target\jniLibs\arm64-v8a\libsymfona_ui.so')">
+    <Error Text="rust/target/jniLibs has no libsymfona_ui.so. Run rust/build-android.ps1 first." />
+  </Target>
   <!-- Adds MANAGE_EXTERNAL_STORAGE for non Playstore -->
   <ItemGroup Condition="'$(Configuration)' == 'Debug Mock'">
     <AndroidManifestOverlay Include="Properties\AndroidManifest.Mock.xml" />

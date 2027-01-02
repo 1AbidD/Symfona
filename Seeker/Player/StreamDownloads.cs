@@ -2,6 +2,8 @@
  * Copyright (c) 2026 Arsen
  * Copyright (c) 2026 MusicBay contributors
  * Modified: a refusal by YouTube or a lost connection ends the batch
+ * Copyright (c) 2027 Symfona contributors
+ * Modified: a batch can become a playlist, runs in a service, can be cancelled, shows its progress
  *
  * This file is part of MusicBay
  *
@@ -41,22 +43,33 @@ namespace Seeker.Player
 {
     /// <summary>
     /// Saves streamed songs as tagged audio files in Music/Symfona/&lt;Artist&gt; - &lt;Album&gt;, one folder per album,
-    /// so the library shows them as albums. One song at a time, with progress in a notification.
+    /// so the library shows them as albums. One song at a time, with progress in a notification. A batch can become a playlist.
     /// </summary>
     internal static class StreamDownloads
     {
         const string ChannelId = "musicbay_stream_downloads";
-        const int NotificationId = 113;
+        public const int NotificationId = 113;
+        const int ResultNotificationId = 114; // its own, as the progress one leaves with the service
+        const long BytesPerMs = 16; // AAC at about 128 kbps
         const string PrefsName = "musicbay_stream";
         const string WarnedKey = "download_warned";
         const string Root = "Symfona";
 
         static readonly object gate = new object();
-        static readonly Queue<Song> queue = new Queue<Song>();
+        /// <summary>The playlist a batch becomes. It is made with its first saved song, so a failed batch leaves no empty one.</summary>
+        sealed class Target
+        {
+            public string Name, Source;
+            public long Id;
+        }
+
+        static readonly Queue<(Song Song, Target Into)> queue = new Queue<(Song Song, Target Into)>();
+        static readonly HashSet<Target> targets = new HashSet<Target>();
         static readonly HttpClient http = new HttpClient { Timeout = TimeSpan.FromSeconds(20) };
         static bool running;
         static int done, total;
-        static string current, message;
+        static string current, currentId, message;
+        static volatile float part;
 
         /// <summary>Raised on the main thread whenever the progress below changes.</summary>
         public static event Action Changed;
@@ -71,11 +84,44 @@ namespace Seeker.Player
 
         static void Raise() => main.Post(() => Changed?.Invoke());
 
-        /// <summary>Queues songs for download, after a one-time note on what may be downloaded.</summary>
-        public static void Start(Activity activity, IReadOnlyCollection<Song> songs)
+        public static bool Running => running;
+
+        /// <summary>How much of the current song has arrived, 0 to 1.</summary>
+        public static float Part => part;
+
+        /// <summary>The ids of the songs still to come, the current one included.</summary>
+        public static HashSet<string> Waiting()
+        {
+            lock (gate)
+            {
+                var ids = queue.Where(q => q.Song.StreamId != null).Select(q => q.Song.StreamId).ToHashSet();
+                if (running && currentId != null) { ids.Add(currentId); }
+                return ids;
+            }
+        }
+        public static bool IsCurrent(string id) => running && currentId == id;
+
+        /// <summary>Downloads the queue as it is now and makes it a playlist named after today.</summary>
+        public static void StartQueue(Activity activity)
+        {
+            var songs = Playback.Queue.ToList();
+            string date = Android.Text.Format.DateFormat.GetMediumDateFormat(activity).Format(new Java.Util.Date());
+            // the same queue again fills the same playlist, a different one on the same day gets its own
+            string ids = string.Join(",", songs.Select(s => s.StreamId ?? s.Id.ToString()));
+            string source = "queue:" + Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(ids)));
+            Start(activity, songs, activity.GetString(Resource.String.queue_playlist_name, date), source);
+        }
+
+        /// <summary>
+        /// Queues songs for download, after a one-time note on what may be downloaded. With a playlist name they also become that
+        /// playlist, in this order; songs already on the phone join it as they are.
+        /// </summary>
+        public static void Start(Activity activity, IReadOnlyCollection<Song> songs, string playlistName = null, string source = null)
         {
             var streamed = songs.Where(s => s.StreamId != null).ToList();
             if (streamed.Count == 0) { return; }
+            var into = playlistName == null ? null : new Target { Name = playlistName, Source = source };
+            var wanted = (into == null ? streamed : songs).Select(s => (s, into)).ToList();
             // before Android 10 the Music folder is written directly, which needs the storage permission
             if (!OperatingSystem.IsAndroidVersionAtLeast(29) && ContextCompat.CheckSelfPermission(activity, Manifest.Permission.WriteExternalStorage) != Permission.Granted)
             {
@@ -84,25 +130,45 @@ namespace Seeker.Player
                 return;
             }
             var prefs = activity.GetSharedPreferences(PrefsName, FileCreationMode.Private);
-            if (prefs.GetBoolean(WarnedKey, false)) { Enqueue(activity, streamed); return; }
+            bool warned = prefs.GetBoolean(WarnedKey, false);
+            if (warned && into == null) { Enqueue(activity, wanted); return; }
+            var text = new List<string>();
+            if (into != null)
+            {
+                long megabytes = Math.Max(1, streamed.Sum(s => s.DurationMs) * BytesPerMs / 1_000_000);
+                text.Add(activity.Resources.GetQuantityString(Resource.Plurals.stream_download_as_playlist, streamed.Count, streamed.Count, megabytes, playlistName));
+            }
+            if (!warned) { text.Add(activity.GetString(Resource.String.stream_download_message)); }
             new MaterialAlertDialogBuilder(activity)
                 .SetTitle(Resource.String.stream_download_title)
-                .SetMessage(Resource.String.stream_download_message)
+                .SetMessage(string.Join("\n\n", text))
                 .SetPositiveButton(Resource.String.stream_download, (s, e) =>
                 {
                     prefs.Edit().PutBoolean(WarnedKey, true).Apply();
-                    Enqueue(activity, streamed);
+                    Enqueue(activity, wanted);
                 })
                 .SetNegativeButton(Android.Resource.String.Cancel, (s, e) => { })
                 .Show();
         }
 
-        static void Enqueue(Context context, List<Song> songs)
+        /// <summary>Drops what is still waiting. The song being saved finishes; what was saved stays.</summary>
+        public static void Cancel()
+        {
+            lock (gate)
+            {
+                total -= queue.Count;
+                queue.Clear();
+            }
+            Raise();
+        }
+
+        static void Enqueue(Context context, List<(Song Song, Target Into)> songs)
         {
             var app = context.ApplicationContext;
             lock (gate)
             {
                 foreach (var song in songs) { queue.Enqueue(song); }
+                targets.Add(songs[0].Into);
                 total += songs.Count;
                 message = null;
                 if (running) { Raise(); return; }
@@ -111,40 +177,53 @@ namespace Seeker.Player
             Raise();
             Toast.MakeText(context, context.Resources.GetQuantityString(Resource.Plurals.stream_downloading, songs.Count, songs.Count), ToastLength.Short).Show();
             CommonHelpers.CreateNotificationChannel(app, ChannelId, app.GetString(Resource.String.stream_download_channel));
-            // shortcut: runs in the app process without a foreground service, so Android may stop it if the app is closed; move it into a service if that happens in practice
+            // keeps the process and the processor going with the screen off; a whole playlist takes a while
+            try { app.StartService(new Intent(app, typeof(StreamDownloadService))); }
+            catch (Java.Lang.IllegalStateException) { } // the app just went to the background: download without it
             Task.Run(() => Run(app));
         }
 
         static async Task Run(Context context)
         {
-            int failed = 0;
+            int failed = 0, down = 0;
             while (true)
             {
                 Song song;
+                Target into;
                 lock (gate)
                 {
                     if (queue.Count == 0)
                     {
                         running = false;
-                        message = Finish(context, done, failed);
+                        message = Finish(context, done, failed, down, targets.Count == 1 ? targets.First() : null);
                         done = total = 0;
-                        current = null;
+                        targets.Clear();
+                        context.StopService(new Intent(context, typeof(StreamDownloadService)));
+                        current = currentId = null;
                         Raise();
                         main.PostDelayed(() => { if (!running) { message = null; Changed?.Invoke(); } }, 4000);
                         return;
                     }
-                    song = queue.Dequeue();
+                    (song, into) = queue.Dequeue();
                     current = song.Title;
+                    currentId = song.StreamId;
+                    part = 0;
                 }
                 Raise();
-                Notify(context, context.GetString(Resource.String.stream_download_progress, done + 1, total, song.Title), done, total);
-                try { await Save(context, song); }
+                Show(context, NotificationId, Progress(context));
+                try
+                {
+                    long id = song.StreamId == null ? song.Id : await Save(context, song);
+                    if (into != null && id > 0) { main.Post(() => AddTo(context, into, id)); }
+                }
                 catch (Exception ex)
                 {
                     failed++;
                     Logger.Debug("stream download failed for " + song.Title + ": " + ex.Message);
-                    if (PlayerService.StreamsDown(ex) != 0)
+                    int why = PlayerService.StreamsDown(ex);
+                    if (why != 0)
                     {
+                        down = why;
                         lock (gate)
                         {
                             failed += queue.Count;
@@ -158,7 +237,28 @@ namespace Seeker.Player
             }
         }
 
-        static async Task Save(Context context, Song song)
+        // on the main thread, like everything that touches Playlists
+        static void AddTo(Context context, Target into, long songId)
+        {
+            if (into.Id == 0)
+            {
+                var all = Playlists.All(context);
+                var playlist = all.FirstOrDefault(p => p.Source == into.Source);
+                if (playlist == null)
+                {
+                    string name = into.Name;
+                    for (int n = 2; all.Any(p => p.Name == name); n++) { name = into.Name + " " + n; }
+                    playlist = Playlists.Create(context, name, into.Source);
+                }
+                into.Id = playlist.Id;
+                into.Name = playlist.Name;
+            }
+            var target = Playlists.Find(context, into.Id);
+            if (target != null) { Playlists.Add(context, target, new[] { songId }); } // null: deleted while downloading
+        }
+
+        /// <returns>The song's id in the phone's media store, or 0 when it is not known yet.</returns>
+        static async Task<long> Save(Context context, Song song)
         {
             string folder = Clean(string.Join(" - ", new[] { song.Artist, song.Album }.Where(p => !string.IsNullOrWhiteSpace(p))));
             if (folder.Length == 0) { folder = "YouTube Music"; }
@@ -166,19 +266,25 @@ namespace Seeker.Player
             var audio = PlayerService.BestAudio(manifest);
             bool mp4 = audio.Container == YoutubeExplode.Videos.Streams.Container.Mp4;
             string name = Clean(song.Title) + (mp4 ? ".m4a" : ".webm");
-            if (Exists(context, folder, name)) { return; }
+            long existing = Find(context, folder, name);
+            if (existing > 0) { return existing; }
 
             string temp = Path.Combine(context.CacheDir.AbsolutePath, Guid.NewGuid().ToString("N") + (mp4 ? ".m4a" : ".webm"));
             try
             {
-                await PlayerService.Youtube.Videos.Streams.DownloadAsync(audio, temp);
+                await PlayerService.Youtube.Videos.Streams.DownloadAsync(audio, temp, new Arrived());
                 if (mp4) { await Tag(temp, song); } // the library reads title, artist, album and cover from these tags
-                Publish(context, temp, folder, name, mp4 ? "audio/mp4" : "audio/webm");
+                return await Publish(context, temp, folder, name, mp4 ? "audio/mp4" : "audio/webm");
             }
             finally
             {
                 File.Delete(temp);
             }
+        }
+
+        sealed class Arrived : IProgress<double>
+        {
+            public void Report(double value) => part = (float)value;
         }
 
         static async Task Tag(string path, Song song)
@@ -207,20 +313,23 @@ namespace Seeker.Player
 
         static string RelativeDir(string folder) => Android.OS.Environment.DirectoryMusic + "/" + Root + "/" + folder + "/";
 
-        static bool Exists(Context context, string folder, string name)
+        static long Find(Context context, string folder, string name)
         {
+            string where = MediaStore.IMediaColumns.RelativePath + "=? AND " + MediaStore.IMediaColumns.DisplayName + "=?";
+            var args = new[] { RelativeDir(folder), name };
             if (!OperatingSystem.IsAndroidVersionAtLeast(29))
             {
+                where = MediaStore.IMediaColumns.Data + "=?";
 #pragma warning disable CS0618 // the public folder path is the only option before scoped storage
-                return File.Exists(Path.Combine(Android.OS.Environment.GetExternalStoragePublicDirectory(Android.OS.Environment.DirectoryMusic).AbsolutePath, Root, folder, name));
+                args = new[] { Path.Combine(Android.OS.Environment.GetExternalStoragePublicDirectory(Android.OS.Environment.DirectoryMusic).AbsolutePath, Root, folder, name) };
 #pragma warning restore CS0618
+                if (!File.Exists(args[0])) { return 0; }
             }
-            using var cursor = context.ContentResolver.Query(MediaStore.Audio.Media.ExternalContentUri, new[] { "_id" },
-                MediaStore.IMediaColumns.RelativePath + "=? AND " + MediaStore.IMediaColumns.DisplayName + "=?", new[] { RelativeDir(folder), name }, null);
-            return cursor != null && cursor.Count > 0;
+            using var cursor = context.ContentResolver.Query(MediaStore.Audio.Media.ExternalContentUri, new[] { "_id" }, where, args, null);
+            return cursor != null && cursor.MoveToFirst() ? cursor.GetLong(0) : 0;
         }
 
-        static void Publish(Context context, string temp, string folder, string name, string mime)
+        static async Task<long> Publish(Context context, string temp, string folder, string name, string mime)
         {
             if (!OperatingSystem.IsAndroidVersionAtLeast(29))
             {
@@ -230,8 +339,10 @@ namespace Seeker.Player
                 Directory.CreateDirectory(dir);
                 string target = Path.Combine(dir, name);
                 File.Copy(temp, target, true);
-                MediaScannerConnection.ScanFile(context, new[] { target }, new[] { mime }, null);
-                return;
+                var scanned = new ScanResult();
+                MediaScannerConnection.ScanFile(context, new[] { target }, new[] { mime }, scanned);
+                await Task.WhenAny(scanned.Id.Task, Task.Delay(10_000));
+                return scanned.Id.Task.IsCompleted ? scanned.Id.Task.Result : 0;
             }
             var values = new ContentValues();
             values.Put(MediaStore.IMediaColumns.DisplayName, name);
@@ -251,6 +362,7 @@ namespace Seeker.Player
                 values.Clear();
                 values.Put(MediaStore.IMediaColumns.IsPending, 0);
                 resolver.Update(uri, values, null, null);
+                return ContentUris.ParseId(uri);
             }
             catch
             {
@@ -266,18 +378,31 @@ namespace Seeker.Player
             return cleaned.Length > 100 ? cleaned.Substring(0, 100) : cleaned;
         }
 
-        static void Notify(Context context, string text, int progress, int max)
+        sealed class ScanResult : Java.Lang.Object, MediaScannerConnection.IOnScanCompletedListener
         {
-            Show(context, Builder(context).SetContentTitle(context.GetString(Resource.String.stream_download_title)).SetContentText(text)
-                .SetProgress(max, progress, false).SetOngoing(true));
+            public readonly TaskCompletionSource<long> Id = new TaskCompletionSource<long>();
+            public void OnScanCompleted(string path, Android.Net.Uri uri) => Id.TrySetResult(uri == null ? 0 : ContentUris.ParseId(uri));
         }
 
-        static string Finish(Context context, int count, int failed)
+        public static Notification Progress(Context context)
+        {
+            var cancel = PendingIntent.GetService(context, 0, new Intent(context, typeof(StreamDownloadService)).SetAction(StreamDownloadService.ActionCancel), PendingIntentFlags.Immutable);
+#pragma warning disable CS0618 // the icon constructor needs API 23 and an Icon; the system draws no icon here anyway
+            return Builder(context).SetContentTitle(context.GetString(Resource.String.stream_download_title))
+                .SetContentText(context.GetString(Resource.String.stream_download_progress, done + 1, total, current))
+                .SetProgress(total, done, false).SetOngoing(true)
+                .AddAction(0, context.GetString(Android.Resource.String.Cancel), cancel).Build();
+#pragma warning restore CS0618
+        }
+
+        static string Finish(Context context, int count, int failed, int down, Target into)
         {
             string text = failed == 0
                 ? context.GetString(Resource.String.stream_download_done, count - failed)
                 : context.GetString(Resource.String.stream_download_done_failed, count - failed, failed);
-            Show(context, Builder(context).SetContentTitle(context.GetString(Resource.String.stream_download_title)).SetContentText(text).SetAutoCancel(true));
+            if (into != null && count > failed) { text = context.GetString(Resource.String.stream_download_playlist_done, into.Name, text); }
+            if (down != 0) { text += ". " + context.GetString(down); }
+            Show(context, ResultNotificationId, Builder(context).SetContentTitle(context.GetString(Resource.String.stream_download_title)).SetContentText(text).SetStyle(new Notification.BigTextStyle().BigText(text)).SetAutoCancel(true).Build());
             return text;
         }
 
@@ -289,9 +414,9 @@ namespace Seeker.Player
             return builder.SetSmallIcon(Resource.Drawable.ic_stat_soulseekicontransparent).SetOnlyAlertOnce(true);
         }
 
-        static void Show(Context context, Notification.Builder builder)
+        static void Show(Context context, int id, Notification notification)
         {
-            try { ((NotificationManager)context.GetSystemService(Context.NotificationService)).Notify(NotificationId, builder.Build()); }
+            try { ((NotificationManager)context.GetSystemService(Context.NotificationService)).Notify(id, notification); }
             catch (Java.Lang.SecurityException) { } // notifications turned off: the files still arrive in the library
         }
     }

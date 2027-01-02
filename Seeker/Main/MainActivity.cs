@@ -1,7 +1,9 @@
-﻿/*
+/*
  * Copyright 2021 Seeker
  * Copyright (c) 2026 Arsen
  * Modified: new tab layout, mini player, optional download folder prompt, streaming mode, first-run tour
+ * Copyright (c) 2027 Symfona contributors
+ * Modified: import from the old app, themes drawn by Rust
  *
  * This file is part of Seeker
  *
@@ -185,6 +187,7 @@ namespace Seeker
             var tabBar = FindViewById<Seeker.Player.GlassTabBar>(Resource.Id.navigation);
             tabBar.PageSelected = page =>
             {
+                if (themes?.OnClassicTab(page) == true) { return; }
                 if (page == 1) { page = Seeker.Player.StreamFragment.OnSearchTab(this, pager.CurrentItem); }
                 if (page >= 0) { pager.SetCurrentItem(page, false); }
                 else { tabBar.Select(pager.CurrentItem); } // the source chooser is open; the highlight stays where the page is
@@ -221,6 +224,7 @@ namespace Seeker
             Seeker.Player.MiniPlayer.Attach(this);
             Seeker.Player.GlassBars.Install(this);
             sidewaysDragGuard = new Seeker.Player.SidewaysDragGuard(this);
+            themes = new Seeker.Player.ThemeScreen(this); // after the back callback above, so that it is asked first
             if (!reborn)
             {
                 Seeker.Player.AppUpdater.CheckOnLaunch(this);
@@ -553,14 +557,45 @@ namespace Seeker
             //so then the FragmentManager will be null among other things...
             SeekerState.MainActivityRef = this;
             base.OnStart();
+            Seeker.Player.OldAppImport.RestartIfPending(this);
+            themes?.Start();
         }
+
+        private Seeker.Player.ThemeScreen themes;
+
+        protected override void OnStop()
+        {
+            themes?.Stop();
+            base.OnStop();
+        }
+
+        protected override void OnDestroy()
+        {
+            themes?.Destroy();
+            base.OnDestroy();
+        }
+
+        /// <summary>Back within the current tab, such as out of a folder. False when there is nowhere to go back to.</summary>
+        public bool BackInsideTab()
+        {
+            RefreshBackCallbackState();
+            if (!backPressedCallback.Enabled) { return false; }
+            backPressedCallback.HandleOnBackPressed();
+            return true;
+        }
+
         public static bool fromNotificationMoveToUploads = false;
         protected override void OnNewIntent(Intent intent)
         {
             Logger.Debug("OnNewIntent");
             base.OnNewIntent(intent);
             Intent = intent.PutExtra("ALREADY_HANDLED", true);
-            if (Intent.GetIntExtra(WishlistController.FromWishlistString, -1) == 1)
+            if (Intent.GetBooleanExtra(Seeker.Player.ThemeScreen.PickerExtra, false))
+            {
+                Intent.RemoveExtra(Seeker.Player.ThemeScreen.PickerExtra);
+                themes.OpenPicker();
+            }
+            else if (Intent.GetIntExtra(WishlistController.FromWishlistString, -1) == 1)
             {
                 HandleWishlistIntent();
             }
@@ -1067,6 +1102,7 @@ namespace Seeker
             }
             InvalidateOptionsMenu();
             OnPagerPageSelected(position);
+            themes?.OnClassicPage(position);
         }
 
         public void OnPagerPageSelected(int position)
@@ -1223,6 +1259,7 @@ namespace Seeker
 
         public override void OnRequestPermissionsResult(int requestCode, string[] permissions, [GeneratedEnum] Android.Content.PM.Permission[] grantResults)
         {
+            themes?.Reload();
             switch (requestCode)
             {
                 case POST_NOTIFICATION_PERMISSION:

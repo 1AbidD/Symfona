@@ -1,9 +1,11 @@
-﻿/*
+/*
  * Copyright 2021 Seeker
  * Copyright (c) 2026 Arsen
  * Modified: MusicBay client version identifier
  * Copyright (c) 2026 MusicBay contributors
  * Modified: the Rust network client behind -p:UseRustClient=true
+ * Copyright (c) 2027 Symfona contributors
+ * Modified: import from the old app
  *
  * This file is part of Seeker
  *
@@ -238,6 +240,7 @@ namespace Seeker
                 new ConnectionReceiver(),
                 new IntentFilter(ConnectivityManager.ConnectivityAction),
                 AndroidX.Core.Content.ContextCompat.ReceiverNotExported);
+            Seeker.Player.OldAppImport.RunIfPending(this);
             var sharedPrefs = this.GetSharedPreferences(Constants.SharedPrefFile, 0);
             SeekerState.SharedPreferences = sharedPrefs;
 

@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- An S made of three record grooves -->
+<!-- A cassette; scaled so that it stays inside every launcher's mask -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-    <path android:strokeColor="#FFF3E6" android:strokeWidth="3.8" android:strokeLineCap="round" android:pathData="M59.31,41.58A5.5,5.5 0 1 0 54,48.50A16.5,16.5 0 1 1 38.06,69.27 M64.63,40.15A11,11 0 1 0 54,54.00A11,11 0 1 1 43.37,67.85 M69.94,38.73A16.5,16.5 0 1 0 54,59.50A5.5,5.5 0 1 1 48.69,66.42" />
+    <group android:pivotX="54" android:pivotY="54" android:scaleX="0.667" android:scaleY="0.667">
+        <path android:fillColor="#F7E9CC" android:pathData="M21,26H87a7,7 0 0 1 7,7V75a7,7 0 0 1 -7,7H21a7,7 0 0 1 -7,-7V33a7,7 0 0 1 7,-7Z" />
+        <path android:fillColor="#D9534A" android:pathData="M14,42H94V49H14Z" />
+        <path android:fillColor="#E8A13A" android:pathData="M14,51H94V55H14Z" />
+        <path android:fillColor="#2A3B3C" android:pathData="M23,63a13,13 0 1 1 26,0a13,13 0 1 1 -26,0ZM59,63a13,13 0 1 1 26,0a13,13 0 1 1 -26,0Z" />
+        <path android:fillColor="#F7E9CC" android:pathData="M31,63a5,5 0 1 1 10,0a5,5 0 1 1 -10,0ZM67,63a5,5 0 1 1 10,0a5,5 0 1 1 -10,0Z" />
+    </group>
 </vector>

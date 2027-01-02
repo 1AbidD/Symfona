@@ -2,6 +2,8 @@
  * Copyright (c) 2026 Arsen
  * Copyright (c) 2026 MusicBay contributors
  * Modified: playlist covers: a song of the playlist or an image the user picked; streamed songs saved by mistake are dropped
+ * Copyright (c) 2027 Symfona contributors
+ * Modified: remembers where a downloaded playlist came from; announces changes
  *
  * This file is part of MusicBay
  *
@@ -36,12 +38,17 @@ namespace Seeker.Player
         public List<long> SongIds = new List<long>();
         /// <summary>The song whose cover stands for the playlist; 0 for none. An image the user picked (Playlists.CoverPath) wins over it.</summary>
         public long CoverSongId;
+        /// <summary>The YouTube playlist or queue it was downloaded from, so downloading that again adds to it; null for the user's own.</summary>
+        public string Source;
     }
 
     /// <summary>User playlists, kept as one JSON file in app storage. UI thread only.</summary>
     internal static class Playlists
     {
         static List<Playlist> all;
+
+        /// <summary>Raised after every change, on the UI thread.</summary>
+        public static event Action Changed;
 
         public static List<Playlist> All(Context context)
         {
@@ -51,9 +58,9 @@ namespace Seeker.Player
 
         public static Playlist Find(Context context, long id) => All(context).FirstOrDefault(p => p.Id == id);
 
-        public static Playlist Create(Context context, string name)
+        public static Playlist Create(Context context, string name, string source = null)
         {
-            var playlist = new Playlist { Id = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(), Name = name };
+            var playlist = new Playlist { Id = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(), Name = name, Source = source };
             All(context).Add(playlist);
             Save(context);
             return playlist;
@@ -155,7 +162,7 @@ namespace Seeker.Player
                 for (int i = 0; i < array.Length(); i++)
                 {
                     var item = array.GetJSONObject(i);
-                    var playlist = new Playlist { Id = item.GetLong("id"), Name = item.GetString("name"), CoverSongId = item.OptLong("cover", 0) };
+                    var playlist = new Playlist { Id = item.GetLong("id"), Name = item.GetString("name"), CoverSongId = item.OptLong("cover", 0), Source = item.Has("source") ? item.GetString("source") : null };
                     var ids = item.GetJSONArray("songs");
                     for (int j = 0; j < ids.Length(); j++) { if (ids.GetLong(j) > 0) { playlist.SongIds.Add(ids.GetLong(j)); } } // older versions could save streamed songs, which have negative ids and never show
                     result.Add(playlist);
@@ -178,12 +185,13 @@ namespace Seeker.Player
             {
                 var ids = new JSONArray();
                 foreach (long id in playlist.SongIds) { ids.Put(id); }
-                array.Put(new JSONObject().Put("id", playlist.Id).Put("name", playlist.Name).Put("songs", ids).Put("cover", playlist.CoverSongId));
+                array.Put(new JSONObject().Put("id", playlist.Id).Put("name", playlist.Name).Put("songs", ids).Put("cover", playlist.CoverSongId).Put("source", playlist.Source)); // Put leaves out a null
             }
             // write then rename, so a crash mid-write cannot lose the existing playlists
             string path = FilePath(context);
             File.WriteAllText(path + ".tmp", array.ToString());
             File.Move(path + ".tmp", path, true);
+            Changed?.Invoke();
         }
     }
 }

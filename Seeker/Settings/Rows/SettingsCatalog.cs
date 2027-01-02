@@ -1,5 +1,5 @@
 // Copyright (c) 2027 Symfona contributors
-// Modified: appearance settings
+// Modified: appearance settings, theme
 using AndroidX.AppCompat.App;
 using Common;
 using Seeker.Helpers;
@@ -362,6 +362,17 @@ namespace Seeker.Settings.Rows
                 IconRes = Resource.Drawable.dark_mode_28dp,
                 ValueProvider = ctx => SettingValueFormat.DayNightModeLabel(ctx, PreferencesState.DayNightMode),
                 OnClick = (h, r) => SettingPickers.PickDayNightMode(h, r),
+            });
+
+            rows.Add(new ValueRow
+            {
+                Id = "appearance.theme",
+                TitleRes = Resource.String.theme_title,
+                KeywordsRes = Resource.String.keywords_day_variant,
+                IconRes = Resource.Drawable.palette_28dp,
+                ValueProvider = ctx => ThemeScreen.Names[ThemeScreen.Theme(ctx)],
+                OnClick = (h, r) => h.Activity.StartActivity(new Android.Content.Intent(h.Activity, typeof(MainActivity))
+                    .PutExtra(ThemeScreen.PickerExtra, true).AddFlags(Android.Content.ActivityFlags.ClearTop | Android.Content.ActivityFlags.SingleTop)),
             });
 
             rows.Add(new ValueRow

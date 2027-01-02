@@ -1173,4 +1173,32 @@
     <string name="update_check">Check for updates</string>
     <string name="update_up_to_date">Symfona is up to date</string>
     <string name="update_check_failed">Could not check for updates</string>
+    <string name="queue_download">Download queue</string>
+    <string name="queue_playlist_name">Queue (%1$s)</string>
+    <plurals name="stream_download_as_playlist">
+        <item quantity="one">%1$d song, about %2$d MB. It becomes the playlist “%3$s” in your Library.</item>
+        <item quantity="other">%1$d songs, about %2$d MB. They become the playlist “%3$s” in your Library.</item>
+    </plurals>
+    <string name="stream_download_playlist_done">Playlist “%1$s”: %2$s</string>
+    <string name="playlist_copy_songs">Add songs to another playlist</string>
+    <string name="playlist_copy_next">Choose playlist</string>
+    <string name="playlist_copy_none">Select none</string>
+    <string name="playlist_copy_all">Select all</string>
+    <string name="theme_title">Theme</string>
+    <string name="theme_failed">This phone couldn’t draw the theme, so Symfona is back to its classic look.</string>
+    <string name="theme_favorites">Favorites</string>
+    <string name="theme_love_stream">Download this song first to add it to your favorites.</string>
+    <string name="theme_list_edit">Order, cover and speed</string>
+    <string name="theme_soulseek_account">Soulseek account</string>
+    <string name="theme_youtube_account">YouTube Music account</string>
+    <string name="theme_soulseek_signin">Searching Soulseek needs an account. You make up the name and password yourself, no email needed.</string>
+    <string name="theme_download_from">Download from</string>
+    <string name="theme_folder">Folder</string>
+    <string name="theme_of">%1$d of %2$d</string>
+    <string name="theme_load_failed">Didn’t finish. Tap to try again.</string>
+    <string name="theme_waiting">Waiting for its turn</string>
+    <string name="about_fonts">Font licenses</string>
+    <string name="theme_sleep">Sleep timer</string>
+    <string name="theme_sleep_album">End of the album</string>
+    <string name="theme_minutes">%1$d minutes</string>
 </resources>
