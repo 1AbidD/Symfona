@@ -117,6 +117,7 @@ impl Theme for T {
             y + foot
         });
     }
+    fn seek_at(&self) -> Option<(f32, f32)> { Some((112., 20.)) }
     fn player(&self, u: &mut Ui, a: &mut App) {
         let (b, t, k) = (u.h - u.bot, u.top, hex(K));
         u.rect(0., 0., W, u.h, hex(0x14897B));

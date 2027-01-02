@@ -57,6 +57,7 @@ fn run() {
             IN.1.notify_all();
         }
         let (Some(s), Some(g), Some(w)) = (&mut stage, &gl, have) else { continue };
+        s.st.time = born.elapsed().as_secs_f64(); // the last frame may be long ago, and a song's place counts from now
         for m in msgs { s.take(m) }
         if !art.is_empty() { view = None } // a cover may colour the screen
         for (k, big, aw, ah, px) in art { s.st.put_art(&mut s.cv, (k, big), aw, ah, &px) }

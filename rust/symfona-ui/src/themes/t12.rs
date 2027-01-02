@@ -75,7 +75,8 @@ impl Theme for T {
                     let path = [(x0, y + 8.), (x0, y + 70.), (x0 + 40. * d, y + 110.), (x1 - 40. * d, y + 110.), (x1, y + 150.), (x1, y + h + 8.)];
                     draw_part(u, &path[..if i + 1 == n { 4 } else { 6 }], e, 12. + 4. * p, c);
                     let stops = t.n.min(5);
-                    for s in 0..stops { let k = s as f32 / stops.max(2) as f32; let sx = lerp(x0 + 62. * d, x1 - 52. * d, k); u.fade(e * 2. - 1., |u| stop(u, sx, y + 110., 7., c, 5.)) }
+                    let stop_x = |s: usize| lerp(x0 + 62. * d, x1 - 52. * d, s as f32 / stops.max(2) as f32);
+                    for s in 0..stops { u.fade(e * 2. - 1., |u| stop(u, stop_x(s), y + 110., 7., c, 5.)) }
                     u.circ(x0, y + 8., 13. * e, hex(0xFFFFFF));
                     u.ring(x0, y + 8., 13. * e, 4., l.ink);
                     let (tx, al_) = if left { (62., A::L) } else { (298., A::R) };
@@ -84,13 +85,14 @@ impl Theme for T {
                         u.fit(tx, y + 53., 14.5, &t.artist, X, l.soft, 236., al_);
                         u.fit(tx, y + 72., 14.5, &format!("{}, {}", if a.env.indonesian { format!("{} stasiun", t.n) } else { format!("{} stations", t.n) }, mmss(t.ms)), X, l.soft, 200., al_);
                     });
-                    // the train runs along the line that is playing
-                    if a.now.song.as_ref().is_some_and(|s| s.album == t.title) {
-                        let k = (a.turns * 0.05).fract();
-                        u.flow(a.now.playing);
-                        let x = lerp(x0 + 62. * d, x1 - 52. * d, k);
-                        u.rr(x - 20., y + 97., 40., 26., 8., l.ink);
-                        u.rr(x - 20. + if left { 24. } else { 5. }, y + 102., 11., 10., 2., hex(0xF6A700));
+                    if i + 1 == n { u.fade(e * 2. - 1., |u| stop(u, path[3].0, y + 110., 7., c, 5.)) }
+                    // the train leaves the song's station when it starts and reaches the next one when it ends
+                    if let Some(at) = a.now.song.as_ref().and_then(|s| { let al = a.lib.albums.iter().find(|al| al.key == t.key)?; al.songs.iter().position(|&i| a.lib.songs.get(i as usize).is_some_and(|x| x.id == s.id)) }) {
+                        let from = leg(at, t.n, stops);
+                        let mut way = vec![(stop_x(from), y + 110.)];
+                        if from + 1 < stops { way.push((stop_x(from + 1), y + 110.)) } else { way.extend(&path[3..if i + 1 == n { 4 } else { 6 }]) }
+                        let (x, y, deg) = ride(&way, a.part_u(u));
+                        u.turn(x, y, deg, |u| { u.rr(x - 20., y - 13., 40., 26., 8., l.ink); u.rr(x + 4., y - 5., 11., 10., 2., hex(0xF6A700)) });
                     }
                 }
                 y += h;
@@ -98,6 +100,7 @@ impl Theme for T {
             y + foot
         });
     }
+    fn seek_at(&self) -> Option<(f32, f32)> { Some((150., 26.)) }
     fn player(&self, u: &mut Ui, a: &mut App) {
         let (b, t, w, c) = (u.h - u.bot, u.top, hex(0xFFFFFF), hex(line_now(a)));
         u.rect(0., 0., W, u.h, c);
@@ -170,4 +173,34 @@ pub fn draw_part(u: &mut Ui, pts: &[(f32, f32)], k: f32, t: f32, c: C) {
     let mut out = vec![pts[0]];
     for (p, l) in pts.windows(2).zip(&len) { let f = (left / l).min(1.); if f <= 0. { break } out.push((lerp(p[0].0, p[1].0, f), lerp(p[0].1, p[1].1, f))); left -= l }
     if out.len() > 1 { u.poly(&out, t, c, true) }
+}
+/// Which of the `stops` drawn stations song `at` of `n` leaves from: the first two and the last two are themselves, the others share the middle.
+fn leg(at: usize, n: usize, stops: usize) -> usize { at.min(2).max((at + stops).saturating_sub(n)) }
+/// A place `k` (0..1) along a bent line, and the way a train there points.
+fn ride(pts: &[(f32, f32)], k: f32) -> (f32, f32, f32) {
+    let len: Vec<f32> = pts.windows(2).map(|p| (p[1].0 - p[0].0).hypot(p[1].1 - p[0].1)).collect();
+    let all: f32 = len.iter().sum();
+    let at = |d: f32| {
+        let mut d = d.clamp(0., all);
+        for (p, l) in pts.windows(2).zip(&len) { if d <= *l && *l > 0. { return (lerp(p[0].0, p[1].0, d / l), lerp(p[0].1, p[1].1, d / l)) } d -= l }
+        pts[pts.len() - 1]
+    };
+    let ((x, y), a, b) = (at(all * k), at(all * k - 14.), at(all * k + 14.)); // both ends of the train, so it leans into a bend
+    (x, y, (b.1 - a.1).atan2(b.0 - a.0).to_degrees())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn every_song_has_a_station() {
+        for (n, want) in [(1, vec![0]), (3, vec![0, 1, 2]), (5, vec![0, 1, 2, 3, 4]), (8, vec![0, 1, 2, 2, 2, 2, 3, 4])] { assert_eq!((0..n).map(|i| leg(i, n, n.min(5))).collect::<Vec<_>>(), want) }
+    }
+    #[test]
+    fn the_train_arrives_when_the_song_ends() {
+        let way = [(0., 0.), (100., 0.), (140., 40.), (140., 60.)];
+        assert_eq!(ride(&way, 0.), (0., 0., 0.));
+        let (x, y, deg) = ride(&way, 1.);
+        assert!((x - 140.).abs() < 0.01 && (y - 60.).abs() < 0.01 && (deg - 90.).abs() < 0.1);
+    }
 }

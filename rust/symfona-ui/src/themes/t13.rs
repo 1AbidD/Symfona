@@ -99,6 +99,7 @@ impl Theme for T {
             y + 190. + foot
         });
     }
+    fn seek_at(&self) -> Option<(f32, f32)> { Some((150., 24.)) }
     fn player(&self, u: &mut Ui, a: &mut App) {
         let (b, t) = (u.h - u.bot, u.top);
         let Some(s) = a.now.song.clone() else { return };

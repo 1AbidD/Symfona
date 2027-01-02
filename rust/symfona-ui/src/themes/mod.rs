@@ -49,6 +49,8 @@ pub trait Theme: Sync {
         (34., if dark == (lum(ink) < 0.3) { hex(if dark { 0xFFFFFF } else { 0x141414 }) } else { ink })
     }
     fn player(&self, u: &mut Ui, a: &mut App);
+    /// Where the button that opens the plain seek panel sits on the player, below the status bar. None where the theme's own bar is as easy.
+    fn seek_at(&self) -> Option<(f32, f32)> { Some((112., 26.)) }
     /// The home screen already shows what is playing, so it needs no bar for it.
     fn home_has_now(&self) -> bool { false }
     fn get_words(&self) -> [(&'static str, &'static str); 2] { [("Unduh", "Download"), ("Ada di HP", "On phone")] }

@@ -90,6 +90,7 @@ impl Theme for T {
             y + foot
         });
     }
+    fn seek_at(&self) -> Option<(f32, f32)> { None }
     fn player(&self, u: &mut Ui, a: &mut App) {
         let (l, b, t) = (self.look(), u.h - u.bot, u.top);
         u.rect(0., 0., W, u.h, hex(0));

@@ -405,7 +405,9 @@ impl<'a> Ui<'a> {
             let b = [r.x0, r.y0, r.x1, r.y1];
             self.st.labels.push((id, b, label.to_owned()));
         }
-        !self.dead && self.st.clicked == Some(id)
+        let hit = !self.dead && self.st.clicked == Some(id);
+        if hit { self.busy = true } // what it changes shows in the next frame, also when nothing else moves
+        hit
     }
     pub fn long(&self, id: u64) -> bool { !self.dead && self.st.longed == Some(id) }
     /// 0..1 while a finger is on it.

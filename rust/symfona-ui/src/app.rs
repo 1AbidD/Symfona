@@ -55,7 +55,7 @@ pub struct Top { pub key: String, pub title: String, pub artist: String, pub art
 
 pub struct App {
     pub lib: Library, pub now: Now, pub search: Search, pub loads: Loads, pub env: Env, pub remote: Remote,
-    pub typing: String, pub tab: usize, pub pages: Vec<Page>, pub open: bool, pub out: Vec<String>,
+    pub typing: String, pub tab: usize, pub pages: Vec<Page>, pub open: bool, pub seeking: bool, pub out: Vec<String>,
     /// How far the player is open, 0..1.
     pub sheet: f32, pub stamp: f64, pub lib_tab: usize,
     /// The albums played most, for the home screens; then artists, and the last search on the phone.
@@ -75,7 +75,7 @@ pub fn seed(s: &str) -> u64 { id(s, 7) }
 impl App {
     pub fn new() -> App {
         App { lib: Library::default(), now: Now::default(), search: Search::default(), loads: Loads::default(), env: Env { indonesian: true, theme: 1, ..Env::default() }, remote: Remote::default(),
-            typing: String::new(), tab: 0, pages: vec![], open: false, out: vec![], sheet: 0., stamp: 0., lib_tab: 0,
+            typing: String::new(), tab: 0, pages: vec![], open: false, seeking: false, out: vec![], sheet: 0., stamp: 0., lib_tab: 0,
             tops: Rc::default(), artists: Rc::default(), hits: Rc::default(), hits_for: None, entry: [0.; 5], entry_ink: [hex(0); 2], typing_now: false, total_ms: 0, turns: 0., step: 1., time: 0.,
             was_tab: 0, seek: None, loaded: false, leaving: None, icons_light: None, entry_sent: [0.; 5] }
     }
@@ -123,7 +123,7 @@ impl App {
     pub fn fresh(&self, u: &mut Ui) -> f32 { let s = self.now.song.as_ref().map_or(0, |s| s.id); u.spring_as(id("fresh", s), 0., 1., 0.45, 1.) }
     pub fn back(&mut self) {
         // the theme picker opened from the classic screens goes back to them
-        if self.env.theme == 0 && self.pages.len() < 2 { self.pages.clear(); self.emit("classic") } else if self.open { self.open = false } else if !self.pages.is_empty() { self.leaving = self.pages.pop() } else if self.tab != 0 { self.set_tab(0) } else { self.emit("exit") }
+        if self.env.theme == 0 && self.pages.len() < 2 { self.pages.clear(); self.emit("classic") } else if self.open && self.seeking { self.seeking = false } else if self.open { self.open = false } else if !self.pages.is_empty() { self.leaving = self.pages.pop() } else if self.tab != 0 { self.set_tab(0) } else { self.emit("exit") }
     }
     pub fn push(&mut self, p: Page) { if self.pages.last() != Some(&p) { self.leaving = None; self.pages.push(p) } }
     /// Leaves every page on top of the tabs.
@@ -205,15 +205,58 @@ impl App {
     }
     /// A seek area; `to` turns a touch point into 0..1. The song jumps when the finger lifts.
     pub fn scrub(&mut self, u: &mut Ui, x: f32, y: f32, w: f32, h: f32, to: impl Fn(f32, f32) -> f32) -> bool {
-        let d = u.drag(id("scrub", 0), x, y, w, h, Kind::DragNow);
+        self.scrub_as(u, id("scrub", 0), x, y, w, h, to)
+    }
+    #[allow(clippy::too_many_arguments)]
+    fn scrub_as(&mut self, u: &mut Ui, key: u64, x: f32, y: f32, w: f32, h: f32, to: impl Fn(f32, f32) -> f32) -> bool {
+        let d = u.drag(key, x, y, w, h, Kind::DragNow);
         // a finger where the shape says nothing (NaN) leaves the place as it was
         if d.on { let p = to(d.x, d.y); if !p.is_nan() { self.seek = Some(cl(p)) } u.busy = true }
         if d.ended && let Some(p) = self.seek.take() {
-            let ms = (p * self.len() as f32) as i64;
-            (self.now.pos, self.stamp) = (ms, u.st.time);
-            self.emit(format!("seek\t{ms}"));
+            self.seek_to(u, (p * self.len() as f32) as i64);
         }
         d.on
+    }
+    fn seek_to(&mut self, u: &Ui, ms: i64) {
+        (self.now.pos, self.stamp) = (ms.clamp(0, self.len()), u.st.time);
+        self.emit(format!("seek\t{}", self.now.pos));
+    }
+    /// An easy way to move within a song in the themes that draw it as something other than a bar: a button at the top of the player, and the panel it opens.
+    fn seeker(&mut self, u: &mut Ui, th: &'static dyn Theme) {
+        let Some((x, y)) = th.seek_at().filter(|_| self.len() > 0) else { self.seeking = false; return };
+        let (key, top) = (id("seeker", 0), th.player_top(self, u));
+        let (y, ink) = (u.top + y, hex(if lum(top) < 0.3 { 0xFFFFFF } else { 0x141414 }));
+        if u.tap(key, x - 36., y - 16., 72., 32., self.say("Maju mundurkan lagu", "Move within the song")) { self.seeking = true }
+        let p = u.press(key);
+        u.rr(x - 36., y - 16., 72., 32., 16., mix(top, ink, 0.16 + 0.14 * p));
+        for (at, d) in [(-7., -1.), (-16., -1.), (7., 1.), (16., 1.)] { u.shape(&[(x + at, y - 6.), (x + at + 9. * d, y), (x + at, y + 6.)], ink) }
+
+        let e = u.spring_as(id("seeker", 1), 0., f32::from(self.seeking), 0.3, 1.);
+        if e < 0.002 { return }
+        let (l, h) = (th.look(), 232. + u.bot);
+        let y = u.h - h * e;
+        u.block(0., 0., W, u.h);
+        u.rect(0., 0., W, u.h, al(hex(0), 0.5 * e));
+        if u.tap(id("seeker", 2), 0., 0., W, y, self.say("Selesai", "Done")) { self.seeking = false }
+        u.rr(0., y, W, h + 40., 26., l.bg);
+        let title = self.now.song.as_ref().map(|s| s.title.clone()).unwrap_or_default();
+        u.fit(20., y + 36., 17., &title, l.bold, l.ink, 320., A::L);
+        u.fit(20., y + 84., 40., &self.clock(u), l.title, l.ink, 200., A::L);
+        u.fit(340., y + 84., 17., &format!("{} {}", self.say("dari", "of"), self.total()), l.bold, l.ink, 130., A::R);
+        let held = self.scrub_as(u, id("seeker", 3), 0., y + 96., W, 54., |px, _| (px - 32.) / 296.);
+        let (part, k) = (self.part_u(u), u.spring_as(id("seeker", 4), 0., f32::from(held), 0.25, 0.8));
+        u.rr(26., y + 117., 308., 12., 6., mix(l.bg, l.ink, 0.22));
+        u.rr(26., y + 117., 6. + 296. * part, 12., 6., l.accent);
+        u.circ(32. + 296. * part, y + 123., 13. + 5. * k, l.accent);
+        for (i, s) in [-30i64, -10, 10, 30].into_iter().enumerate() {
+            let (key, x) = (id("skip", i), 20. + 82.67 * i as f32);
+            let label = if s < 0 { format!("{} {} {}", self.say("Mundur", "Back"), -s, self.say("detik", "seconds")) } else { format!("{} {s} {}", self.say("Maju", "Forward"), self.say("detik", "seconds")) };
+            if u.tap(key, x, y + 158., 72., 56., &label) { self.seek_to(u, self.pos(u.st.time) + s * 1000) }
+            let p = u.press(key);
+            u.rr(x, y + 158., 72., 56., l.r.min(18.), mix(l.bg, l.ink, 0.1 + 0.12 * p));
+            u.fit(x + 36., y + 184., 20., &format!("{}{}", if s < 0 { "-" } else { "+" }, s.abs()), l.bold, l.ink, 64., A::M);
+            u.fit(x + 36., y + 202., 13., self.say("detik", "sec"), l.body, l.ink, 64., A::M);
+        }
     }
     pub fn scrubbing(&self) -> bool { self.seek.is_some() }
 
@@ -235,6 +278,7 @@ impl App {
             self.sheet = u.spring_as(key, self.sheet, f32::from(self.open), 0.38, 1.);
         } else { self.sheet = u.spring_as(key, goal, goal, 0.42, 1.) }
         let p = cl(self.sheet);
+        if !self.open { self.seeking = false }
 
         self.entry = [0.; 5];
         if p < 0.999 { self.base(u, th) }
@@ -247,6 +291,7 @@ impl App {
                 u.drag(key, 0., 0., W, u.h, Kind::DragDown);
                 self.swipe(u);
                 th.player(u, self);
+                self.seeker(u, th);
             }));
         }
         // the phone's text field follows the one drawn here
